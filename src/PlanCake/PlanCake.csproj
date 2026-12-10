@@ -66,9 +66,9 @@
     <PackageReference Include="NetSparkleUpdater.SparkleUpdater" Version="3.1.0" />
     <PackageReference Include="NetSparkleUpdater.UI.WinForms.NetCore" Version="3.1.0" />
     <PackageReference Include="Oire.WinForms.NativeControls" Version="1.2.0" />
-    <PackageReference Include="Serilog" Version="4.4.1" />
-    <PackageReference Include="Serilog.Formatting.Compact" Version="3.0.0" />
-    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="Serilog" Version="4.4.2" />
+    <PackageReference Include="Serilog.Formatting.Compact" Version="3.1.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
     <PackageReference Include="System.CommandLine" Version="3.0.1" />
     <PackageReference Include="sharpconfig-huanlin" Version="4.2.0" />
     <PackageReference Include="UTF.Unknown" Version="2.8.0" />
