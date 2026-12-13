@@ -2,7 +2,7 @@
 
 Effective 13 December 2026.
 
-PlanCake is a Markdown reader for Windows made by Oire Software, Strasbourg, France. This policy
+PlanCake is a Markdown reader for Windows made by Oire Software, Paris, France. This policy
 says what PlanCake reads, what it keeps on your computer, what it sends over the network, and what
 Oire Software receives. It applies to every version of PlanCake, from the installer, the portable
 zip or winget.
@@ -111,5 +111,5 @@ history of this file in the [PlanCake repository](https://github.com/Oire/plan-c
 
 ## Contact
 
-Oire Software, Strasbourg, France: [hello@oire.org](mailto:hello@oire.org), or an issue in
+Oire Software, Paris, France: [hello@oire.org](mailto:hello@oire.org), or an issue in
 [the PlanCake repository](https://github.com/Oire/plan-cake/issues).
