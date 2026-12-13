@@ -9,6 +9,16 @@ update window come from `changelogs/<X.Y.Z>.md`.
 
 ## [Unreleased]
 
+### Added
+
+- A [privacy policy](PRIVACY.md): what PlanCake keeps on your computer, what it sends over the
+  network, and what Oire Software receives.
+
+### Fixed
+
+- A link pasted from the clipboard is now written to the log without the values in its query,
+  like every other address PlanCake logs.
+
 ## [1.2.0.9] - 2026-11-04
 
 ### Changed

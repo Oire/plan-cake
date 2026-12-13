@@ -6,6 +6,7 @@ PackageLocale: en-US
 Publisher: Oire Software
 PublisherUrl: https://oire.org/
 PublisherSupportUrl: https://github.com/Oire/plan-cake/issues
+PrivacyUrl: https://github.com/Oire/plan-cake/blob/master/PRIVACY.md
 Author: André Polykanine
 PackageName: PlanCake
 PackageUrl: https://plan-cake.oire.dev/

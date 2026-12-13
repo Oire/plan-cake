@@ -226,6 +226,13 @@ the release procedure is in `CLAUDE.md` (Releasing).
 See `src/PlanCake/locale/README.md` for the translation workflow and `CLAUDE.md` for the
 conventions this repository follows.
 
+## Privacy
+
+Your documents, your notes and PlanCake's logs stay on your computer. PlanCake goes online only to
+check for updates and to download a file you open from a link; it has no accounts and no
+telemetry. The details, including what the logs hold and how to delete them, are in the
+[privacy policy](PRIVACY.md).
+
 ## License
 
 PlanCake is licensed under the [Apache License 2.0](LICENSE). The licenses of the components it

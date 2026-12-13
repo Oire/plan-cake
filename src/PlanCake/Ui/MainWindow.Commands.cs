@@ -84,7 +84,7 @@ internal sealed partial class MainWindow {
             return;
         }
 
-        Log.Information("Clipboard holds {Kind} {Target}", content.Kind, content.Target);
+        Log.Information("Clipboard holds {Kind} {Target}", content.Kind, UrlHelper.ForLog(content.Target));
 
         switch (content.Kind) {
             case ClipboardContentKind.MarkdownFile:

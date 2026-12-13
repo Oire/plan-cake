@@ -352,6 +352,12 @@ Debug build from Debug. The browser's user data folder, `App.WebView2DataFolder`
 offers to remove both folders. PlanCake keeps no other user content. The logs are the first
 thing to read when a user reports a problem.
 
+`PRIVACY.md` (repository root, the `PrivacyUrl` of the winget manifest) says what PlanCake keeps,
+what its logs can hold and what it sends over the network. A change to any of these (a new log
+field with user data, a setting that stores paths, a new network request) updates it in the same
+change. An address goes into a log only through `UrlHelper.ForLog`, which drops query values and
+credentials; the policy promises that.
+
 ## File safety
 
 PlanCake never writes a file whose text came from a lossy decode (replacement characters,
@@ -507,7 +513,8 @@ deliberately: a new band can bring new analyzer warnings, which are errors here.
 PlanCake is submitted to winget as `Oire.PlanCake`. The first version, 1.1.0.8, is
 [microsoft/winget-pkgs#456158](https://github.com/microsoft/winget-pkgs/pull/456158), which
 passed validation on 2026-10-19 and waits for a moderator; until it is merged, `wingetcreate
-update` fails with "was not found", and 1.2.0.9 goes to winget right after the merge. After
+update` fails with "was not found", and the latest release goes to winget right after the merge
+(1.2.0.9, released while the first one waited, is skipped). After
 every GitHub release, update it from the repository root:
 
 ```bash
@@ -520,14 +527,9 @@ as in the tag. The update carries over the previous version's locale files, a de
 of PlanCake's six languages. `--out .` writes the submitted manifests into
 `manifests/o/Oire/PlanCake/<VERSION>/`, the same path as in `microsoft/winget-pkgs`; commit that
 folder, so the repository keeps every version's manifests. A change to the descriptions goes
-into the new folder before it is submitted, in all six languages.
-
-**Next update only:** the manifests already in `microsoft/winget-pkgs` still say
-`Oire Software SARL` (the local copies were corrected), and the update carries them over. Run it
-once without `--submit`, set `Publisher: Oire Software` and `Copyright: Copyright © 2026 Oire
-Software.` in all six locale files of the new folder, then submit that folder with
-`wingetcreate submit --token "$(gh auth token)" manifests/o/Oire/PlanCake/<VERSION>`. Delete this
-paragraph afterwards.
+into the new folder before it is submitted, in all six languages. The en-US file carries
+`PrivacyUrl` (`PRIVACY.md` on GitHub), which winget's moderators asked for under policy 1.5; the
+update carries it over too.
 
 ### Releasing
 
