@@ -9,6 +9,8 @@ update window come from `changelogs/<X.Y.Z>.md`.
 
 ## [Unreleased]
 
+## [1.2.1.14] - 2026-12-13
+
 ### Added
 
 - A [privacy policy](PRIVACY.md): what PlanCake keeps on your computer, what it sends over the
@@ -18,6 +20,12 @@ update window come from `changelogs/<X.Y.Z>.md`.
 
 - A link pasted from the clipboard is now written to the log without the values in its query,
   like every other address PlanCake logs.
+
+### Changed
+
+- The components PlanCake is built on are updated, among them the Markdown renderer (Markdig
+  1.6), the document view (WebView2 SDK 1.0.4370), the command line (System.CommandLine 3) and
+  logging (Serilog 4.4).
 
 ## [1.2.0.9] - 2026-11-04
 
@@ -104,7 +112,8 @@ line.
 - **Licenses**: PlanCake's license and the notices of the components it includes ship with it,
   and **Licenses** in About PlanCake opens them.
 
-[Unreleased]: https://github.com/Oire/plan-cake/compare/v1.2.0.9...master
+[Unreleased]: https://github.com/Oire/plan-cake/compare/v1.2.1.14...master
+[1.2.1.14]: https://github.com/Oire/plan-cake/releases/tag/v1.2.1.14
 [1.2.0.9]: https://github.com/Oire/plan-cake/releases/tag/v1.2.0.9
 [1.1.0.8]: https://github.com/Oire/plan-cake/releases/tag/v1.1.0.8
 [1.0.0.11]: https://github.com/Oire/plan-cake/releases/tag/v1.0.0.11
