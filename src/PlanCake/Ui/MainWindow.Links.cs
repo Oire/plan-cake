@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using Oire.PlanCake.Utils;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 
 namespace Oire.PlanCake.Ui;
@@ -50,7 +51,7 @@ internal sealed partial class MainWindow {
         var confirmed = DialogHelper.Confirm(
             _("PlanCake does not open this file from a link, since opening it could run a program:\n\n{0}\n\nShow it in File Explorer?", path),
             _("Open link"),
-            MessageBoxIcon.Warning
+            MessageIcon.Warning
         );
 
         if (confirmed) {
@@ -95,16 +96,21 @@ internal sealed partial class MainWindow {
     private static string? FirstMarkdownFile(IEnumerable<string> files) =>
         files.FirstOrDefault(LinkResolver.IsMarkdownPath);
 
-    private static string[] DroppedFiles(IDataObject? data) =>
-        data?.GetData(DataFormats.FileDrop) as string[] ?? [];
+    /// <summary>
+    /// Takes the files dropped on the window. Drops on the document itself arrive as a page message
+    /// (the browser handles them); this covers the rest of the window.
+    /// </summary>
+    private void SetUpDragAndDrop() {
+        foreach (var window in (Window[])[this, mainPanel, notesPanel, notesList]) {
+            var target = new DropTarget(DataFormat.Files);
 
-    private void OnWindowDragEnter(object? sender, DragEventArgs e) =>
-        e.Effect = FirstMarkdownFile(DroppedFiles(e.Data)) is null ? DragDropEffects.None : DragDropEffects.Copy;
+            target.Drop += (_, e) => {
+                var files = e.Files ?? [];
 
-    private void OnWindowDragDrop(object? sender, DragEventArgs e) {
-        var files = DroppedFiles(e.Data);
-
-        // Explorer waits until the drop returns: open the file afterwards.
-        BeginInvoke(() => OpenDroppedFiles(files));
+                // Explorer waits until the drop returns: open the file afterwards.
+                Defer(() => OpenDroppedFiles(files));
+            };
+            window.DropTarget = target;
+        }
     }
 }

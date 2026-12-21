@@ -28,9 +28,9 @@ internal enum HostCommand {
 
 /// <summary>
 /// The one table of host keyboard shortcuts. Keys pressed while the WebView2 has focus never
-/// reach the native menu bar's accelerator table or <see cref="Control.ProcessCmdKey"/>: the
-/// WebView2 control reports them as a <c>KeyDown</c> of its own. <c>MainWindow</c> looks up
-/// both kinds of key press here, and the menu and the keyboard shortcuts dialog show the same
+/// reach the host's message loop: the browser reports them
+/// (<see cref="DocumentView.AcceleratorKeyDown"/>). <c>MainWindow</c> looks up both kinds of key
+/// press here, and the menu and the keyboard shortcuts dialog show the same
 /// keys from here too, so neither can drift from what the keys do.
 /// </summary>
 internal static class HostCommands {
@@ -81,8 +81,7 @@ internal static class HostCommands {
         _table.Concat(_layoutVariants).ToDictionary(entry => entry.Keys, entry => entry.Command);
 
     /// <summary>
-    /// Looks up the command bound to <paramref name="keyData"/> (key code plus modifiers, as
-    /// <see cref="Control.ProcessCmdKey"/> and <see cref="KeyEventArgs.KeyData"/> carry it).
+    /// Looks up the command bound to <paramref name="keyData"/> (key code plus modifiers).
     /// </summary>
     public static bool TryGetCommand(Keys keyData, out HostCommand command) =>
         _shortcuts.TryGetValue(keyData, out command);

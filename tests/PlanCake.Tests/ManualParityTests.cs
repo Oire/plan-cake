@@ -86,7 +86,7 @@ public sealed partial class ManualParityTests: IDisposable {
     public void KeyboardReference_ListsEveryShortcut(string language) {
         Localization.SetLanguage(language);
         Localization.GetCurrentCulture().TwoLetterISOLanguageName.Should()
-            .Be(language, "the {0} catalog must be compiled into the output (Compile-Translations.ps1)", language);
+            .Be(language, "the {0} catalog must be embedded in the application", language);
 
         var html = Manual(language);
         var start = html.IndexOf("<article aria-labelledby=\"keyboard\">", StringComparison.Ordinal);

@@ -1,97 +1,119 @@
 using Oire.PlanCake.Rendering;
 using Oire.PlanCake.Utils;
-using Oire.WinForms.NativeControls;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 
 namespace Oire.PlanCake.Ui;
 
 internal sealed partial class MainWindow {
     /// <summary>True while the notes list is shown.</summary>
-    private bool IsNotesListVisible => !splitContainer.Panel2Collapsed;
+    private bool IsNotesListVisible => splitContainer.IsSplit;
 
     /// <summary>True while the notes list is shown and has the keyboard focus.</summary>
-    private bool IsNotesListFocused => IsNotesListVisible && notesList.ContainsFocus;
+    private bool IsNotesListFocused => IsNotesListVisible && notesList.HasFocus;
+
+    /// <summary>The width the document and the list share.</summary>
+    private int PaneWidth => splitContainer.ClientSize.Width - splitContainer.SashSize;
 
     /// <summary>
-    /// The columns Note, Lines and Block: the note first, filling the width the other two leave
-    /// (<see cref="NotesListView.FitFirstColumn"/>), with the whole note as the row's info tip.
+    /// The columns Note, Lines and Block: the note first, filling the width the other two leave,
+    /// with the whole note as the row's info tip.
     /// </summary>
     private void SetUpNotesList() {
-        notesList.Columns.Add(new NativeListViewColumn(String.Empty, LogicalToDeviceUnits(200)));
-        notesList.Columns.Add(new NativeListViewColumn(String.Empty, LogicalToDeviceUnits(60)));
-        notesList.Columns.Add(new NativeListViewColumn(String.Empty, LogicalToDeviceUnits(120)));
-        notesList.InfoTip = item => item.Tag is RenderedNote note ? TextDirection.Embed(NotesListRow.TipText(note)) : null;
+        notesList.InfoTip = row => TextDirection.Embed(NotesListRow.TipText(_listedNotes[row]));
         LocalizeNotesList();
 
-        notesList.ItemActivate += OnNotesListItemActivate;
-        notesList.KeyDown += OnNotesListKeyDown;
-        notesList.GotFocus += OnNotesListGotFocus;
+        notesList.ItemActivated += OnNotesListItemActivated;
+        notesList.ContextMenu += OnNotesListContextMenu;
+        splitContainer.SashPositionChanging += OnSashMoving;
+        splitContainer.SashPositionResizing += OnSashMoving;
 
-        _notesListMenu = new NativeContextMenu(NotesListMenuSpec(EditSelectedNote, DeleteSelectedNote)) {
-            Resolver = ResolveNotesListMenu,
-        };
-        _notesListMenu.AttachTo(notesList);
+        _notesListWidth = FromDip(DefaultListWidth);
 
-        splitContainer.Panel2Collapsed = !_showNotesList;
+        if (_showNotesList) {
+            splitContainer.SplitVertically(documentView, notesPanel, -_notesListWidth);
+        } else {
+            notesPanel.Hide();
+            splitContainer.Initialize(documentView);
+        }
     }
 
     /// <summary>
-    /// The list's column headers and name, which the catalog walk of <c>Localizer</c> does not
-    /// reach: the columns are not controls. Screen readers do not read a preceding label for a
-    /// list view, so the list is named itself. Call this again after any walk of the controls
-    /// (a live language switch): <c>AccessibleName</c> is forwarded only when it is set through
-    /// a <see cref="NativeListView"/>-typed reference.
+    /// Shows the list at the width it had, or hides it and gives the document the whole window.
     /// </summary>
-    private void LocalizeNotesList() {
-        notesList.Columns[0].Text = _("Note");
-        notesList.Columns[1].Text = _("Lines");
-        notesList.Columns[2].Text = _("Block");
-        notesList.AccessibleName = _("Notes");
-        _notesListName = null;
-        NameNotesList();
-    }
-
-    /// <summary>
-    /// Names the list window itself for MSAA, which is what JAWS reads: the system proxy of a
-    /// list view ignores the window text <c>AccessibleName</c> sets (see
-    /// <see cref="WindowAccessibleName"/>). The list window exists only once the control has a
-    /// handle, and a right-to-left switch recreates it, so this runs again on the way in.
-    /// </summary>
-    private void NameNotesList() {
-        var handle = notesList.ListHandle;
-        var name = notesList.AccessibleName ?? String.Empty;
-
-        if (handle == IntPtr.Zero || _notesListName == (handle, name)) {
+    private void SplitPanes(bool show) {
+        if (show == IsNotesListVisible) {
             return;
         }
 
-        if (WindowAccessibleName.Set(handle, name)) {
-            _notesListName = (handle, name);
+        if (show) {
+            notesPanel.Show();
+            splitContainer.SplitVertically(documentView, notesPanel, -_notesListWidth);
+        } else {
+            _notesListWidth = PaneWidth - splitContainer.SashPosition;
+            splitContainer.Unsplit(notesPanel);
         }
     }
 
-    // The container gets the focus first and hands it to the list window right after this.
-    private void OnNotesListGotFocus(object? sender, EventArgs e) => NameNotesList();
+    /// <summary>
+    /// Keeps the document and the list at least as wide as each needs, whether the sash is dragged
+    /// or the window sized: the splitter itself knows one minimum for both.
+    /// </summary>
+    private void OnSashMoving(object? sender, SplitterEventArgs e) {
+        var most = PaneWidth - FromDip(MinimumListWidth);
+        var least = FromDip(MinimumDocumentWidth);
+
+        if (e.SashPosition >= 0 && most >= least) {
+            e.SashPosition = Math.Clamp(e.SashPosition, least, most);
+        }
+    }
+
+    /// <summary>
+    /// The label over the list, its column headers and its name. Screen readers do not read a
+    /// preceding label for a list view, so the list is named itself.
+    /// </summary>
+    private void LocalizeNotesList() {
+        notesLabel.LabelText = _("Notes");
+        notesList.SetHeaders(_("Note"), _("Lines"), _("Block"));
+        notesList.SetAccessibleName(_("Notes"));
+    }
 
     /// <summary>
     /// The context menu of the list; its items act on the selected note. Internal for the tests,
     /// which check its mnemonics in every catalog.
     /// </summary>
-    internal static NativeMenuSpec NotesListMenuSpec(Action editNote, Action deleteNote) => new NativeMenuSpec()
-        .Add(_("&Edit note..."), editNote)
-        .Add(_("&Delete note"), deleteNote);
+    internal static MenuSpec NotesListMenuSpec(Action editNote, Action deleteNote) {
+        var spec = new MenuSpec();
+        spec.AddItem(_("&Edit note..."), null, editNote);
+        spec.AddItem(_("&Delete note"), null, deleteNote);
+
+        return spec;
+    }
 
     /// <summary>
-    /// A right-click selects the row under the pointer first; without a selected note there is
-    /// no menu.
+    /// Opens the context menu of the list. A right-click selects the row under the pointer first;
+    /// from the keyboard the menu opens at the selected row. Without a selected note there is none.
     /// </summary>
-    private NativeContextMenu? ResolveNotesListMenu(NativeContextMenuRequest request) {
-        if (!request.FromKeyboard
-            && notesList.GetItemAt(notesList.PointToClient(request.ScreenLocation)) is { } item) {
-            SelectListItem(item);
+    private void OnNotesListContextMenu(object? sender, ContextMenuEventArgs e) {
+        Point? anchor = null;
+
+        // The keyboard gives no position.
+        if (e.Position is { X: -1, Y: -1 }) {
+            if (notesList.SelectedRow is >= 0 and var selected && notesList.TryGetItemRect(selected, out var bounds)) {
+                anchor = new Point(bounds.X, bounds.Y + bounds.Height);
+            }
+        } else if (notesList.RowAt(notesList.ScreenToClient(e.Position)) is >= 0 and var row) {
+            notesList.SelectRow(row);
         }
 
-        return SelectedListNote() is null ? null : _notesListMenu;
+        if (SelectedListNote() is null) {
+            return;
+        }
+
+        Defer(() => {
+            using var menu = NotesListMenuSpec(EditSelectedNote, DeleteSelectedNote).CreateMenu();
+            notesList.PopupMenu(menu, anchor);
+        });
     }
 
     /// <summary>
@@ -106,50 +128,15 @@ internal sealed partial class MainWindow {
         var rows = render.Notes
             .Select(note => NotesListRow.From(note, startOfDocument).ToCells().Select(TextDirection.Embed).ToArray())
             .ToList();
-        var unchanged = rows.Count == notesList.Items.Count
-            && rows.Select((cells, index) => cells.SequenceEqual(notesList.Items[index].Cells)).All(same => same);
 
-        RenderedNote? selected;
+        _listedNotes = render.Notes;
+        var selected = notesList.SetRows(rows)
+            ? focused ?? PositionRestorer.FindNote(previous, render.Notes)
+            : focused;
 
-        if (unchanged) {
-            for (var index = 0; index < rows.Count; index++) {
-                notesList.Items[index].Tag = render.Notes[index];
-            }
-
-            selected = focused;
-        } else {
-            selected = focused ?? PositionRestorer.FindNote(previous, render.Notes);
-            notesList.BeginUpdate();
-
-            try {
-                notesList.Items.Clear();
-
-                for (var index = 0; index < rows.Count; index++) {
-                    notesList.Items.Add(new NativeListViewItem(rows[index]) { Tag = render.Notes[index] });
-                }
-            } finally {
-                notesList.EndUpdate();
-            }
-
-            // Rows added or removed may show or hide the scroll bar.
-            notesList.FitFirstColumn();
+        if (selected is not null && selected.Index < rows.Count) {
+            notesList.SelectRow(selected.Index);
         }
-
-        if (selected is not null && selected.Index < notesList.Items.Count) {
-            SelectListItem(notesList.Items[selected.Index]);
-        }
-    }
-
-    /// <summary>Selects <paramref name="item"/> alone, gives it the list's focus rectangle and scrolls to it.</summary>
-    private void SelectListItem(NativeListViewItem item) {
-        if (item.Selected && item.Focused) {
-            return;
-        }
-
-        notesList.ClearSelection();
-        item.Selected = true;
-        item.Focused = true;
-        item.EnsureVisible();
     }
 
     /// <summary>
@@ -158,14 +145,14 @@ internal sealed partial class MainWindow {
     /// virtual cursor, so merely reading past a note does not move the selection.
     /// </summary>
     private void SelectNoteInList(RenderedNote note) {
-        if (note.Index < notesList.Items.Count && notesList.Items[note.Index].Tag is RenderedNote listed && listed == note) {
-            SelectListItem(notesList.Items[note.Index]);
+        if (note.Index < _listedNotes.Count && _listedNotes[note.Index] == note) {
+            notesList.SelectRow(note.Index);
         }
     }
 
     /// <summary>The note selected in the list, from the current render, or <see langword="null"/>.</summary>
     private RenderedNote? SelectedListNote() =>
-        notesList.SelectedItems.Count > 0 && notesList.SelectedItems[0].Tag is RenderedNote note ? note : null;
+        notesList.SelectedRow is >= 0 and var row && row < _listedNotes.Count ? _listedNotes[row] : null;
 
     /// <summary>
     /// View → Notes list: shows or hides the list. A hidden list is skipped by F6. This is the
@@ -192,7 +179,7 @@ internal sealed partial class MainWindow {
     private void ShowNotesList(bool show) {
         var hadFocus = IsNotesListFocused;
         _showNotesList = show;
-        splitContainer.Panel2Collapsed = !_showNotesList;
+        SplitPanes(show);
 
         if (hadFocus) {
             FocusDocument();
@@ -211,13 +198,12 @@ internal sealed partial class MainWindow {
             return;
         }
 
-        var total = splitContainer.Orientation == Orientation.Vertical ? splitContainer.Width : splitContainer.Height;
-        var available = total - splitContainer.SplitterWidth;
-        var list = available - splitContainer.SplitterDistance;
-        var size = PaneSplit.Resize(available, list, splitContainer.Panel2MinSize, splitContainer.Panel1MinSize, larger);
+        var available = PaneWidth;
+        var list = available - splitContainer.SashPosition;
+        var size = PaneSplit.Resize(available, list, FromDip(MinimumListWidth), FromDip(MinimumDocumentWidth), larger);
 
         if (size != list) {
-            splitContainer.SplitterDistance = available - size;
+            splitContainer.SashPosition = available - size;
         }
 
         _announcer.Announce(_("Notes list {0}%", PaneSplit.Percent(available, size)));
@@ -231,21 +217,21 @@ internal sealed partial class MainWindow {
         }
 
         // A list with nothing selected says nothing when it gets the focus.
-        if (notesList.Items.Count > 0 && notesList.SelectedItems.Count == 0) {
-            SelectListItem(notesList.Items[0]);
+        if (_listedNotes.Count > 0 && notesList.SelectedRow < 0) {
+            notesList.SelectRow(0);
         }
 
-        notesList.Focus();
+        notesList.SetFocus();
 
-        if (notesList.Items.Count == 0) {
+        if (_listedNotes.Count == 0) {
             _announcer.Announce(_("No notes"));
         }
     }
 
     /// <summary>F9 / Shift+F9 in the list: the next or previous row.</summary>
     private void MoveListSelection(bool forward) {
-        var count = notesList.Items.Count;
-        var current = notesList.SelectedItems.Count > 0 ? notesList.SelectedItems[0].Index : -1;
+        var count = _listedNotes.Count;
+        var current = notesList.SelectedRow;
         var next = current < 0
             ? (forward ? 0 : count - 1)
             : current + (forward ? 1 : -1);
@@ -255,13 +241,13 @@ internal sealed partial class MainWindow {
             return;
         }
 
-        SelectListItem(notesList.Items[next]);
+        notesList.SelectRow(next);
     }
 
     /// <summary>Enter (or a double-click) on a row: the note in the document, with the focus.</summary>
-    private void OnNotesListItemActivate(object? sender, NativeListViewItemEventArgs e) {
-        if (e.Item.Tag is RenderedNote note) {
-            BeginInvoke(() => JumpToNote(note));
+    private void OnNotesListItemActivated(object? sender, ListEventArgs e) {
+        if (SelectedListNote() is { } note) {
+            Defer(() => JumpToNote(note));
         }
     }
 
@@ -274,13 +260,6 @@ internal sealed partial class MainWindow {
         _currentNote = note;
         documentView.PostMessage(new FocusNoteMessage(note.Index));
         FocusDocument();
-    }
-
-    private void OnNotesListKeyDown(object? sender, KeyEventArgs e) {
-        if (e.KeyData == Keys.Delete) {
-            e.Handled = true;
-            BeginInvoke(DeleteSelectedNote);
-        }
     }
 
     private void EditSelectedNote() {

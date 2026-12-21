@@ -1,9 +1,9 @@
-using System.Runtime.InteropServices;
+using System.Drawing;
 using Oire.PlanCake.Notes;
 using Oire.PlanCake.Rendering;
 using Oire.PlanCake.Utils;
-using Oire.WinForms.NativeControls;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 
 namespace Oire.PlanCake.Ui;
@@ -61,8 +61,10 @@ internal sealed partial class MainWindow {
         Func<string, NoteActionResult> save
     ) {
         while (_notes is { } notes) {
-            using (var dialog = new NoteDialog(mode, excerpt, text, notes.DescribeTextError, Config.Notes.NoteEnterAction)) {
-                if (dialog.ShowDialog(this) != DialogResult.OK) {
+            using (var dialog = new NoteDialog(
+                this, mode, excerpt, text, notes.DescribeTextError, Config.Notes.NoteEnterAction
+            )) {
+                if (dialog.ShowModal() != StandardId.Ok) {
                     ReturnFocus();
                     return;
                 }
@@ -249,23 +251,23 @@ internal sealed partial class MainWindow {
     /// Copy block text, each only when its action is given. Internal for the tests, which check
     /// the mnemonics of the full menu in every catalog.
     /// </summary>
-    internal static NativeMenuSpec BlockMenuSpec(Action? addNote, Action? editNote, Action? deleteNote, Action? copyText) {
-        var spec = new NativeMenuSpec();
+    internal static MenuSpec BlockMenuSpec(Action? addNote, Action? editNote, Action? deleteNote, Action? copyText) {
+        var spec = new MenuSpec();
 
         if (addNote is not null) {
-            spec.Add(_("&Add note..."), addNote);
+            spec.AddItem(_("&Add note..."), null, addNote);
         }
 
         if (editNote is not null) {
-            spec.Add(_("&Edit note..."), editNote);
+            spec.AddItem(_("&Edit note..."), null, editNote);
         }
 
         if (deleteNote is not null) {
-            spec.Add(_("&Delete note"), deleteNote);
+            spec.AddItem(_("&Delete note"), null, deleteNote);
         }
 
         if (copyText is not null) {
-            spec.Add(_("&Copy block text"), copyText);
+            spec.AddItem(_("&Copy block text"), null, copyText);
         }
 
         return spec;
@@ -290,11 +292,13 @@ internal sealed partial class MainWindow {
         }
 
         var anchor = rect is { } bounds
-            ? DocumentView.MenuAnchor(bounds, scale, documentView.ClientSize)
-            : Point.Empty;
+            ? DocumentView.MenuAnchor(
+                bounds, scale, new System.Drawing.Size(documentView.ClientSize.Width, documentView.ClientSize.Height)
+            )
+            : default;
 
-        using var menu = new NativeContextMenu(spec);
-        menu.Show(this, documentView.PointToScreen(anchor));
+        using var menu = spec.CreateMenu();
+        documentView.PopupMenu(menu, new WxKit.Point(anchor.X, anchor.Y));
     }
 
     private void CopyBlockText(BlockInfo block) {
@@ -303,11 +307,10 @@ internal sealed partial class MainWindow {
             return;
         }
 
-        try {
-            Clipboard.SetText(block.Text);
+        if (Clipboard.SetText(block.Text)) {
             _announcer.Announce(_("Block text copied"));
-        } catch (ExternalException ex) {
-            Log.Error(ex, "Unable to copy the block text to the clipboard");
+        } else {
+            Log.Error("Unable to copy the block text to the clipboard");
             _announcer.Announce(_("Unable to copy to the clipboard"));
         }
     }

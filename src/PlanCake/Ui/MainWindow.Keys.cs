@@ -1,4 +1,5 @@
 using Serilog;
+using WxKit;
 
 namespace Oire.PlanCake.Ui;
 
@@ -8,16 +9,22 @@ internal sealed partial class MainWindow {
     /// get here (see <see cref="OnDocumentAcceleratorKeyDown"/>); both paths end in
     /// <see cref="TryRunShortcut"/>, so the one table in <see cref="HostCommands"/> decides.
     /// </summary>
-    protected override bool ProcessCmdKey(ref Message msg, Keys keyData) =>
-        TryLeaveNotesListByTab(keyData) || TryRunShortcut(keyData) || base.ProcessCmdKey(ref msg, keyData);
+    /// <remarks>
+    /// The char hook comes before anything else handles a key: the shortcut a menu item shows does
+    /// not run its command a second time, since wxWidgets never sees a key taken here.
+    /// </remarks>
+    private void OnCharHook(object? sender, KeyEventArgs e) {
+        var keyData = KeyData.Of(e);
+
+        if (!TryLeaveNotesListByTab(keyData) && !TryDeleteListedNote(keyData) && !TryRunShortcut(keyData)) {
+            e.Skip();
+        }
+    }
 
     /// <summary>
     /// Tab and Shift+Tab in the notes list go to the document: Tab to its first focusable
-    /// element, Shift+Tab to its last. The list passes Tab on only among the controls of its own
-    /// panel, where it is the only stop, so without this the focus never left it. The other half
-    /// of the cycle is the WebView2's own: Tab from the page's last element and Shift+Tab from its
-    /// first go to the next tab stop of the window, which is the list while it is shown, and back
-    /// into the page while it is hidden.
+    /// element, Shift+Tab to its last. The other half of the cycle is
+    /// <see cref="OnTabbedOutOfDocument"/>.
     /// </summary>
     private bool TryLeaveNotesListByTab(Keys keyData) {
         if (keyData is not (Keys.Tab or (Keys.Shift | Keys.Tab)) || !IsNotesListFocused || !documentView.IsInitialized) {
@@ -29,13 +36,34 @@ internal sealed partial class MainWindow {
     }
 
     /// <summary>
-    /// Host shortcuts pressed in the document. The WebView2 control reports them as a
-    /// <c>KeyDown</c> from inside a browser event, bypassing the message loop, the native menu's
-    /// accelerator table and <see cref="ProcessCmdKey"/>. For the same reason Windows never sees
+    /// Tab from the page's last element and Shift+Tab from its first go to the notes list, the
+    /// window's only other tab stop, and back into the page while the list is hidden.
+    /// </summary>
+    private void OnTabbedOutOfDocument(object? sender, bool forward) => Defer(() => {
+        if (IsNotesListVisible) {
+            notesList.SetFocus();
+        } else {
+            documentView.EnterByTab(forward);
+        }
+    });
+
+    /// <summary>Delete in the notes list deletes the selected note.</summary>
+    private bool TryDeleteListedNote(Keys keyData) {
+        if (keyData != Keys.Delete || !IsNotesListFocused) {
+            return false;
+        }
+
+        Defer(DeleteSelectedNote);
+        return true;
+    }
+
+    /// <summary>
+    /// Host shortcuts pressed in the document. The browser reports them in an event of its own,
+    /// bypassing the message loop and with it <see cref="OnCharHook"/>. For the same reason Windows never sees
     /// the keys that enter the menu bar there: Alt+letter and F10 are handed to it here
     /// (<see cref="MenuKeys"/>), after the host commands, so Alt+Shift+Down and the rest keep theirs.
     /// </summary>
-    private void OnDocumentAcceleratorKeyDown(object? sender, KeyEventArgs e) {
+    private void OnDocumentAcceleratorKeyDown(object? sender, DocumentKeyEventArgs e) {
         var menuAction = _menuKeys.KeyDown(e.KeyData);
 
         if (TryRunShortcut(e.KeyData, fromDocument: true)) {
@@ -47,7 +75,7 @@ internal sealed partial class MainWindow {
     }
 
     /// <summary>Alt released alone in the document enters the menu bar, as it does elsewhere in Windows.</summary>
-    private void OnDocumentAcceleratorKeyUp(object? sender, KeyEventArgs e) =>
+    private void OnDocumentAcceleratorKeyUp(object? sender, DocumentKeyEventArgs e) =>
         e.Handled = EnterMenuBar(_menuKeys.KeyUp(e.KeyData), e.KeyData);
 
     /// <summary>
@@ -61,7 +89,7 @@ internal sealed partial class MainWindow {
         const int WM_SYSCOMMAND = 0x0112;
         const int SC_KEYMENU = 0xF100;
 
-        if (action == MenuKeyAction.None || !IsHandleCreated) {
+        if (action == MenuKeyAction.None || _closed) {
             return false;
         }
 
@@ -77,13 +105,7 @@ internal sealed partial class MainWindow {
 
         Log.Debug("Menu bar entered from the document by {Keys}", keyData);
 
-        return NativeMethods.PostMessage(Handle, WM_SYSCOMMAND, (IntPtr)SC_KEYMENU, (IntPtr)character);
-    }
-
-    /// <summary>An Alt pressed here and released in another window does not enter this window's menu.</summary>
-    protected override void OnDeactivate(EventArgs e) {
-        base.OnDeactivate(e);
-        _menuKeys.Reset();
+        return NativeMethods.PostMessage(NativeHandle, WM_SYSCOMMAND, (IntPtr)SC_KEYMENU, (IntPtr)character);
     }
 
     private bool TryRunShortcut(Keys keyData, bool fromDocument = false) {
@@ -93,26 +115,14 @@ internal sealed partial class MainWindow {
 
         // Backspace means Back only in the document and the window's lists, never in a box the
         // user types in.
-        if (keyData == Keys.Back && !fromDocument
-            && FocusedControl() is TextBoxBase or ComboBox or UpDownBase) {
+        if (keyData == Keys.Back && !fromDocument && FindFocus() is TextCtrl or ComboBox or SpinCtrl) {
             return false;
         }
 
         // The key may have come from inside a WebView2 event: run the command later, so that a
         // dialog it opens does not start a nested message loop inside that event.
-        BeginInvoke(() => RunCommand(command, keyData));
+        Defer(() => RunCommand(command, keyData));
         return true;
-    }
-
-    /// <summary>The innermost control of this window that has focus.</summary>
-    private Control? FocusedControl() {
-        Control? control = ActiveControl;
-
-        while (control is ContainerControl { ActiveControl: { } inner }) {
-            control = inner;
-        }
-
-        return control;
     }
 
     private void RunCommand(HostCommand command, Keys keyData) {

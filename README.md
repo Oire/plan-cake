@@ -35,7 +35,7 @@ punctuation.
 
 Download PlanCake from [plan-cake.oire.dev](https://plan-cake.oire.dev), in one of two forms:
 
-- **The installer** sets everything up: it installs the .NET 10 Desktop Runtime and the
+- **The installer** sets everything up: it installs the .NET 10 Runtime and the
   Microsoft Edge WebView2 Runtime if they are missing, and puts `plancake` on your `PATH`.
   It also makes PlanCake one of the programs that can open `.md` and `.markdown` files without
   taking them over; to have a double-click open them in PlanCake, choose it in Windows Settings →
@@ -58,7 +58,7 @@ winget install Oire.PlanCake
 Requirements:
 
 - Windows 10 or 11, x64
-- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
   (preinstalled on Windows 11)
 
@@ -199,18 +199,16 @@ You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0): `
 pins it to 10.0.401 or a later patch of that feature band, the one CI builds with too.
 
 ```powershell
-# once: gettext's msgfmt, which compiles the translations
+# once: gettext's msgfmt, which the build compiles the translations with
 winget install mlocati.GetText
 
-# before every build: .mo files are build output and are gitignored
-./src/PlanCake/locale/scripts/Compile-Translations.ps1 -Strict
 dotnet restore
 dotnet build
 dotnet test
 dotnet format            # --verify-no-changes is what CI runs
 ```
 
-Skip the translations step and the app falls back to English, and the localization tests fail.
+The interface is made with [WxKit](https://github.com/trypsynth/wxkit), .NET bindings to wxWidgets.
 CI runs these steps too, with the format check before the build.
 
 The installer and the portable zip are built with [Inno Setup 6](https://jrsoftware.org/isinfo.php):
@@ -219,7 +217,7 @@ The installer and the portable zip are built with [Inno Setup 6](https://jrsoftw
 ./installer/Build-Installer.ps1
 ```
 
-It compiles the translations, publishes a Release build and writes both to `installer/Output/`.
+It publishes a Release build and writes both to `installer/Output/`.
 It refuses to build from a working tree with uncommitted changes unless you pass `-AllowDirty`;
 the release procedure is in `CLAUDE.md` (Releasing).
 

@@ -12,8 +12,8 @@ namespace Oire.PlanCake.Utils;
 internal sealed record LanguageOption(string Code, string Name);
 
 /// <summary>
-/// The languages PlanCake offers: for the interface, the ones a catalog ships for (found in
-/// <c>locale\&lt;code&gt;\</c>); for the document, the six PlanCake supports. Every language is
+/// The languages PlanCake offers: for the interface, the ones a catalog is embedded for
+/// (<see cref="Localization.AvailableLanguages"/>); for the document, the six PlanCake supports. Every language is
 /// named in its own language, so a user who cannot read the current one still finds theirs.
 /// </summary>
 internal static class LanguageList {
@@ -48,33 +48,30 @@ internal static class LanguageList {
 
     /// <summary>
     /// The interface languages: <paramref name="systemDefaultName"/> first (the Windows language),
-    /// English, then every folder of <paramref name="localesFolder"/> that holds
-    /// <c>&lt;catalogName&gt;.mo</c> and names a culture, in the order of
+    /// English, then every one of <paramref name="catalogs"/> that names a culture, in the order of
     /// <see cref="SupportedCodes"/> and then by name.
     /// </summary>
+    /// <param name="systemDefaultName">The text for the Windows language.</param>
+    /// <param name="catalogs">
+    /// The languages with a catalog; the ones embedded in PlanCake when not given.
+    /// </param>
     public static IReadOnlyList<LanguageOption> InterfaceLanguages(
         string systemDefaultName,
-        string? localesFolder = null,
-        string catalogName = App.Name
+        IEnumerable<string>? catalogs = null
     ) {
         ArgumentNullException.ThrowIfNull(systemDefaultName);
 
         var found = new List<LanguageOption>();
-        localesFolder ??= App.LocalesFolder;
 
-        if (Directory.Exists(localesFolder)) {
-            foreach (var folder in Directory.GetDirectories(localesFolder)) {
-                var code = Path.GetFileName(folder);
+        foreach (var code in catalogs ?? Localization.AvailableLanguages) {
+            if (IsEnglish(code)) {
+                continue;
+            }
 
-                if (IsEnglish(code) || !File.Exists(Path.Combine(folder, $"{catalogName}.mo"))) {
-                    continue;
-                }
-
-                try {
-                    found.Add(new LanguageOption(code, NativeName(code)));
-                } catch (CultureNotFoundException) {
-                    Log.Debug("Locale folder {Folder} does not name a culture; skipped", code);
-                }
+            try {
+                found.Add(new LanguageOption(code, NativeName(code)));
+            } catch (CultureNotFoundException) {
+                Log.Debug("Catalog {Code} does not name a culture; skipped", code);
             }
         }
 

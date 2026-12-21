@@ -9,6 +9,17 @@ update window come from `changelogs/<X.Y.Z>.md`.
 
 ## [Unreleased]
 
+### Changed
+
+- PlanCake's windows, menus and dialogs are now made with WxKit, a .NET binding to wxWidgets,
+  instead of Windows Forms. They have the same controls, labels and keys as before, and are still
+  the native ones of Windows.
+- PlanCake needs only the .NET 10 Runtime, a smaller download than the .NET 10 Desktop Runtime,
+  which contains it: if you have that one, there is nothing to install.
+- The update window shows the release notes as plain text, which a screen reader reads line by
+  line, and follows the interface language.
+- The translations are part of `plancake.exe`; the `locale` folder beside it is gone.
+
 ## [1.2.1.14] - 2026-12-13
 
 ### Added

@@ -1,3 +1,4 @@
+using System.Drawing;
 using AwesomeAssertions;
 using Oire.PlanCake.Ui;
 using Xunit;

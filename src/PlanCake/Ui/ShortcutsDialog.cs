@@ -1,6 +1,5 @@
-using GetText.WindowsForms;
 using Oire.PlanCake.Utils;
-using Oire.WinForms.NativeControls;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 
 namespace Oire.PlanCake.Ui;
@@ -16,28 +15,47 @@ internal sealed record ShortcutRow(string Command, string Shortcut);
 /// what the keys do; the keys that belong to the document and the notes list, which no menu
 /// shows, are listed after them.
 /// </summary>
-internal sealed partial class ShortcutsDialog: Form {
+internal sealed class ShortcutsDialog: Dialog {
+    /// <param name="parent">The window the dialog opens over.</param>
     /// <param name="rows">The rows to show, from <see cref="BuildRows"/>.</param>
-    public ShortcutsDialog(IReadOnlyList<ShortcutRow> rows) {
+    public ShortcutsDialog(Window? parent, IReadOnlyList<ShortcutRow> rows)
+        : base(parent, _("Keyboard shortcuts"), style: DialogStyle.Default | DialogStyle.ResizeBorder) {
         ArgumentNullException.ThrowIfNull(rows);
-
-        InitializeComponent();
-        Localizer.Localize(this, Utils.Localization.Catalog);
         TextDirection.Apply(this);
-        Text = _("Keyboard shortcuts");
 
-        shortcutsList.Columns.Add(new NativeListViewColumn(_("Command"), LogicalToDeviceUnits(420)));
-        shortcutsList.Columns.Add(new NativeListViewColumn(_("Shortcut"), LogicalToDeviceUnits(180)));
+        var shortcutsLabel = new StaticText(this, _("Keyboard shortcuts")) { Name = "shortcutsLabel" };
+        var shortcutsList = new ListCtrl(this, style: ListCtrlStyle.Report | ListCtrlStyle.SingleSelection) {
+            Name = "shortcutsList",
+        };
+        shortcutsList.AppendColumn(_("Command"), width: FromDip(420));
+        shortcutsList.AppendColumn(_("Shortcut"), width: FromDip(180));
 
         // A list view is not named by the label before it: it is named itself (see CLAUDE.md).
-        shortcutsList.AccessibleName = _("Keyboard shortcuts");
-        shortcutsList.GotFocus += OnListGotFocus;
+        shortcutsList.SetAccessibleName(_("Keyboard shortcuts"));
 
-        foreach (var row in rows) {
-            shortcutsList.Items.Add(new NativeListViewItem(row.Command, row.Shortcut));
+        for (var row = 0; row < rows.Count; row++) {
+            shortcutsList.InsertItem(row, rows[row].Command);
+            shortcutsList.SetItem(row, 1, rows[row].Shortcut);
         }
 
-        ActiveControl = shortcutsList;
+        var closeButton = new Button(this, _("&Close"), StandardId.Cancel) { Name = "closeButton" };
+
+        var layout = new BoxSizer(Orientation.Vertical);
+        layout.Add(shortcutsLabel, SizerFlags.Default.Border(Direction.All, FromDip(3)));
+        layout.Add(shortcutsList, new SizerFlags(1).Expand());
+        DialogButtons.LayOut(this, layout, closeButton);
+
+        MinSize = FromDip(new Size(400, 300));
+        ClientSize = FromDip(new Size(640, 480));
+        CenterOnParent();
+
+        // A list with nothing selected says nothing when it gets the focus.
+        if (rows.Count > 0) {
+            const ListItemState Current = ListItemState.Selected | ListItemState.Focused;
+            shortcutsList.SetItemState(0, Current, Current);
+        }
+
+        shortcutsList.SetFocus();
     }
 
     /// <summary>
@@ -67,30 +85,5 @@ internal sealed partial class ShortcutsDialog: Form {
         rows.Add(new ShortcutRow(_("Exit"), HostCommands.KeyText(Keys.Alt | Keys.F4)));
 
         return rows;
-    }
-
-    protected override void OnShown(EventArgs e) {
-        base.OnShown(e);
-        NameList();
-
-        // A list with nothing selected says nothing when it gets the focus.
-        if (shortcutsList.Items.Count > 0) {
-            var first = shortcutsList.Items[0];
-            first.Selected = true;
-            first.Focused = true;
-        }
-    }
-
-    private void OnListGotFocus(object? sender, EventArgs e) => NameList();
-
-    /// <summary>
-    /// Names the list window for MSAA, which is what JAWS reads (see
-    /// <see cref="WindowAccessibleName"/>).
-    /// </summary>
-    private void NameList() => WindowAccessibleName.Set(shortcutsList.ListHandle, shortcutsList.AccessibleName ?? String.Empty);
-
-    protected override void OnFormClosed(FormClosedEventArgs e) {
-        shortcutsList.GotFocus -= OnListGotFocus;
-        base.OnFormClosed(e);
     }
 }

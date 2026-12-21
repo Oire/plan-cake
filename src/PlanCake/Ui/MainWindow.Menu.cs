@@ -1,5 +1,4 @@
 using Oire.PlanCake.Utils;
-using Oire.WinForms.NativeControls;
 using static Oire.PlanCake.Utils.Localization;
 
 namespace Oire.PlanCake.Ui;
@@ -8,14 +7,14 @@ internal sealed partial class MainWindow {
     /// <summary>
     /// The menu bar, as data (Technical details → "Menus" in the plan). The shortcuts are shown
     /// only: <see cref="HostCommands"/> runs them, from the document too. Enabled and checked
-    /// states are set again from the window's state whenever the menu bar opens (<see cref="WndProc"/>).
+    /// states are set again from the window's state whenever a menu opens.
     /// Internal for the tests, which check the mnemonics of every menu level in every catalog.
     /// </summary>
-    internal NativeMenuSpec BuildMenuSpec() {
+    internal MenuSpec BuildMenuSpec() {
         _menuEnabledWhen.Clear();
         _menuCheckedWhen.Clear();
 
-        var spec = new NativeMenuSpec();
+        var spec = new MenuSpec();
 
         spec.AddSubmenu(_("&File"), file => {
             MenuCommand(file, _("&Open..."), HostCommand.Open);
@@ -27,7 +26,7 @@ internal sealed partial class MainWindow {
             file.AddSeparator();
             MenuCommand(file, _("&Settings..."), HostCommand.Settings);
             file.AddSeparator();
-            file.AddItem(_("E&xit"), HostCommands.KeyText(Keys.Alt | Keys.F4), Close);
+            file.AddItem(_("E&xit"), HostCommands.KeyText(Keys.Alt | Keys.F4), () => Close());
         });
 
         spec.AddSubmenu(_("&Edit"), edit => {
@@ -51,7 +50,7 @@ internal sealed partial class MainWindow {
                 foreach (var option in options) {
                     var code = option.Code;
                     CheckedWhen(
-                        languages.AddRadioItem(option.Name, "interfaceLanguage", false, () => SetInterfaceLanguage(code)),
+                        languages.AddRadioItem(option.Name, false, () => SetInterfaceLanguage(code)),
                         () => LanguageList.Find(options, Config.General.Language).Code == code
                     );
                 }
@@ -61,7 +60,7 @@ internal sealed partial class MainWindow {
                 foreach (var option in LanguageList.DocumentLanguages()) {
                     var code = option.Code;
                     CheckedWhen(
-                        languages.AddRadioItem(option.Name, "documentLanguage", false, () => SetDocumentLanguage(code)),
+                        languages.AddRadioItem(option.Name, false, () => SetDocumentLanguage(code)),
                         () => _documentLanguage == code
                     );
                 }
@@ -102,15 +101,15 @@ internal sealed partial class MainWindow {
     }
 
     /// <summary>A menu item that runs a host command and shows the command's first key.</summary>
-    private NativeMenuItemSpec MenuCommand(NativeMenuSpec menu, string text, HostCommand command) =>
+    private MenuItemSpec MenuCommand(MenuSpec menu, string text, HostCommand command) =>
         menu.AddItem(text, HostCommands.MenuShortcut(command), () => RunCommand(command, Keys.None));
 
-    private NativeMenuItemSpec EnabledWhen(NativeMenuItemSpec item, Func<bool> isEnabled) {
+    private MenuItemSpec EnabledWhen(MenuItemSpec item, Func<bool> isEnabled) {
         _menuEnabledWhen.Add((item, isEnabled));
         return item;
     }
 
-    private NativeMenuItemSpec CheckedWhen(NativeMenuItemSpec item, Func<bool> isChecked) {
+    private MenuItemSpec CheckedWhen(MenuItemSpec item, Func<bool> isChecked) {
         _menuCheckedWhen.Add((item, isChecked));
         return item;
     }
