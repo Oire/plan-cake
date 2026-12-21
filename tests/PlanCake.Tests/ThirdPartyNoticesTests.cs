@@ -15,7 +15,8 @@ public class ThirdPartyNoticesTests {
     /// </summary>
     private static List<string> RuntimePackages() {
         using var deps = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "plancake.deps.json")));
-        var target = deps.RootElement.GetProperty("targets").EnumerateObject().First().Value;
+        var target = deps.RootElement.GetProperty("targets").EnumerateObject()
+            .Single(entry => entry.Name.EndsWith("/win-x64", StringComparison.Ordinal)).Value;
         var libraries = target.EnumerateObject().ToDictionary(library => library.Name, library => library.Value);
         var app = libraries.Keys.Single(name => name.StartsWith("plancake/", StringComparison.OrdinalIgnoreCase));
         var found = new List<string>();

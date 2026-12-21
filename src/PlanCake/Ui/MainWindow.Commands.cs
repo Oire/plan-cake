@@ -1,12 +1,13 @@
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using Oire.PlanCake.Notes;
 using Oire.PlanCake.Services;
 using Oire.PlanCake.Utils;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 using App = Oire.PlanCake.Utils.Constants.App;
+using ClipboardContent = Oire.PlanCake.Utils.ClipboardContent;
 
 namespace Oire.PlanCake.Ui;
 
@@ -50,19 +51,16 @@ internal sealed partial class MainWindow {
 
     /// <summary>File → Open: Markdown files first, then any file.</summary>
     private void ShowOpenDialog() {
-        using var dialog = new OpenFileDialog {
-            Title = _("Open"),
-            Filter = $"{_("Markdown files")} (*.md;*.markdown)|*.md;*.markdown|{_("All files")} (*.*)|*.*",
-            CheckFileExists = true,
-            RestoreDirectory = true,
-        };
+        using var dialog = new FileDialog(
+            this,
+            _("Open"),
+            _file is null ? String.Empty : Path.GetDirectoryName(_file.Path) ?? String.Empty,
+            wildcard: $"{_("Markdown files")} (*.md;*.markdown)|*.md;*.markdown|{_("All files")} (*.*)|*.*",
+            style: FileDialogStyle.Open | FileDialogStyle.FileMustExist
+        );
 
-        if (_file is not null && Path.GetDirectoryName(_file.Path) is { } folder) {
-            dialog.InitialDirectory = folder;
-        }
-
-        if (dialog.ShowDialog(this) == DialogResult.OK) {
-            OpenFile(dialog.FileName);
+        if (dialog.ShowModal() == StandardId.Ok) {
+            OpenFile(dialog.Path);
         } else {
             ReturnFocus();
         }
@@ -76,8 +74,11 @@ internal sealed partial class MainWindow {
         ClipboardContent content;
 
         try {
-            content = ClipboardClassifier.Classify(ClipboardDropList(), Clipboard.ContainsText() ? Clipboard.GetText() : null);
-        } catch (ExternalException ex) {
+            content = ClipboardClassifier.Classify(
+                Clipboard.HasFiles ? Clipboard.GetFiles() : null,
+                Clipboard.HasText ? Clipboard.GetText() : null
+            );
+        } catch (InvalidOperationException ex) {
             Log.Warning(ex, "Unable to read the clipboard");
             _announcer.Announce(_("Unable to read the clipboard"));
 
@@ -104,14 +105,6 @@ internal sealed partial class MainWindow {
         }
     }
 
-    private static List<string>? ClipboardDropList() {
-        if (!Clipboard.ContainsFileDropList()) {
-            return null;
-        }
-
-        return Clipboard.GetFileDropList().Cast<string?>().OfType<string>().ToList();
-    }
-
     /// <summary>File → Open from link: asks for a link, starting with the one on the clipboard, if any.</summary>
     private void ShowOpenLinkDialog() {
         if (_download is not null) {
@@ -123,16 +116,16 @@ internal sealed partial class MainWindow {
         string? initialUrl = null;
 
         try {
-            if (Clipboard.ContainsText() && UrlHelper.IsValidHttpUrl(Clipboard.GetText(), out var url)) {
+            if (Clipboard.HasText && UrlHelper.IsValidHttpUrl(Clipboard.GetText(), out var url)) {
                 initialUrl = url;
             }
-        } catch (ExternalException ex) {
+        } catch (InvalidOperationException ex) {
             Log.Debug(ex, "Unable to read the clipboard for a link");
         }
 
-        using var dialog = new OpenLinkDialog(initialUrl);
+        using var dialog = new OpenLinkDialog(this, initialUrl);
 
-        if (dialog.ShowDialog(this) == DialogResult.OK) {
+        if (dialog.ShowModal() == StandardId.Ok) {
             DownloadAndOpen(dialog.Url);
         } else {
             ReturnFocus();
@@ -169,7 +162,7 @@ internal sealed partial class MainWindow {
             // Nothing may leave an async void: it would end up in the unhandled-exception handler.
             Log.Error(ex, "Download of {Url} failed", UrlHelper.ForLog(url));
 
-            if (!IsDisposed && !Disposing) {
+            if (!_closed) {
                 _announcer.Announce(_("The download failed: {0}", ex.Message));
             }
 
@@ -178,7 +171,7 @@ internal sealed partial class MainWindow {
             _download = null;
         }
 
-        if (IsDisposed || Disposing) {
+        if (_closed) {
             return;
         }
 
@@ -260,39 +253,37 @@ internal sealed partial class MainWindow {
             return;
         }
 
-        using var dialog = new SaveFileDialog {
-            Title = _("Export notes"),
-            Filter = $"{_("JSON files")} (*.json)|*.json|{_("All files")} (*.*)|*.*",
-            FileName = $"{Path.GetFileNameWithoutExtension(_file.Path)}.notes.json",
-            OverwritePrompt = true,
-            RestoreDirectory = true,
-        };
+        using var dialog = new FileDialog(
+            this,
+            _("Export notes"),
+            Path.GetDirectoryName(_file.Path) ?? String.Empty,
+            $"{Path.GetFileNameWithoutExtension(_file.Path)}.notes.json",
+            $"{_("JSON files")} (*.json)|*.json|{_("All files")} (*.*)|*.*",
+            FileDialogStyle.Save | FileDialogStyle.OverwritePrompt
+        );
 
-        if (Path.GetDirectoryName(_file.Path) is { } folder) {
-            dialog.InitialDirectory = folder;
-        }
-
-        if (dialog.ShowDialog(this) != DialogResult.OK) {
+        if (dialog.ShowModal() != StandardId.Ok) {
             ReturnFocus();
             return;
         }
 
+        var output = dialog.Path;
         var count = _render.Notes.Count;
 
         try {
-            File.WriteAllBytes(dialog.FileName, NotesJson.SerializeToUtf8(_render.Notes));
+            File.WriteAllBytes(output, NotesJson.SerializeToUtf8(_render.Notes));
         } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException
                                          or NotSupportedException) {
-            Log.Error(ex, "Unable to export the notes to {Path}", dialog.FileName);
-            ShowError(_("Unable to write {0}: {1}", dialog.FileName, ex.Message));
+            Log.Error(ex, "Unable to export the notes to {Path}", output);
+            ShowError(_("Unable to write {0}: {1}", output, ex.Message));
             ReturnFocus();
             return;
         }
 
-        Log.Information("Exported {Count} notes of {Path} to {Output}", count, _file.Path, dialog.FileName);
+        Log.Information("Exported {Count} notes of {Path} to {Output}", count, _file.Path, output);
         ReturnFocus();
         _announcer.Announce(_n(
-            "Exported {0} note to {1}", "Exported {0} notes to {1}", count, count, Path.GetFileName(dialog.FileName)
+            "Exported {0} note to {1}", "Exported {0} notes to {1}", count, count, Path.GetFileName(output)
         ));
     }
 
@@ -363,23 +354,22 @@ internal sealed partial class MainWindow {
         DialogHelper.Show(
             _("The user manual could not be found."),
             _("User manual"),
-            MessageBoxButtons.OK,
-            MessageBoxIcon.Warning
+            MessageIcon.Warning
         );
         ReturnFocus();
     }
 
     /// <summary>Help → Keyboard shortcuts.</summary>
     private void ShowShortcuts() {
-        using var dialog = new ShortcutsDialog(ShortcutsDialog.BuildRows());
-        dialog.ShowDialog(this);
+        using var dialog = new ShortcutsDialog(this, ShortcutsDialog.BuildRows());
+        dialog.ShowModal();
         ReturnFocus();
     }
 
     /// <summary>Help → About PlanCake.</summary>
     private void ShowAbout() {
-        using var dialog = new AboutDialog();
-        dialog.ShowDialog(this);
+        using var dialog = new AboutDialog(this);
+        dialog.ShowModal();
         ReturnFocus();
     }
 }

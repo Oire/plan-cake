@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Text.Json;
 using Oire.PlanCake.Rendering;
 using Oire.PlanCake.Utils.Enums;
@@ -30,7 +31,7 @@ internal sealed record PageState(
 
 /// <summary>
 /// What the window is to do about a page message (<see cref="PageMessageRouter.Route"/>). The
-/// window does the work itself: dialogs and menus, deferred with <c>BeginInvoke</c>, since the
+/// window does the work itself: dialogs and menus, deferred with <c>Defer</c>, since the
 /// message arrives inside a WebView2 event.
 /// </summary>
 internal abstract record PageIntent {

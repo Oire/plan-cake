@@ -19,7 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: windows-latest
-    # A hung test (a named pipe, an STA form) would otherwise hold the runner for six hours.
+    # A hung test (a named pipe, a window) would otherwise hold the runner for six hours.
     timeout-minutes: 20
 
     steps:
@@ -44,6 +44,7 @@ jobs:
           key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'global.json') }}
           restore-keys: nuget-${{ runner.os }}-
 
+      # The build compiles the PO catalogs with msgfmt and embeds them in PlanCake.
       - name: Install gettext
         shell: pwsh
         run: |
@@ -72,13 +73,6 @@ jobs:
           $msgfmt = Join-Path $root "bin\msgfmt.exe"
           if (-not (Test-Path $msgfmt)) { throw "msgfmt.exe not found at $msgfmt" }
           Split-Path $msgfmt | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-
-      # MO files are build output and are gitignored, so a clean checkout has only the PO
-      # sources. Without this the locale folders never reach the build output, and
-      # Localization.GetCurrentCulture silently falls back to en-US for every language.
-      - name: Compile translations
-        shell: pwsh
-        run: ./src/PlanCake/locale/scripts/Compile-Translations.ps1 -Strict
 
       - name: Restore dependencies
         run: dotnet restore

@@ -13,41 +13,122 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: GetText.NET Extractor\n"
 
-#: ..\..\Cli\CliRunner.cs:392
-msgid "--single-token and --close-marker cannot be used together."
+#: Cli/CliRunner.cs:59
+#, csharp-format
+msgid "Unrecognized option: {0}"
+msgstr "Unbekannte Option: {0}"
+
+#: Cli/CliRunner.cs:63
+#, csharp-format
+msgid "Unrecognized command: {0}. Did you mean {1}?"
+msgstr "Unbekannter Befehl: {0}. Meinten Sie {1}?"
+
+#: Cli/CliRunner.cs:71
+msgid ""
+"PlanCake: read Markdown files comfortably and leave notes right where they "
+"belong. Without a command, \"plancake [file]\" opens the window, with the "
+"file if one is given."
 msgstr ""
-"--single-token und --close-marker können nicht zusammen verwendet werden."
+"PlanCake: Markdown-Dateien bequem lesen und Notizen genau dort hinterlassen, "
+"wo sie hingehören. Ohne Befehl öffnet \"plancake [file]\" das Fenster, mit "
+"der Datei, falls eine angegeben ist."
 
-#: ..\..\Ui\MainWindow.cs:339
+#: Cli/CliRunner.cs:74
+msgid ""
+"Exit codes: 0 when the command succeeds, 1 on an error, 3 when \"check\" "
+"finds notes."
+msgstr ""
+"Exitcodes: 0, wenn der Befehl gelingt, 1 bei einem Fehler, 3, wenn „check“ "
+"Notizen findet."
+
+#: Cli/CliRunner.cs:75
+msgid ""
+"The user manual describes every command: press F1 in the window, or open "
+"help\\<language>\\manual.html in the folder of plancake.exe."
+msgstr ""
+"Das Benutzerhandbuch beschreibt jeden Befehl: Drücken Sie F1 im Fenster, "
+"oder öffnen Sie help\\<Sprache>\\manual.html im Ordner von plancake.exe."
+
+#: Cli/CliRunner.cs:170 Program.cs:219 Ui/SettingsDialog.cs:278
 #, csharp-format
-msgid "{0} - {1}"
-msgstr "{0} - {1}"
+msgid "Error: {0}"
+msgstr "Fehler: {0}"
 
-#: ..\..\Cli\CliRunner.cs:414 ..\..\Ui\MainWindow.Opening.cs:57
+#: Cli/CliRunner.cs:183
+msgid "The Markdown file to list the notes of"
+msgstr "Die Markdown-Datei, deren Notizen aufgelistet werden sollen"
+
+#: Cli/CliRunner.cs:184
+msgid "Print the notes as JSON"
+msgstr "Die Notizen als JSON ausgeben"
+
+#: Cli/CliRunner.cs:186
+msgid "Write to this file (UTF-8 without BOM) instead of the standard output"
+msgstr "In diese Datei (UTF-8 ohne BOM) statt in die Standardausgabe schreiben"
+
+#: Cli/CliRunner.cs:189
+msgid "List the notes of a file with the blocks they follow"
+msgstr "Die Notizen einer Datei mit den Blöcken auflisten, auf die sie folgen"
+
+#: Cli/CliRunner.cs:203 Cli/CliRunner.cs:347
 #, csharp-format
-msgid "{0} is a folder, not a file."
-msgstr "{0} ist ein Ordner, keine Datei."
+msgid "The output file cannot be the file itself: {0}"
+msgstr "Die Ausgabedatei darf nicht die Datei selbst sein: {0}"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:71
+#: Cli/CliRunner.cs:219
+msgid "The Markdown file to check for notes"
+msgstr "Die Markdown-Datei, die auf Notizen geprüft werden soll"
+
+#: Cli/CliRunner.cs:221
+msgid "Print how many notes a file has; exit code 3 when it has any"
+msgstr ""
+"Ausgeben, wie viele Notizen eine Datei hat; Exitcode 3, wenn sie welche hat"
+
+#: Cli/CliRunner.cs:236
 #, csharp-format
-msgid "{0} is back and was reloaded."
-msgstr "{0} ist wieder da und wurde neu geladen."
+msgid "{0} note"
+msgid_plural "{0} notes"
+msgstr[0] "{0} Notiz"
+msgstr[1] "{0} Notizen"
 
-#: ..\..\Ui\MainWindow.Notes.cs:191
+#: Cli/CliRunner.cs:245
+msgid "The Markdown file to remove every note from"
+msgstr "Die Markdown-Datei, aus der alle Notizen entfernt werden sollen"
+
+#: Cli/CliRunner.cs:247
+msgid ""
+"Convert a file that is not UTF-8 to UTF-8 (without BOM), whatever the "
+"settings say"
+msgstr ""
+"Eine Datei, die nicht in UTF-8 vorliegt, unabhängig von den Einstellungen in "
+"UTF-8 (ohne BOM) konvertieren"
+
+#: Cli/CliRunner.cs:250
+msgid "Remove every note from a file"
+msgstr "Alle Notizen aus einer Datei entfernen"
+
+#: Cli/CliRunner.cs:263 Ui/MainWindow.Opening.cs:255
+#, csharp-format
+msgid "The file was converted from {0} to UTF-8."
+msgstr "Die Datei wurde von {0} in UTF-8 konvertiert."
+
+#: Cli/CliRunner.cs:272
 #, csharp-format
 msgid ""
-"{0} is no longer there: it was deleted, renamed or moved. Notes cannot be "
-"changed until it is back."
+"The encoding of {0} could not be recognized, so PlanCake never changes it."
 msgstr ""
-"{0} ist nicht mehr vorhanden: Die Datei wurde gelöscht, umbenannt oder "
-"verschoben. Notizen können erst wieder geändert werden, wenn sie zurück ist."
+"Die Codierung von {0} konnte nicht erkannt werden, daher ändert PlanCake die "
+"Datei nie."
 
-#: ..\..\Cli\CliRunner.cs:336
-#, csharp-format
-msgid "{0} is not a language code."
-msgstr "{0} ist kein Sprachcode."
+#: Cli/CliRunner.cs:280
+msgid ""
+"Nothing was removed: a note without a closing marker would take the rest of "
+"the file with it. Add the closing marker first."
+msgstr ""
+"Es wurde nichts entfernt: Eine Notiz ohne Endmarkierung würde den Rest der "
+"Datei mitnehmen. Fügen Sie zuerst die Endmarkierung hinzu."
 
-#: ..\..\Cli\CliRunner.cs:287
+#: Cli/CliRunner.cs:286
 #, csharp-format
 msgid ""
 "{0} is not in UTF-8 but in {1}, and it could not be converted, so PlanCake "
@@ -56,7 +137,7 @@ msgstr ""
 "{0} ist nicht in UTF-8, sondern in {1} codiert und konnte nicht konvertiert "
 "werden, daher ändert PlanCake die Datei nicht."
 
-#: ..\..\Cli\CliRunner.cs:294
+#: Cli/CliRunner.cs:293
 #, csharp-format
 msgid ""
 "{0} is not in UTF-8 but in {1}, so PlanCake does not change it. To convert "
@@ -68,215 +149,200 @@ msgstr ""
 "convert aus, oder aktivieren Sie in den Einstellungen von PlanCake das "
 "Konvertieren von Dateien, die nicht in UTF-8 vorliegen."
 
-#: ..\..\Ui\MainWindow.Commands.cs:35
+#: Cli/CliRunner.cs:304 Cli/CliRunner.cs:510 Ui/MainWindow.Commands.cs:278
 #, csharp-format
-msgid "{0} no longer exists and was removed from the history."
-msgstr "{0} existiert nicht mehr und wurde aus dem Verlauf entfernt."
+msgid "Unable to write {0}: {1}"
+msgstr "{0} kann nicht geschrieben werden: {1}"
 
-#: ..\..\Cli\CliRunner.cs:236
+#: Cli/CliRunner.cs:309
 #, csharp-format
-msgid "{0} note"
-msgid_plural "{0} notes"
-msgstr[0] "{0} Notiz"
-msgstr[1] "{0} Notizen"
+msgid "Removed {0} note"
+msgid_plural "Removed {0} notes"
+msgstr[0] "{0} Notiz entfernt"
+msgstr[1] "{0} Notizen entfernt"
 
-#: ..\..\Notes\NoteActionRunner.cs:182
+#: Cli/CliRunner.cs:318
+msgid "The Markdown file to export"
+msgstr "Die zu exportierende Markdown-Datei"
+
+#: Cli/CliRunner.cs:320
+msgid "The HTML file to write"
+msgstr "Die zu schreibende HTML-Datei"
+
+#: Cli/CliRunner.cs:324
+msgid ""
+"The language of the document, such as en or fr (default: the document "
+"language in the settings)"
+msgstr ""
+"Die Sprache des Dokuments, z. B. en oder fr (Standard: die Dokumentsprache "
+"in den Einstellungen)"
+
+#: Cli/CliRunner.cs:327
+msgid "Export a file as standalone HTML with its notes"
+msgstr "Eine Datei mit ihren Notizen als eigenständiges HTML exportieren"
+
+#: Cli/CliRunner.cs:336
+#, csharp-format
+msgid "{0} is not a language code."
+msgstr "{0} ist kein Sprachcode."
+
+#: Cli/CliRunner.cs:365
+msgid "The marker a note starts with (default: the one in the settings)"
+msgstr ""
+"Die Markierung, mit der eine Notiz beginnt (Standard: die in den "
+"Einstellungen)"
+
+#: Cli/CliRunner.cs:369
+msgid "The marker a note ends with (default: the one in the settings)"
+msgstr ""
+"Die Markierung, mit der eine Notiz endet (Standard: die in den Einstellungen)"
+
+#: Cli/CliRunner.cs:373
+msgid "A note has no closing marker and ends with its line"
+msgstr "Eine Notiz hat keine Endmarkierung und endet mit ihrer Zeile"
+
+#: Cli/CliRunner.cs:392
+msgid "--single-token and --close-marker cannot be used together."
+msgstr ""
+"--single-token und --close-marker können nicht zusammen verwendet werden."
+
+#: Cli/CliRunner.cs:414 Ui/MainWindow.Opening.cs:59
+#, csharp-format
+msgid "{0} is a folder, not a file."
+msgstr "{0} ist ein Ordner, keine Datei."
+
+#: Cli/CliRunner.cs:427 Ui/MainWindow.Opening.cs:149
+#, csharp-format
+msgid "The file {0} does not exist."
+msgstr "Die Datei {0} existiert nicht."
+
+#: Cli/CliRunner.cs:433 Ui/MainWindow.Opening.cs:52
+#: Ui/MainWindow.Opening.cs:155
+#, csharp-format
+msgid "Unable to open {0}: {1}"
+msgstr "{0} kann nicht geöffnet werden: {1}"
+
+#: Cli/CliRunner.cs:439
+#, csharp-format
+msgid ""
+"Warning: {0} is in {1} but has an invalid byte on line {2}, which shows as a "
+"replacement character."
+msgstr ""
+"Warnung: {0} ist in {1} codiert, enthält aber in Zeile {2} ein ungültiges "
+"Byte, das als Ersatzzeichen angezeigt wird."
+
+#: Cli/CliRunner.cs:444
+#, csharp-format
+msgid ""
+"Warning: the encoding of {0} could not be recognized; what could not be "
+"decoded shows as replacement characters."
+msgstr ""
+"Warnung: Die Codierung von {0} konnte nicht erkannt werden; was nicht "
+"decodiert werden konnte, wird als Ersatzzeichen angezeigt."
+
+#: Cli/CliRunner.cs:465
+#, csharp-format
+msgid ""
+"Warning: the note on line {0} has no closing marker, so it runs to the end "
+"of the file."
+msgstr ""
+"Warnung: Die Notiz in Zeile {0} hat keine Endmarkierung und reicht daher bis "
+"zum Ende der Datei."
+
+#: Notes/NoteActionRunner.cs:109
+#, csharp-format
+msgid ""
+"The note on line {0} has no closing marker, so it runs to the end of the "
+"file, and a note added here would become part of it. Add the closing marker "
+"in an editor first."
+msgstr ""
+"Die Notiz in Zeile {0} hat keine Endmarkierung und reicht daher bis zum Ende "
+"der Datei; eine hier hinzugefügte Notiz würde Teil davon. Fügen Sie die "
+"Endmarkierung zuerst in einem Editor hinzu."
+
+#: Notes/NoteActionRunner.cs:113
+#, csharp-format
+msgid ""
+"The note on line {0} has no closing marker, so it runs to the end of the "
+"file, and changing it would change the rest of the file too. Add the closing "
+"marker in an editor first."
+msgstr ""
+"Die Notiz in Zeile {0} hat keine Endmarkierung und reicht daher bis zum Ende "
+"der Datei; sie zu ändern würde auch den Rest der Datei ändern. Fügen Sie die "
+"Endmarkierung zuerst in einem Editor hinzu."
+
+#: Notes/NoteActionRunner.cs:124
+msgid "The note is empty."
+msgstr "Die Notiz ist leer."
+
+#: Notes/NoteActionRunner.cs:126
+#, csharp-format
+msgid "The note cannot contain {0}, which marks the end of a note."
+msgstr ""
+"Die Notiz darf {0} nicht enthalten, da dies das Ende einer Notiz markiert."
+
+#: Notes/NoteActionRunner.cs:128
+#, csharp-format
+msgid "The note cannot contain {0}, which marks the start of a note."
+msgstr ""
+"Die Notiz darf {0} nicht enthalten, da dies den Anfang einer Notiz markiert."
+
+#: Notes/NoteActionRunner.cs:129
+msgid "The note cannot contain a line break."
+msgstr "Die Notiz darf keinen Zeilenumbruch enthalten."
+
+#: Notes/NoteActionRunner.cs:146
+msgid "Note added"
+msgstr "Notiz hinzugefügt"
+
+#: Notes/NoteActionRunner.cs:153
+msgid "Note edited"
+msgstr "Notiz bearbeitet"
+
+#: Notes/NoteActionRunner.cs:162
+msgid "Note deleted"
+msgstr "Notiz gelöscht"
+
+#: Notes/NoteActionRunner.cs:163 Notes/NoteActionRunner.cs:184
+#: Notes/NoteActionRunner.cs:204 Notes/NoteActionRunner.cs:258
+#: Ui/MainWindow.Notes.cs:203
+msgid "The file changed. Please try again."
+msgstr "Die Datei hat sich geändert. Bitte versuchen Sie es erneut."
+
+#: Notes/NoteActionRunner.cs:179 Ui/MainWindow.Notes.cs:347
+msgid "There are no notes to delete."
+msgstr "Es gibt keine Notizen zum Löschen."
+
+#: Notes/NoteActionRunner.cs:182
 #, csharp-format
 msgid "{0} note deleted"
 msgid_plural "All {0} notes deleted"
 msgstr[0] "{0} Notiz gelöscht"
 msgstr[1] "Alle {0} Notizen gelöscht"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:103
-#, csharp-format
-msgid "{0} was changed outside PlanCake. Reload it?"
-msgstr "{0} wurde außerhalb von PlanCake geändert. Neu laden?"
+#: Notes/NoteActionRunner.cs:201
+msgid "Task checked"
+msgstr "Aufgabe abgehakt"
 
-#: ..\..\Ui\MainWindow.Menu.cs:96
-msgid "&About PlanCake"
-msgstr "Ü&ber PlanCake"
+#: Notes/NoteActionRunner.cs:201
+msgid "Task unchecked"
+msgstr "Häkchen der Aufgabe entfernt"
 
-#: ..\..\Ui\MainWindow.Notes.cs:256
-msgid "&Add note..."
-msgstr "Notiz &hinzufügen..."
+#: Notes/NoteActionRunner.cs:211 Ui/MainWindow.Notes.cs:215
+msgid "Nothing to undo"
+msgstr "Nichts zum Rückgängigmachen"
 
-#: ..\..\Ui\MainWindow.Menu.cs:75
-msgid "&Back"
-msgstr "&Zurück"
-
-#: ..\..\Ui\NoteDialog.Designer.cs:98 ..\..\Ui\OpeningDialog.Designer.cs:66
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:70
-#: ..\..\Ui\SettingsDialog.Designer.cs:404
-msgid "&Cancel"
-msgstr "&Abbrechen"
-
-#: ..\..\Ui\MainWindow.Menu.cs:95
-msgid "&Check for updates"
-msgstr "Nach &Updates suchen"
-
-#: ..\..\Ui\ShortcutsDialog.Designer.cs:63
-msgid "&Close"
-msgstr "&Schließen"
-
-#: ..\..\Ui\MainWindow.Notes.cs:268
-msgid "&Copy block text"
-msgstr "Blocktext &kopieren"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:135
-msgid "&Copy info"
-msgstr "Info &kopieren"
-
-#: ..\..\Ui\MainWindow.Menu.cs:37
-msgid "&Delete all notes"
-msgstr "&Alle Notizen löschen"
-
-#: ..\..\Ui\MainWindow.Menu.cs:82 ..\..\Ui\MainWindow.NotesList.cs:82
-#: ..\..\Ui\MainWindow.Notes.cs:264
-msgid "&Delete note"
-msgstr "Notiz &löschen"
-
-#: ..\..\Ui\MainWindow.Menu.cs:60
-msgid "&Document language"
-msgstr "&Dokumentsprache"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:154
-msgid "&Document language:"
-msgstr "&Dokumentsprache:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:33
-msgid "&Edit"
-msgstr "&Bearbeiten"
-
-#: ..\..\Ui\MainWindow.Menu.cs:81 ..\..\Ui\MainWindow.NotesList.cs:81
-#: ..\..\Ui\MainWindow.Notes.cs:260
-msgid "&Edit note..."
-msgstr "Notiz &bearbeiten..."
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:314
-msgid "&Enter or a click on a block:"
-msgstr "Eingabetaste oder &Mausklick auf einen Block:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:20
-msgid "&File"
-msgstr "&Datei"
-
-#: ..\..\Ui\MainWindow.Menu.cs:76
-msgid "&Forward"
-msgstr "&Vorwärts"
-
-#: ..\..\Ui\MainWindow.Menu.cs:91
-msgid "&Help"
-msgstr "&Hilfe"
-
-#: ..\..\Ui\MainWindow.Menu.cs:48
-msgid "&Interface language"
-msgstr "&Oberflächensprache"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:138
-msgid "&Interface language:"
-msgstr "Oberflächen&sprache:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:93
-msgid "&Keyboard shortcuts"
-msgstr "&Tastenkombinationen"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:143
-msgid "&Licenses"
-msgstr "&Lizenzen"
-
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:48
-msgid "&Link:"
-msgstr "&Link:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:84
-msgid "&Next note"
-msgstr "&Nächste Notiz"
-
-#: ..\..\Ui\NoteDialog.Designer.cs:72
-msgid "&Note:"
-msgstr "&Notiz:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:80
-msgid "&Notes"
-msgstr "&Notizen"
-
-#: ..\..\Ui\MainWindow.Menu.cs:41
-msgid "&Notes list"
-msgstr "&Notizliste"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:163 ..\..\Ui\NoteDialog.Designer.cs:92
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:64
-#: ..\..\Ui\SettingsDialog.Designer.cs:398
-msgid "&OK"
-msgstr "&OK"
-
-#: ..\..\Ui\MainWindow.Menu.cs:21
-msgid "&Open..."
-msgstr "Ö&ffnen..."
-
-#: ..\..\Ui\MainWindow.Menu.cs:85
-msgid "&Previous note"
-msgstr "&Vorherige Notiz"
-
-#: ..\..\Ui\MainWindow.Menu.cs:35
-msgid "&Redo"
-msgstr "&Wiederholen"
-
-#: ..\..\Ui\MainWindow.Menu.cs:77
-msgid "&Reload"
-msgstr "Neu &laden"
-
-#: ..\..\Ui\MainWindow.Menu.cs:28
-msgid "&Settings..."
-msgstr "Ein&stellungen..."
-
-#: ..\..\Ui\MainWindow.Menu.cs:42
-msgid "&Switch pane"
-msgstr "&Bereich wechseln"
-
-#: ..\..\Ui\MainWindow.Menu.cs:34
-msgid "&Undo"
-msgstr "&Rückgängig"
-
-#: ..\..\Ui\MainWindow.Menu.cs:92
-msgid "&User manual"
-msgstr "Benutzer&handbuch"
-
-#: ..\..\Ui\MainWindow.Menu.cs:40
-msgid "&View"
-msgstr "&Ansicht"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:170
-msgid "&When the file changes on disk:"
-msgstr "&Wenn sich die Datei auf dem Datenträger ändert:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:43
-msgid "&Wider notes list"
-msgstr "Notizliste verbrei&tern"
-
-#: ..\..\Ui\MainWindow.Menu.cs:71
-msgid "&Zoom in"
-msgstr "Ver&größern"
-
-#: ..\..\Ui\MainWindow.Commands.cs:118 ..\..\Ui\MainWindow.Commands.cs:148
-msgid "A download is already in progress."
-msgstr "Es läuft bereits ein Download."
-
-#: ..\..\Utils\LocalizedText.cs:22
-msgid "A marker cannot contain a line break."
-msgstr "Eine Markierung darf keinen Zeilenumbruch enthalten."
-
-#: ..\..\Ui\SettingsDialog.cs:83
-msgid "A marker cannot start or end with a double quote."
+#: Notes/NoteActionRunner.cs:222 Notes/NoteActionRunner.cs:240
+msgid "The file changed, so there is nothing more to undo or redo."
 msgstr ""
-"Eine Markierung darf nicht mit einem doppelten Anführungszeichen beginnen "
-"oder enden."
+"Die Datei hat sich geändert, daher gibt es nichts mehr rückgängig zu machen "
+"oder zu wiederholen."
 
-#: ..\..\Utils\LocalizedText.cs:21
-msgid "A marker cannot start or end with a space."
-msgstr "Eine Markierung darf nicht mit einem Leerzeichen beginnen oder enden."
+#: Notes/NoteActionRunner.cs:229 Ui/MainWindow.Notes.cs:215
+msgid "Nothing to redo"
+msgstr "Nichts zum Wiederholen"
 
-#: ..\..\Notes\NoteActionRunner.cs:287
+#: Notes/NoteActionRunner.cs:286
 msgid ""
 "A note added here would be inside a code block that is never closed, so it "
 "would not count as a note. Close the code block in an editor first."
@@ -285,545 +351,566 @@ msgstr ""
 "wird, und würde daher nicht als Notiz gelten. Schließen Sie den Codeblock "
 "zuerst in einem Editor."
 
-#: ..\..\Cli\CliRunner.cs:373
-msgid "A note has no closing marker and ends with its line"
-msgstr "Eine Notiz hat keine Endmarkierung und endet mit ihrer Zeile"
+#: Notes/NoteActionRunner.cs:292
+#, csharp-format
+msgid "Unable to write the file: {0}"
+msgstr "Die Datei kann nicht geschrieben werden: {0}"
 
-#: ..\..\Ui\MainWindow.Opening.cs:259
-msgid "A note has no closing marker, so it runs to the end of the file."
+#: Notes/NoteActionRunner.cs:301
+msgid "Undone: note added"
+msgstr "Hinzufügen der Notiz rückgängig gemacht"
+
+#: Notes/NoteActionRunner.cs:302
+msgid "Undone: note edited"
+msgstr "Bearbeiten der Notiz rückgängig gemacht"
+
+#: Notes/NoteActionRunner.cs:303
+msgid "Undone: note deleted"
+msgstr "Löschen der Notiz rückgängig gemacht"
+
+#: Notes/NoteActionRunner.cs:304
+msgid "Undone: all notes deleted"
+msgstr "Löschen aller Notizen rückgängig gemacht"
+
+#: Notes/NoteActionRunner.cs:305
+msgid "Undone: task checked"
+msgstr "Abhaken der Aufgabe rückgängig gemacht"
+
+#: Notes/NoteActionRunner.cs:306
+msgid "Undone: task unchecked"
+msgstr "Entfernen des Häkchens rückgängig gemacht"
+
+#: Notes/NoteActionRunner.cs:311
+msgid "Redone: note added"
+msgstr "Hinzufügen der Notiz wiederholt"
+
+#: Notes/NoteActionRunner.cs:312
+msgid "Redone: note edited"
+msgstr "Bearbeiten der Notiz wiederholt"
+
+#: Notes/NoteActionRunner.cs:313
+msgid "Redone: note deleted"
+msgstr "Löschen der Notiz wiederholt"
+
+#: Notes/NoteActionRunner.cs:314
+msgid "Redone: all notes deleted"
+msgstr "Löschen aller Notizen wiederholt"
+
+#: Notes/NoteActionRunner.cs:315
+msgid "Redone: task checked"
+msgstr "Abhaken der Aufgabe wiederholt"
+
+#: Notes/NoteActionRunner.cs:316
+msgid "Redone: task unchecked"
+msgstr "Entfernen des Häkchens wiederholt"
+
+#: Program.cs:143
+#, csharp-format
+msgid "Something went wrong: {0}"
+msgstr "Etwas ist schiefgelaufen: {0}"
+
+#: Program.cs:145
+msgid "The details are in the log. Keep PlanCake open?"
+msgstr "Die Einzelheiten stehen im Protokoll. PlanCake geöffnet lassen?"
+
+#: Program.cs:146 Program.cs:176 Ui/AboutDialog.cs:103 Ui/AboutDialog.cs:133
+#: Ui/MainWindow.cs:294 Ui/MainWindow.cs:405 Ui/SettingsDialog.cs:339
+msgid "Error"
+msgstr "Fehler"
+
+#: Program.cs:164
+#, csharp-format
+msgid "PlanCake could not start: {0}"
+msgstr "PlanCake konnte nicht gestartet werden: {0}"
+
+#: Program.cs:166
+#, csharp-format
+msgid "The details are in the logs in {0}. Please report the problem at {1}."
 msgstr ""
-"Eine Notiz hat keine Endmarkierung und reicht daher bis zum Ende der Datei."
+"Die Einzelheiten stehen in den Protokollen im Ordner {0}. Bitte melden Sie "
+"das Problem unter {1}."
 
-#: ..\..\Ui\AboutDialog.cs:26 ..\..\Ui\HostCommands.cs:132
+#: Program.cs:175
+msgid "Open the log folder now?"
+msgstr "Den Protokollordner jetzt öffnen?"
+
+#: Program.cs:242
+msgid ""
+"PlanCake needs the Microsoft Edge WebView2 Runtime, which is not installed "
+"on this computer."
+msgstr ""
+"PlanCake benötigt die Microsoft Edge WebView2-Runtime, die auf diesem "
+"Computer nicht installiert ist."
+
+#: Program.cs:244
+#, csharp-format
+msgid "You can download it from {0}. Open the download page now?"
+msgstr "Sie können sie von {0} herunterladen. Die Downloadseite jetzt öffnen?"
+
+#: Program.cs:247
+msgid "WebView2 Runtime not found"
+msgstr "WebView2-Runtime nicht gefunden"
+
+#: Services/MarkdownDownloader.cs:113 Ui/OpenLinkDialog.cs:52
+msgid "Please enter a valid link starting with http:// or https://."
+msgstr ""
+"Bitte geben Sie einen gültigen Link ein, der mit http:// oder https:// "
+"beginnt."
+
+#: Services/MarkdownDownloader.cs:137
+#, csharp-format
+msgid "The download failed: the server answered {0} {1}."
+msgstr "Der Download ist fehlgeschlagen: Der Server antwortete mit {0} {1}."
+
+#: Services/MarkdownDownloader.cs:170
+#, csharp-format
+msgid "The download took longer than {0} seconds and was stopped."
+msgstr "Der Download dauerte länger als {0} Sekunden und wurde abgebrochen."
+
+#: Services/MarkdownDownloader.cs:177 Ui/MainWindow.Commands.cs:166
+#, csharp-format
+msgid "The download failed: {0}"
+msgstr "Der Download ist fehlgeschlagen: {0}"
+
+#: Services/MarkdownDownloader.cs:199
+#, csharp-format
+msgid "Unable to save the file to {0}: {1}"
+msgstr "Die Datei kann nicht unter {0} gespeichert werden: {1}"
+
+#: Services/MarkdownDownloader.cs:332
+msgid "This link leads to a web page, not a Markdown file."
+msgstr "Dieser Link führt zu einer Webseite, nicht zu einer Markdown-Datei."
+
+#: Services/MarkdownDownloader.cs:337
+#, csharp-format
+msgid "The file is larger than {0} MB, the most PlanCake downloads."
+msgstr ""
+"Die Datei ist größer als {0} MB, das Maximum, das PlanCake herunterlädt."
+
+#: Services/UpdateService.cs:354
+msgid "PlanCake is up to date."
+msgstr "PlanCake ist auf dem neuesten Stand."
+
+#: Services/UpdateService.cs:355
+msgid "The latest version of PlanCake is one you chose to skip."
+msgstr ""
+"Die neueste Version von PlanCake ist eine, die Sie überspringen wollten."
+
+#: Services/UpdateService.cs:356
+msgid "Update checks could not be started. The log has the details."
+msgstr ""
+"Die Prüfung auf Aktualisierungen konnte nicht gestartet werden. Die "
+"Einzelheiten stehen im Protokoll."
+
+#: Services/UpdateService.cs:357 Services/UpdateWindows.cs:49
+msgid "Unable to check for updates. Please try again later."
+msgstr ""
+"Aktualisierungen konnten nicht geprüft werden. Bitte versuchen Sie es später "
+"erneut."
+
+#: Services/UpdateWindows.cs:42
+#, csharp-format
+msgid ""
+"The update was downloaded to \"{0}\", but PlanCake doesn't know how to run "
+"it. Please run it yourself."
+msgstr ""
+"Das Update wurde nach „{0}“ heruntergeladen, aber PlanCake kann es nicht "
+"ausführen. Bitte führen Sie es selbst aus."
+
+#: Services/UpdateWindows.cs:45
+msgid "Your current version is up to date."
+msgstr "Ihre aktuelle Version ist auf dem neuesten Stand."
+
+#: Services/UpdateWindows.cs:47
+msgid "The latest available update was previously skipped."
+msgstr "Die letzte verfügbare Aktualisierung wurde zuvor übersprungen."
+
+#: Services/UpdateWindows.cs:57
+#, csharp-format
+msgid ""
+"The update could not be downloaded:\n"
+"{0}"
+msgstr ""
+"Das Update konnte nicht heruntergeladen werden:\n"
+"{0}"
+
+#: Services/UpdateWindows.cs:71 Ui/DownloadProgressDialog.cs:33
+#: Ui/UpdateAvailableDialog.cs:21
+msgid "Software Update"
+msgstr "Softwareaktualisierung"
+
+#: Ui/AboutDialog.cs:28 Ui/HostCommands.cs:131
 msgid "About PlanCake"
 msgstr "Über PlanCake"
 
-#: ..\..\Ui\NoteDialog.cs:54
-msgid "Add note"
-msgstr "Notiz hinzufügen"
-
-#: ..\..\Ui\SettingsDialog.cs:102
-msgid "Adds a note"
-msgstr "Fügt eine Notiz hinzu"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:343
-msgid "Advanced"
-msgstr "Erweitert"
-
-#: ..\..\Ui\MainWindow.Commands.cs:55 ..\..\Ui\MainWindow.Commands.cs:265
-msgid "All files"
-msgstr "Alle Dateien"
-
-#: ..\..\Ui\HostCommands.cs:149
-msgid "Alt"
-msgstr "Alt"
-
-#: ..\..\Ui\HostCommands.cs:174
-msgid "Applications"
-msgstr "Anwendungstaste"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:195
-msgid "Ask before checking or unchecking a &task"
-msgstr "Vor dem Abha&ken einer Aufgabe oder dem Entfernen des Häkchens fragen"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:186
-msgid "Ask before deleting a &note"
-msgstr "Vor dem Löschen einer &Notiz fragen"
-
-#: ..\..\Ui\SettingsDialog.cs:98
-msgid "Ask before reloading it"
-msgstr "Vor dem Neuladen fragen"
-
-#: ..\..\Ui\HostCommands.cs:119
-msgid "Back to the previous file"
-msgstr "Zurück zur vorherigen Datei"
-
-#: ..\..\Ui\HostCommands.cs:169
-msgid "Backspace"
-msgstr "Rücktaste"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:48
-msgid "Block"
-msgstr "Block"
-
-#: ..\..\Ui\MainWindow.Notes.cs:308
-msgid "Block text copied"
-msgstr "Blocktext kopiert"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:213
-msgid "Check for &updates on startup"
-msgstr "Beim Start nach &Updates suchen"
-
-#: ..\..\Ui\MainWindow.Updates.cs:88
-msgid "Check for updates"
-msgstr "Nach Updates suchen"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:222
-msgid "Check for updates in the &background:"
-msgstr "Im &Hintergrund nach Updates suchen:"
-
-#: ..\..\Ui\MainWindow.Notes.cs:179
-msgid "Check task"
-msgstr "Aufgabe abhaken"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:388
-msgid "Choose PlanCake for &Markdown files in Windows Settings..."
+#: Ui/AboutDialog.cs:38
+msgid "Read Markdown files comfortably and leave notes right where they belong"
 msgstr ""
-"&PlanCake für Markdown-Dateien in den Windows-Einstellungen auswählen..."
+"Markdown-Dateien bequem lesen und Notizen genau dort hinterlassen, wo sie "
+"hingehören"
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:289
-msgid ""
-"Clo&sing marker (leave empty for a single marker that runs to the end of the "
-"line):"
-msgstr ""
-"&Endmarkierung (leer lassen für eine einzelne Markierung, die bis zum "
-"Zeilenende reicht):"
+#: Ui/AboutDialog.cs:40
+#, csharp-format
+msgid "Version {0}"
+msgstr "Version {0}"
 
-#: ..\..\Ui\HostCommands.cs:175
-msgid "Comma"
-msgstr "Komma"
+#: Ui/AboutDialog.cs:42
+msgid "PlanCake on GitHub"
+msgstr "PlanCake auf GitHub"
 
-#: ..\..\Ui\ShortcutsDialog.cs:29
-msgid "Command"
-msgstr "Befehl"
+#: Ui/AboutDialog.cs:43
+msgid "&Copy info"
+msgstr "Info &kopieren"
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:369
-msgid "Con&vert to UTF-8 on opening"
-msgstr "Beim Öffnen in UTF-8 kon&vertieren"
+#: Ui/AboutDialog.cs:44
+msgid "&Licenses"
+msgstr "&Lizenzen"
 
-#: ..\..\Cli\CliRunner.cs:247
-msgid ""
-"Convert a file that is not UTF-8 to UTF-8 (without BOM), whatever the "
-"settings say"
-msgstr ""
-"Eine Datei, die nicht in UTF-8 vorliegt, unabhängig von den Einstellungen in "
-"UTF-8 (ohne BOM) konvertieren"
+#: Ui/AboutDialog.cs:46 Ui/NoteDialog.cs:73 Ui/OpenLinkDialog.cs:23
+#: Ui/SettingsDialog.cs:122
+msgid "&OK"
+msgstr "&OK"
 
-#: ..\..\Ui\AboutDialog.cs:102
+#: Ui/AboutDialog.cs:103 Ui/AboutDialog.cs:133 Ui/MainWindow.Links.cs:83
+#, csharp-format
+msgid "Unable to open {0}"
+msgstr "{0} kann nicht geöffnet werden"
+
+#: Ui/AboutDialog.cs:141
 msgid "Copied"
 msgstr "Kopiert"
 
-#: ..\..\Ui\HostCommands.cs:145
+#: Ui/AboutDialog.cs:144
+msgid "Unable to copy to the clipboard."
+msgstr "Kopieren in die Zwischenablage nicht möglich."
+
+#: Ui/DownloadProgressDialog.cs:35
+#, csharp-format
+msgid "Downloading PlanCake {0}..."
+msgstr "PlanCake {0} wird heruntergeladen..."
+
+#: Ui/DownloadProgressDialog.cs:38
+msgid "&Install"
+msgstr "&Installieren"
+
+#: Ui/DownloadProgressDialog.cs:39 Ui/NoteDialog.cs:74 Ui/OpenLinkDialog.cs:24
+#: Ui/OpeningDialog.cs:36 Ui/SettingsDialog.cs:123
+msgid "&Cancel"
+msgstr "&Abbrechen"
+
+#: Ui/DownloadProgressDialog.cs:71
+#, csharp-format
+msgid "{0} of {1}"
+msgstr "{0} von {1}"
+
+#: Ui/DownloadProgressDialog.cs:82
+msgid "The download is complete."
+msgstr "Der Download ist abgeschlossen."
+
+#: Ui/DownloadProgressDialog.cs:83
+msgid "Choose Install to close PlanCake and install the update."
+msgstr ""
+"Wählen Sie „Installieren“, um PlanCake zu schließen und das Update zu "
+"installieren."
+
+#: Ui/DownloadProgressDialog.cs:89
+msgid "The download could not be verified, so it won't be installed."
+msgstr ""
+"Der Download konnte nicht überprüft werden und wird daher nicht installiert."
+
+#: Ui/DownloadProgressDialog.cs:90
+msgid "Please try again later, or download PlanCake from its website."
+msgstr ""
+"Bitte versuchen Sie es später erneut, oder laden Sie PlanCake von der "
+"Website herunter."
+
+#: Ui/DownloadProgressDialog.cs:91 Ui/DownloadProgressDialog.cs:111
+#: Ui/ShortcutsDialog.cs:41
+msgid "&Close"
+msgstr "&Schließen"
+
+#: Ui/DownloadProgressDialog.cs:109
+msgid "The update can't be installed."
+msgstr "Das Update kann nicht installiert werden."
+
+#: Ui/DownloadProgressDialog.cs:129
+#, csharp-format
+msgid "{0:0.0} MB"
+msgstr "{0:0.0} MB"
+
+#: Ui/DownloadProgressDialog.cs:130
+#, csharp-format
+msgid "{0:0} KB"
+msgstr "{0:0} KB"
+
+#: Ui/HostCommands.cs:112
+msgid "Open a file"
+msgstr "Eine Datei öffnen"
+
+#: Ui/HostCommands.cs:113
+msgid "Open from the clipboard"
+msgstr "Aus der Zwischenablage öffnen"
+
+#: Ui/HostCommands.cs:114
+msgid "Open from a link"
+msgstr "Über einen Link öffnen"
+
+#: Ui/HostCommands.cs:115
+msgid "Open in the editor"
+msgstr "Im Editor öffnen"
+
+#: Ui/HostCommands.cs:116 Ui/SettingsDialog.cs:61
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: Ui/HostCommands.cs:117
+msgid "Reload the file"
+msgstr "Die Datei neu laden"
+
+#: Ui/HostCommands.cs:118
+msgid "Back to the previous file"
+msgstr "Zurück zur vorherigen Datei"
+
+#: Ui/HostCommands.cs:119
+msgid "Forward to the next file"
+msgstr "Weiter zur nächsten Datei"
+
+#: Ui/HostCommands.cs:120
+msgid "Switch between the document and the notes list"
+msgstr "Zwischen dem Dokument und der Notizliste wechseln"
+
+#: Ui/HostCommands.cs:121
+msgid "Next note"
+msgstr "Nächste Notiz"
+
+#: Ui/HostCommands.cs:122
+msgid "Previous note"
+msgstr "Vorherige Notiz"
+
+#: Ui/HostCommands.cs:123
+msgid "Next block"
+msgstr "Nächster Block"
+
+#: Ui/HostCommands.cs:124
+msgid "Previous block"
+msgstr "Vorheriger Block"
+
+#: Ui/HostCommands.cs:125
+msgid "Undo"
+msgstr "Rückgängig"
+
+#: Ui/HostCommands.cs:126
+msgid "Redo"
+msgstr "Wiederholen"
+
+#: Ui/HostCommands.cs:127
+msgid "Zoom in"
+msgstr "Vergrößern"
+
+#: Ui/HostCommands.cs:128
+msgid "Zoom out"
+msgstr "Verkleinern"
+
+#: Ui/HostCommands.cs:129
+msgid "Reset zoom"
+msgstr "Zoom zurücksetzen"
+
+#: Ui/HostCommands.cs:130 Ui/MainWindow.Commands.cs:356
+msgid "User manual"
+msgstr "Benutzerhandbuch"
+
+#: Ui/HostCommands.cs:144
 msgid "Ctrl"
 msgstr "Strg"
 
-#: ..\..\Ui\HostCommands.cs:170
-msgid "Delete"
-msgstr "Entf"
+#: Ui/HostCommands.cs:148
+msgid "Alt"
+msgstr "Alt"
 
-#: ..\..\Ui\MainWindow.Notes.cs:362
-msgid "Delete all notes"
-msgstr "Alle Notizen löschen"
+#: Ui/HostCommands.cs:152
+msgid "Shift"
+msgstr "Umschalt"
 
-#: ..\..\Ui\MainWindow.Notes.cs:112
-msgid "Delete note"
-msgstr "Notiz löschen"
+#: Ui/HostCommands.cs:164
+msgid "Left Arrow"
+msgstr "Nach-links"
 
-#: ..\..\Ui\MainWindow.Notes.cs:361
-#, csharp-format
-msgid "Delete the note in this file?"
-msgid_plural "Delete all {0} notes in this file?"
-msgstr[0] "Die Notiz in dieser Datei löschen?"
-msgstr[1] "Alle {0} Notizen in dieser Datei löschen?"
+#: Ui/HostCommands.cs:165
+msgid "Right Arrow"
+msgstr "Nach-rechts"
 
-#: ..\..\Ui\MainWindow.Notes.cs:112
-#, csharp-format
-msgid ""
-"Delete this note?\n"
-"\n"
-"{0}"
-msgstr ""
-"Diese Notiz löschen?\n"
-"\n"
-"{0}"
+#: Ui/HostCommands.cs:166
+msgid "Up Arrow"
+msgstr "Nach-oben"
 
-#: ..\..\Ui\MainWindow.Settings.cs:202
-#, csharp-format
-msgid "Document language: {0}"
-msgstr "Dokumentsprache: {0}"
-
-#: ..\..\Ui\HostCommands.cs:168
+#: Ui/HostCommands.cs:167
 msgid "Down Arrow"
 msgstr "Nach-unten"
 
-#: ..\..\Ui\MainWindow.Commands.cs:191
-#, csharp-format
-msgid "Downloaded and saved to {0}"
-msgstr "Heruntergeladen und gespeichert unter {0}"
+#: Ui/HostCommands.cs:168
+msgid "Backspace"
+msgstr "Rücktaste"
 
-#: ..\..\Ui\MainWindow.Commands.cs:160
+#: Ui/HostCommands.cs:169
+msgid "Delete"
+msgstr "Entf"
+
+#: Ui/HostCommands.cs:170
+msgid "Enter"
+msgstr "Eingabe"
+
+#: Ui/HostCommands.cs:171
+msgid "Space"
+msgstr "Leertaste"
+
+#: Ui/HostCommands.cs:172
+msgid "Tab"
+msgstr "Tab"
+
+#: Ui/HostCommands.cs:173
+msgid "Applications"
+msgstr "Anwendungstaste"
+
+#: Ui/HostCommands.cs:174
+msgid "Comma"
+msgstr "Komma"
+
+#: Ui/HostCommands.cs:175
+msgid "Plus"
+msgstr "Plus"
+
+#: Ui/HostCommands.cs:176
+msgid "Minus"
+msgstr "Minus"
+
+#: Ui/HostCommands.cs:177
+msgid "Numpad Plus"
+msgstr "Plus (Ziffernblock)"
+
+#: Ui/HostCommands.cs:178
+msgid "Numpad Minus"
+msgstr "Minus (Ziffernblock)"
+
+#: Ui/MainWindow.Commands.cs:21
+#, csharp-format
+msgid "Zoom {0}%"
+msgstr "Zoom {0} %"
+
+#: Ui/MainWindow.Commands.cs:36
+#, csharp-format
+msgid "{0} no longer exists and was removed from the history."
+msgstr "{0} existiert nicht mehr und wurde aus dem Verlauf entfernt."
+
+#: Ui/MainWindow.Commands.cs:40
+msgid "No previous file"
+msgstr "Keine vorherige Datei"
+
+#: Ui/MainWindow.Commands.cs:40
+msgid "No next file"
+msgstr "Keine nächste Datei"
+
+#: Ui/MainWindow.Commands.cs:56
+msgid "Open"
+msgstr "Öffnen"
+
+#: Ui/MainWindow.Commands.cs:58
+msgid "Markdown files"
+msgstr "Markdown-Dateien"
+
+#: Ui/MainWindow.Commands.cs:58 Ui/MainWindow.Commands.cs:261
+msgid "All files"
+msgstr "Alle Dateien"
+
+#: Ui/MainWindow.Commands.cs:83
+msgid "Unable to read the clipboard"
+msgstr "Lesen der Zwischenablage nicht möglich"
+
+#: Ui/MainWindow.Commands.cs:98
+msgid "None of the copied files is a Markdown file (.md, .markdown)."
+msgstr "Keine der kopierten Dateien ist eine Markdown-Datei (.md, .markdown)."
+
+#: Ui/MainWindow.Commands.cs:101
+msgid "The clipboard holds no Markdown file or link."
+msgstr "Die Zwischenablage enthält weder eine Markdown-Datei noch einen Link."
+
+#: Ui/MainWindow.Commands.cs:111 Ui/MainWindow.Commands.cs:141
+msgid "A download is already in progress."
+msgstr "Es läuft bereits ein Download."
+
+#: Ui/MainWindow.Commands.cs:153
 #, csharp-format
 msgid "Downloading from {0}..."
 msgstr "Download von {0}..."
 
-#: ..\..\Ui\MainWindow.Menu.cs:30
-msgid "E&xit"
-msgstr "B&eenden"
-
-#: ..\..\Ui\NoteDialog.cs:54
-msgid "Edit note"
-msgstr "Notiz bearbeiten"
-
-#: ..\..\Ui\HostCommands.cs:171
-msgid "Enter"
-msgstr "Eingabe"
-
-#: ..\..\Ui\SettingsDialog.cs:108
+#: Ui/MainWindow.Commands.cs:184
 #, csharp-format
-msgid "Enter in the note dialo&g ({0} does the other):"
-msgstr "Eingabetaste im Noti&zdialog ({0} bewirkt das Gegenteil):"
+msgid "Downloaded and saved to {0}"
+msgstr "Heruntergeladen und gespeichert unter {0}"
 
-#: ..\..\Ui\MainWindow.cs:233 ..\..\Program.cs:107 ..\..\Program.cs:144
-#: ..\..\Program.cs:150 ..\..\Ui\AboutDialog.cs:63 ..\..\Ui\MainWindow.cs:319
-#: ..\..\Ui\AboutDialog.cs:93 ..\..\Ui\SettingsDialog.cs:215
-msgid "Error"
-msgstr "Fehler"
+#: Ui/MainWindow.Commands.cs:207 Ui/MainWindow.Commands.cs:252
+#: Ui/MainWindow.Commands.cs:296 Ui/MainWindow.Page.cs:119
+msgid "No file is open."
+msgstr "Keine Datei geöffnet."
 
-#: ..\..\Program.cs:183 ..\..\Cli\CliRunner.cs:170
-#: ..\..\Ui\SettingsDialog.cs:162
-#, csharp-format
-msgid "Error: {0}"
-msgstr "Fehler: {0}"
-
-#: ..\..\Ui\SettingsDialog.cs:125
-msgid "Every 3 days"
-msgstr "Alle 3 Tage"
-
-#: ..\..\Ui\ShortcutsDialog.cs:67
-msgid "Exit"
-msgstr "Beenden"
-
-#: ..\..\Cli\CliRunner.cs:74
-msgid ""
-"Exit codes: 0 when the command succeeds, 1 on an error, 3 when \"check\" "
-"finds notes."
-msgstr ""
-"Exitcodes: 0, wenn der Befehl gelingt, 1 bei einem Fehler, 3, wenn „check“ "
-"Notizen findet."
-
-#: ..\..\Ui\MainWindow.Menu.cs:26
-msgid "Export &notes..."
-msgstr "&Notizen exportieren..."
-
-#: ..\..\Cli\CliRunner.cs:327
-msgid "Export a file as standalone HTML with its notes"
-msgstr "Eine Datei mit ihren Notizen als eigenständiges HTML exportieren"
-
-#: ..\..\Ui\MainWindow.Commands.cs:264
+#: Ui/MainWindow.Commands.cs:258
 msgid "Export notes"
 msgstr "Notizen exportieren"
 
-#: ..\..\Ui\MainWindow.Commands.cs:295
+#: Ui/MainWindow.Commands.cs:261
+msgid "JSON files"
+msgstr "JSON-Dateien"
+
+#: Ui/MainWindow.Commands.cs:285
 #, csharp-format
 msgid "Exported {0} note to {1}"
 msgid_plural "Exported {0} notes to {1}"
 msgstr[0] "{0} Notiz nach {1} exportiert"
 msgstr[1] "{0} Notizen nach {1} exportiert"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:104
-msgid "File changed"
-msgstr "Datei geändert"
-
-#: ..\..\Ui\MainWindow.FileFollowing.cs:81
-#: ..\..\Ui\MainWindow.FileFollowing.cs:110 ..\..\Ui\MainWindow.Commands.cs:316
+#: Ui/MainWindow.Commands.cs:307 Ui/MainWindow.FileFollowing.cs:69
+#: Ui/MainWindow.FileFollowing.cs:98
 msgid "File reloaded"
 msgstr "Datei neu geladen"
 
-#: ..\..\Ui\MainWindow.Page.cs:124
+#: Ui/MainWindow.Commands.cs:328 Ui/MainWindow.Commands.cs:330
 #, csharp-format
-msgid "For the user manual, press {0}."
-msgstr "Für das Benutzerhandbuch drücken Sie {0}."
+msgid "Unable to reload {0}: {1}"
+msgstr "{0} kann nicht neu geladen werden: {1}"
 
-#: ..\..\Ui\HostCommands.cs:120
-msgid "Forward to the next file"
-msgstr "Weiter zur nächsten Datei"
+#: Ui/MainWindow.Commands.cs:355
+msgid "The user manual could not be found."
+msgstr "Das Benutzerhandbuch wurde nicht gefunden."
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:93
-msgid "General"
-msgstr "Allgemein"
+#: Ui/MainWindow.FileFollowing.cs:59
+#, csharp-format
+msgid "{0} is back and was reloaded."
+msgstr "{0} ist wieder da und wurde neu geladen."
 
-#: ..\..\Ui\ShortcutsDialog.cs:58
-msgid "In the document: add a note after a block, or edit a note"
+#: Ui/MainWindow.FileFollowing.cs:91
+#, csharp-format
+msgid "{0} was changed outside PlanCake. Reload it?"
+msgstr "{0} wurde außerhalb von PlanCake geändert. Neu laden?"
+
+#: Ui/MainWindow.FileFollowing.cs:92
+msgid "File changed"
+msgstr "Datei geändert"
+
+#: Ui/MainWindow.FileFollowing.cs:102
+msgid "The file was not reloaded. Press F5 to reload it."
 msgstr ""
-"Im Dokument: eine Notiz nach einem Block hinzufügen oder eine Notiz "
-"bearbeiten"
+"Die Datei wurde nicht neu geladen. Drücken Sie F5, um sie neu zu laden."
 
-#: ..\..\Ui\ShortcutsDialog.cs:61
-msgid "In the document: check or uncheck a task"
-msgstr "Im Dokument: eine Aufgabe abhaken oder das Häkchen entfernen"
-
-#: ..\..\Ui\ShortcutsDialog.cs:59
-msgid "In the document: menu of a block or a note"
-msgstr "Im Dokument: Menü eines Blocks oder einer Notiz"
-
-#: ..\..\Ui\ShortcutsDialog.cs:65
-msgid "In the notes list: delete the note"
-msgstr "In der Notizliste: die Notiz löschen"
-
-#: ..\..\Ui\ShortcutsDialog.cs:64
-msgid "In the notes list: go to the note in the document"
-msgstr "In der Notizliste: zur Notiz im Dokument springen"
-
-#: ..\..\Ui\ShortcutsDialog.cs:66
-msgid "In the notes list: menu of the note"
-msgstr "In der Notizliste: Menü der Notiz"
-
-#: ..\..\Ui\OpenLinkDialog.cs:49
-msgid "Invalid link"
-msgstr "Ungültiger Link"
-
-#: ..\..\Ui\MainWindow.Commands.cs:265
-msgid "JSON files"
-msgstr "JSON-Dateien"
-
-#: ..\..\Ui\ShortcutsDialog.Designer.cs:46 ..\..\Ui\ShortcutsDialog.cs:27
-#: ..\..\Ui\ShortcutsDialog.cs:33
-msgid "Keyboard shortcuts"
-msgstr "Tastenkombinationen"
-
-#: ..\..\Ui\HostCommands.cs:165
-msgid "Left Arrow"
-msgstr "Nach-links"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:47
-msgid "Lines"
-msgstr "Zeilen"
-
-#: ..\..\Cli\CliRunner.cs:189
-msgid "List the notes of a file with the blocks they follow"
-msgstr "Die Notizen einer Datei mit den Blöcken auflisten, auf die sie folgen"
-
-#: ..\..\Ui\MainWindow.Notes.cs:174
+#: Ui/MainWindow.Links.cs:35
 #, csharp-format
-msgid ""
-"Mark this task as done? The file on disk will be changed.\n"
-"\n"
-"{0}"
-msgstr ""
-"Diese Aufgabe als erledigt markieren? Die Datei auf dem Datenträger wird "
-"geändert.\n"
-"\n"
-"{0}"
+msgid "The link target does not exist: {0}"
+msgstr "Das Linkziel existiert nicht: {0}"
 
-#: ..\..\Ui\MainWindow.Notes.cs:175
+#: Ui/MainWindow.Links.cs:38
 #, csharp-format
-msgid ""
-"Mark this task as not done? The file on disk will be changed.\n"
-"\n"
-"{0}"
-msgstr ""
-"Diese Aufgabe als nicht erledigt markieren? Die Datei auf dem Datenträger "
-"wird geändert.\n"
-"\n"
-"{0}"
+msgid "This link cannot be opened: {0}"
+msgstr "Dieser Link kann nicht geöffnet werden: {0}"
 
-#: ..\..\Ui\MainWindow.Commands.cs:55
-msgid "Markdown files"
-msgstr "Markdown-Dateien"
-
-#: ..\..\Ui\HostCommands.cs:177
-msgid "Minus"
-msgstr "Minus"
-
-#: ..\..\Ui\MainWindow.Menu.cs:44
-msgid "N&arrower notes list"
-msgstr "Notizliste versch&mälern"
-
-#: ..\..\Ui\SettingsDialog.cs:128
-msgid "Never"
-msgstr "Nie"
-
-#: ..\..\Ui\MainWindow.Menu.cs:87
-msgid "Next &block"
-msgstr "Nächster Bl&ock"
-
-#: ..\..\Ui\HostCommands.cs:124
-msgid "Next block"
-msgstr "Nächster Block"
-
-#: ..\..\Ui\HostCommands.cs:122
-msgid "Next note"
-msgstr "Nächste Notiz"
-
-#: ..\..\Ui\MainWindow.Commands.cs:214 ..\..\Ui\MainWindow.Commands.cs:259
-#: ..\..\Ui\MainWindow.Commands.cs:305 ..\..\Ui\MainWindow.Page.cs:119
-msgid "No file is open."
-msgstr "Keine Datei geöffnet."
-
-#: ..\..\Ui\MainWindow.Page.cs:158 ..\..\Ui\MainWindow.Page.cs:232
-msgid "No more blocks"
-msgstr "Keine weiteren Blöcke"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:254 ..\..\Ui\MainWindow.Page.cs:142
-#: ..\..\Ui\MainWindow.Page.cs:229
-msgid "No more notes"
-msgstr "Keine weiteren Notizen"
-
-#: ..\..\Ui\MainWindow.Commands.cs:39
-msgid "No next file"
-msgstr "Keine nächste Datei"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:241
-msgid "No notes"
-msgstr "Keine Notizen"
-
-#: ..\..\Ui\MainWindow.Commands.cs:39
-msgid "No previous file"
-msgstr "Keine vorherige Datei"
-
-#: ..\..\Ui\MainWindow.Commands.cs:97
-msgid "None of the copied files is a Markdown file (.md, .markdown)."
-msgstr "Keine der kopierten Dateien ist eine Markdown-Datei (.md, .markdown)."
-
-#: ..\..\Ui\MainWindow.NotesList.cs:46
-msgid "Note"
-msgstr "Notiz"
-
-#: ..\..\Notes\NoteActionRunner.cs:146
-msgid "Note added"
-msgstr "Notiz hinzugefügt"
-
-#: ..\..\Notes\NoteActionRunner.cs:162
-msgid "Note deleted"
-msgstr "Notiz gelöscht"
-
-#: ..\..\Notes\NoteActionRunner.cs:153
-msgid "Note edited"
-msgstr "Notiz bearbeitet"
-
-#: ..\..\Ui\NoteDialog.Designer.cs:56
-msgid "Note on:"
-msgstr "Notiz zu:"
-
-#: ..\..\Ui\MainWindow.Designer.cs:101 ..\..\Ui\MainWindow.NotesList.cs:49
-#: ..\..\Ui\SettingsDialog.Designer.cs:236
-msgid "Notes"
-msgstr "Notizen"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:223
-#, csharp-format
-msgid "Notes list {0}%"
-msgstr "Notizliste {0} %"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:201
-msgid "Notes list hidden"
-msgstr "Notizliste ausgeblendet"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:201
-msgid "Notes list shown"
-msgstr "Notizliste eingeblendet"
-
-#: ..\..\Notes\NoteActionRunner.cs:229 ..\..\Ui\MainWindow.Notes.cs:213
-msgid "Nothing to redo"
-msgstr "Nichts zum Wiederholen"
-
-#: ..\..\Notes\NoteActionRunner.cs:211 ..\..\Ui\MainWindow.Notes.cs:213
-msgid "Nothing to undo"
-msgstr "Nichts zum Rückgängigmachen"
-
-#: ..\..\Cli\CliRunner.cs:281
-msgid ""
-"Nothing was removed: a note without a closing marker would take the rest of "
-"the file with it. Add the closing marker first."
-msgstr ""
-"Es wurde nichts entfernt: Eine Notiz ohne Endmarkierung würde den Rest der "
-"Datei mitnehmen. Fügen Sie zuerst die Endmarkierung hinzu."
-
-#: ..\..\Ui\HostCommands.cs:179
-msgid "Numpad Minus"
-msgstr "Minus (Ziffernblock)"
-
-#: ..\..\Ui\HostCommands.cs:178
-msgid "Numpad Plus"
-msgstr "Plus (Ziffernblock)"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:274
-msgid "O&pening marker:"
-msgstr "An&fangsmarkierung:"
-
-#: ..\..\Ui\SettingsDialog.cs:124
-msgid "Once a day"
-msgstr "Einmal täglich"
-
-#: ..\..\Ui\SettingsDialog.cs:127
-msgid "Once a month"
-msgstr "Einmal monatlich"
-
-#: ..\..\Ui\SettingsDialog.cs:126
-msgid "Once a week"
-msgstr "Einmal wöchentlich"
-
-#: ..\..\Ui\MainWindow.Links.cs:91
-msgid "Only Markdown files (.md, .markdown) can be opened."
-msgstr "Nur Markdown-Dateien (.md, .markdown) können geöffnet werden."
-
-#: ..\..\Ui\MainWindow.Commands.cs:54
-msgid "Open"
-msgstr "Öffnen"
-
-#: ..\..\Ui\HostCommands.cs:113
-msgid "Open a file"
-msgstr "Eine Datei öffnen"
-
-#: ..\..\Ui\MainWindow.Menu.cs:22
-msgid "Open from &clipboard"
-msgstr "Aus der &Zwischenablage öffnen"
-
-#: ..\..\Ui\MainWindow.Menu.cs:23
-msgid "Open from &link..."
-msgstr "Über &Link öffnen..."
-
-#: ..\..\Ui\HostCommands.cs:115
-msgid "Open from a link"
-msgstr "Über einen Link öffnen"
-
-#: ..\..\Ui\OpenLinkDialog.cs:19
-msgid "Open from link"
-msgstr "Über Link öffnen"
-
-#: ..\..\Ui\HostCommands.cs:114
-msgid "Open from the clipboard"
-msgstr "Aus der Zwischenablage öffnen"
-
-#: ..\..\Ui\MainWindow.Menu.cs:25
-msgid "Open in &editor"
-msgstr "Im E&ditor öffnen"
-
-#: ..\..\Ui\HostCommands.cs:116
-msgid "Open in the editor"
-msgstr "Im Editor öffnen"
-
-#: ..\..\Ui\MainWindow.Links.cs:52
-msgid "Open link"
-msgstr "Link öffnen"
-
-#: ..\..\Program.cs:143
-msgid "Open the log folder now?"
-msgstr "Den Protokollordner jetzt öffnen?"
-
-#: ..\..\Ui\OpeningDialog.cs:28
-#, csharp-format
-msgid "Opening {0}…"
-msgstr "{0} wird geöffnet…"
-
-#: ..\..\Ui\OpeningDialog.cs:25
-msgid "Opening a file"
-msgstr "Datei wird geöffnet"
-
-#: ..\..\Ui\SettingsDialog.cs:103
-msgid "Opens the context menu"
-msgstr "Öffnet das Kontextmenü"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:71
-msgid "PlanCake"
-msgstr "PlanCake"
-
-#: ..\..\Program.cs:125
-#, csharp-format
-msgid "PlanCake could not start: {0}"
-msgstr "PlanCake konnte nicht gestartet werden: {0}"
-
-#: ..\..\Ui\MainWindow.Links.cs:51
+#: Ui/MainWindow.Links.cs:52
 #, csharp-format
 msgid ""
 "PlanCake does not open this file from a link, since opening it could run a "
@@ -840,250 +927,306 @@ msgstr ""
 "\n"
 "Im Datei-Explorer anzeigen?"
 
-#: ..\..\Services\UpdateService.cs:346
-msgid "PlanCake is up to date."
-msgstr "PlanCake ist auf dem neuesten Stand."
+#: Ui/MainWindow.Links.cs:53
+msgid "Open link"
+msgstr "Link öffnen"
 
-#: ..\..\Program.cs:206
-msgid ""
-"PlanCake needs the Microsoft Edge WebView2 Runtime, which is not installed "
-"on this computer."
-msgstr ""
-"PlanCake benötigt die Microsoft Edge WebView2-Runtime, die auf diesem "
-"Computer nicht installiert ist."
+#: Ui/MainWindow.Links.cs:92
+msgid "Only Markdown files (.md, .markdown) can be opened."
+msgstr "Nur Markdown-Dateien (.md, .markdown) können geöffnet werden."
 
-#: ..\..\Ui\AboutDialog.Designer.cs:111
-msgid "PlanCake on GitHub"
-msgstr "PlanCake auf GitHub"
+#: Ui/MainWindow.Menu.cs:19
+msgid "&File"
+msgstr "&Datei"
 
-#: ..\..\Cli\CliRunner.cs:72
-msgid ""
-"PlanCake: read Markdown files comfortably and leave notes right where they "
-"belong. Without a command, \"plancake [file]\" opens the window, with the "
-"file if one is given."
-msgstr ""
-"PlanCake: Markdown-Dateien bequem lesen und Notizen genau dort hinterlassen, "
-"wo sie hingehören. Ohne Befehl öffnet \"plancake [file]\" das Fenster, mit "
-"der Datei, falls eine angegeben ist."
+#: Ui/MainWindow.Menu.cs:20
+msgid "&Open..."
+msgstr "Ö&ffnen..."
 
-#: ..\..\Ui\OpenLinkDialog.cs:32
-msgid "Please enter a link."
-msgstr "Bitte geben Sie einen Link ein."
+#: Ui/MainWindow.Menu.cs:21
+msgid "Open from &clipboard"
+msgstr "Aus der &Zwischenablage öffnen"
 
-#: ..\..\Services\MarkdownDownloader.cs:113 ..\..\Ui\OpenLinkDialog.cs:37
-msgid "Please enter a valid link starting with http:// or https://."
-msgstr ""
-"Bitte geben Sie einen gültigen Link ein, der mit http:// oder https:// "
-"beginnt."
+#: Ui/MainWindow.Menu.cs:22
+msgid "Open from &link..."
+msgstr "Über &Link öffnen..."
 
-#: ..\..\Ui\HostCommands.cs:176
-msgid "Plus"
-msgstr "Plus"
+#: Ui/MainWindow.Menu.cs:24
+msgid "Open in &editor"
+msgstr "Im E&ditor öffnen"
 
-#: ..\..\Ui\MainWindow.Menu.cs:88
-msgid "Previous b&lock"
-msgstr "Vorheriger Bloc&k"
+#: Ui/MainWindow.Menu.cs:25
+msgid "Export &notes..."
+msgstr "&Notizen exportieren..."
 
-#: ..\..\Ui\HostCommands.cs:125
-msgid "Previous block"
-msgstr "Vorheriger Block"
+#: Ui/MainWindow.Menu.cs:27
+msgid "&Settings..."
+msgstr "Ein&stellungen..."
 
-#: ..\..\Ui\HostCommands.cs:123
-msgid "Previous note"
-msgstr "Vorherige Notiz"
+#: Ui/MainWindow.Menu.cs:29
+msgid "E&xit"
+msgstr "B&eenden"
 
-#: ..\..\Cli\CliRunner.cs:221
-msgid "Print how many notes a file has; exit code 3 when it has any"
-msgstr ""
-"Ausgeben, wie viele Notizen eine Datei hat; Exitcode 3, wenn sie welche hat"
+#: Ui/MainWindow.Menu.cs:32
+msgid "&Edit"
+msgstr "&Bearbeiten"
 
-#: ..\..\Cli\CliRunner.cs:184
-msgid "Print the notes as JSON"
-msgstr "Die Notizen als JSON ausgeben"
+#: Ui/MainWindow.Menu.cs:33
+msgid "&Undo"
+msgstr "&Rückgängig"
 
-#: ..\..\Ui\MainWindow.Menu.cs:73
-msgid "R&eset zoom"
-msgstr "Zoom zu&rücksetzen"
+#: Ui/MainWindow.Menu.cs:34
+msgid "&Redo"
+msgstr "&Wiederholen"
 
-#: ..\..\Ui\AboutDialog.Designer.cs:81
-msgid "Read Markdown files comfortably and leave notes right where they belong"
-msgstr ""
-"Markdown-Dateien bequem lesen und Notizen genau dort hinterlassen, wo sie "
-"hingehören"
+#: Ui/MainWindow.Menu.cs:36
+msgid "&Delete all notes"
+msgstr "&Alle Notizen löschen"
 
-#: ..\..\Ui\MainWindow.Designer.cs:122
-msgid "Ready"
-msgstr "Bereit"
+#: Ui/MainWindow.Menu.cs:39
+msgid "&View"
+msgstr "&Ansicht"
 
-#: ..\..\Ui\HostCommands.cs:127
-msgid "Redo"
-msgstr "Wiederholen"
+#: Ui/MainWindow.Menu.cs:40
+msgid "&Notes list"
+msgstr "&Notizliste"
 
-#: ..\..\Notes\NoteActionRunner.cs:314
-msgid "Redone: all notes deleted"
-msgstr "Löschen aller Notizen wiederholt"
+#: Ui/MainWindow.Menu.cs:41
+msgid "&Switch pane"
+msgstr "&Bereich wechseln"
 
-#: ..\..\Notes\NoteActionRunner.cs:311
-msgid "Redone: note added"
-msgstr "Hinzufügen der Notiz wiederholt"
+#: Ui/MainWindow.Menu.cs:42
+msgid "&Wider notes list"
+msgstr "Notizliste verbrei&tern"
 
-#: ..\..\Notes\NoteActionRunner.cs:313
-msgid "Redone: note deleted"
-msgstr "Löschen der Notiz wiederholt"
+#: Ui/MainWindow.Menu.cs:43
+msgid "N&arrower notes list"
+msgstr "Notizliste versch&mälern"
 
-#: ..\..\Notes\NoteActionRunner.cs:312
-msgid "Redone: note edited"
-msgstr "Bearbeiten der Notiz wiederholt"
+#: Ui/MainWindow.Menu.cs:47
+msgid "&Interface language"
+msgstr "&Oberflächensprache"
 
-#: ..\..\Notes\NoteActionRunner.cs:315
-msgid "Redone: task checked"
-msgstr "Abhaken der Aufgabe wiederholt"
-
-#: ..\..\Notes\NoteActionRunner.cs:316
-msgid "Redone: task unchecked"
-msgstr "Entfernen des Häkchens wiederholt"
-
-#: ..\..\Ui\SettingsDialog.cs:97
-msgid "Reload it"
-msgstr "Neu laden"
-
-#: ..\..\Ui\HostCommands.cs:118
-msgid "Reload the file"
-msgstr "Die Datei neu laden"
-
-#: ..\..\Cli\CliRunner.cs:250
-msgid "Remove every note from a file"
-msgstr "Alle Notizen aus einer Datei entfernen"
-
-#: ..\..\Cli\CliRunner.cs:309
-#, csharp-format
-msgid "Removed {0} note"
-msgid_plural "Removed {0} notes"
-msgstr[0] "{0} Notiz entfernt"
-msgstr[1] "{0} Notizen entfernt"
-
-#: ..\..\Ui\HostCommands.cs:130
-msgid "Reset zoom"
-msgstr "Zoom zurücksetzen"
-
-#: ..\..\Ui\HostCommands.cs:166
-msgid "Right Arrow"
-msgstr "Nach-rechts"
-
-#: ..\..\Ui\SettingsDialog.cs:110
-msgid "Saves the note"
-msgstr "Speichert die Notiz"
-
-#: ..\..\Ui\HostCommands.cs:117 ..\..\Ui\SettingsDialog.cs:39
-msgid "Settings"
-msgstr "Einstellungen"
-
-#: ..\..\Ui\HostCommands.cs:153
-msgid "Shift"
-msgstr "Umschalt"
-
-#: ..\..\Ui\ShortcutsDialog.cs:30
-msgid "Shortcut"
-msgstr "Tastenkombination"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:204
-msgid "Show the notes &list"
-msgstr "Notiz&liste anzeigen"
-
-#: ..\..\Program.cs:104
-#, csharp-format
-msgid "Something went wrong: {0}"
-msgstr "Etwas ist schiefgelaufen: {0}"
-
-#: ..\..\Ui\HostCommands.cs:172
-msgid "Space"
-msgstr "Leertaste"
-
-#: ..\..\Ui\SettingsDialog.cs:111
-msgid "Starts a new line"
-msgstr "Beginnt eine neue Zeile"
-
-#: ..\..\Ui\HostCommands.cs:121
-msgid "Switch between the document and the notes list"
-msgstr "Zwischen dem Dokument und der Notizliste wechseln"
-
-#: ..\..\Ui\MainWindow.Menu.cs:49 ..\..\Ui\SettingsDialog.cs:90
+#: Ui/MainWindow.Menu.cs:48 Ui/SettingsDialog.cs:69
 msgid "System default"
 msgstr "Systemsprache"
 
-#: ..\..\Ui\HostCommands.cs:173
-msgid "Tab"
-msgstr "Tab"
+#: Ui/MainWindow.Menu.cs:59
+msgid "&Document language"
+msgstr "&Dokumentsprache"
 
-#: ..\..\Notes\NoteActionRunner.cs:201
-msgid "Task checked"
-msgstr "Aufgabe abgehakt"
+#: Ui/MainWindow.Menu.cs:70
+msgid "&Zoom in"
+msgstr "Ver&größern"
 
-#: ..\..\Notes\NoteActionRunner.cs:201
-msgid "Task unchecked"
-msgstr "Häkchen der Aufgabe entfernt"
+#: Ui/MainWindow.Menu.cs:71
+msgid "Zoom &out"
+msgstr "Ver&kleinern"
 
-#: ..\..\Ui\MainWindow.Notes.cs:302
+#: Ui/MainWindow.Menu.cs:72
+msgid "R&eset zoom"
+msgstr "Zoom zu&rücksetzen"
+
+#: Ui/MainWindow.Menu.cs:74
+msgid "&Back"
+msgstr "&Zurück"
+
+#: Ui/MainWindow.Menu.cs:75
+msgid "&Forward"
+msgstr "&Vorwärts"
+
+#: Ui/MainWindow.Menu.cs:76
+msgid "&Reload"
+msgstr "Neu &laden"
+
+#: Ui/MainWindow.Menu.cs:79
+msgid "&Notes"
+msgstr "&Notizen"
+
+#: Ui/MainWindow.Menu.cs:80 Ui/MainWindow.Notes.cs:262
+#: Ui/MainWindow.NotesList.cs:87
+msgid "&Edit note..."
+msgstr "Notiz &bearbeiten..."
+
+#: Ui/MainWindow.Menu.cs:81 Ui/MainWindow.Notes.cs:266
+#: Ui/MainWindow.NotesList.cs:88
+msgid "&Delete note"
+msgstr "Notiz &löschen"
+
+#: Ui/MainWindow.Menu.cs:83
+msgid "&Next note"
+msgstr "&Nächste Notiz"
+
+#: Ui/MainWindow.Menu.cs:84
+msgid "&Previous note"
+msgstr "&Vorherige Notiz"
+
+#: Ui/MainWindow.Menu.cs:86
+msgid "Next &block"
+msgstr "Nächster Bl&ock"
+
+#: Ui/MainWindow.Menu.cs:87
+msgid "Previous b&lock"
+msgstr "Vorheriger Bloc&k"
+
+#: Ui/MainWindow.Menu.cs:90
+msgid "&Help"
+msgstr "&Hilfe"
+
+#: Ui/MainWindow.Menu.cs:91
+msgid "&User manual"
+msgstr "Benutzer&handbuch"
+
+#: Ui/MainWindow.Menu.cs:92
+msgid "&Keyboard shortcuts"
+msgstr "&Tastenkombinationen"
+
+#: Ui/MainWindow.Menu.cs:94
+msgid "&Check for updates"
+msgstr "Nach &Updates suchen"
+
+#: Ui/MainWindow.Menu.cs:95
+msgid "&About PlanCake"
+msgstr "Ü&ber PlanCake"
+
+#: Ui/MainWindow.Notes.cs:114
+#, csharp-format
+msgid ""
+"Delete this note?\n"
+"\n"
+"{0}"
+msgstr ""
+"Diese Notiz löschen?\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:114
+msgid "Delete note"
+msgstr "Notiz löschen"
+
+#: Ui/MainWindow.Notes.cs:176
+#, csharp-format
+msgid ""
+"Mark this task as done? The file on disk will be changed.\n"
+"\n"
+"{0}"
+msgstr ""
+"Diese Aufgabe als erledigt markieren? Die Datei auf dem Datenträger wird "
+"geändert.\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:177
+#, csharp-format
+msgid ""
+"Mark this task as not done? The file on disk will be changed.\n"
+"\n"
+"{0}"
+msgstr ""
+"Diese Aufgabe als nicht erledigt markieren? Die Datei auf dem Datenträger "
+"wird geändert.\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:181
+msgid "Check task"
+msgstr "Aufgabe abhaken"
+
+#: Ui/MainWindow.Notes.cs:181
+msgid "Uncheck task"
+msgstr "Häkchen entfernen"
+
+#: Ui/MainWindow.Notes.cs:192
+#, csharp-format
+msgid ""
+"{0} is no longer there: it was deleted, renamed or moved. Notes cannot be "
+"changed until it is back."
+msgstr ""
+"{0} ist nicht mehr vorhanden: Die Datei wurde gelöscht, umbenannt oder "
+"verschoben. Notizen können erst wieder geändert werden, wenn sie zurück ist."
+
+#: Ui/MainWindow.Notes.cs:258
+msgid "&Add note..."
+msgstr "Notiz &hinzufügen..."
+
+#: Ui/MainWindow.Notes.cs:270
+msgid "&Copy block text"
+msgstr "Blocktext &kopieren"
+
+#: Ui/MainWindow.Notes.cs:306
 msgid "The block has no text to copy."
 msgstr "Der Block enthält keinen Text zum Kopieren."
 
-#: ..\..\Ui\MainWindow.Commands.cs:100
-msgid "The clipboard holds no Markdown file or link."
-msgstr "Die Zwischenablage enthält weder eine Markdown-Datei noch einen Link."
+#: Ui/MainWindow.Notes.cs:311
+msgid "Block text copied"
+msgstr "Blocktext kopiert"
 
-#: ..\..\Utils\LocalizedText.cs:23
-msgid "The closing marker must differ from the opening marker."
-msgstr "Die Endmarkierung muss sich von der Anfangsmarkierung unterscheiden."
+#: Ui/MainWindow.Notes.cs:314
+msgid "Unable to copy to the clipboard"
+msgstr "Kopieren in die Zwischenablage nicht möglich"
 
-#: ..\..\Program.cs:106
-msgid "The details are in the log. Keep PlanCake open?"
-msgstr "Die Einzelheiten stehen im Protokoll. PlanCake geöffnet lassen?"
+#: Ui/MainWindow.Notes.cs:320 Ui/MainWindow.NotesList.cs:125
+msgid "The start of the document"
+msgstr "Der Anfang des Dokuments"
 
-#: ..\..\Program.cs:128
+#: Ui/MainWindow.Notes.cs:364
 #, csharp-format
-msgid "The details are in the logs in {0}. Please report the problem at {1}."
+msgid "Delete the note in this file?"
+msgid_plural "Delete all {0} notes in this file?"
+msgstr[0] "Die Notiz in dieser Datei löschen?"
+msgstr[1] "Alle {0} Notizen in dieser Datei löschen?"
+
+#: Ui/MainWindow.Notes.cs:365
+msgid "Delete all notes"
+msgstr "Alle Notizen löschen"
+
+#: Ui/MainWindow.NotesList.cs:76 Ui/MainWindow.NotesList.cs:78
+#: Ui/SettingsDialog.cs:91
+msgid "Notes"
+msgstr "Notizen"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Note"
+msgstr "Notiz"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Lines"
+msgstr "Zeilen"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Block"
+msgstr "Block"
+
+#: Ui/MainWindow.NotesList.cs:169 Ui/MainWindow.Settings.cs:34
+#: Ui/MainWindow.Settings.cs:156
+msgid "The settings could not be saved. They apply until PlanCake is closed."
 msgstr ""
-"Die Einzelheiten stehen in den Protokollen im Ordner {0}. Bitte melden Sie "
-"das Problem unter {1}."
+"Die Einstellungen konnten nicht gespeichert werden. Sie gelten, bis PlanCake "
+"geschlossen wird."
 
-#: ..\..\Services\MarkdownDownloader.cs:177 ..\..\Ui\MainWindow.Commands.cs:173
+#: Ui/MainWindow.NotesList.cs:188
+msgid "Notes list shown"
+msgstr "Notizliste eingeblendet"
+
+#: Ui/MainWindow.NotesList.cs:188
+msgid "Notes list hidden"
+msgstr "Notizliste ausgeblendet"
+
+#: Ui/MainWindow.NotesList.cs:209
 #, csharp-format
-msgid "The download failed: {0}"
-msgstr "Der Download ist fehlgeschlagen: {0}"
+msgid "Notes list {0}%"
+msgstr "Notizliste {0} %"
 
-#: ..\..\Services\MarkdownDownloader.cs:137
-#, csharp-format
-msgid "The download failed: the server answered {0} {1}."
-msgstr "Der Download ist fehlgeschlagen: Der Server antwortete mit {0} {1}."
+#: Ui/MainWindow.NotesList.cs:227
+msgid "No notes"
+msgstr "Keine Notizen"
 
-#: ..\..\Services\MarkdownDownloader.cs:170
-#, csharp-format
-msgid "The download took longer than {0} seconds and was stopped."
-msgstr "Der Download dauerte länger als {0} Sekunden und wurde abgebrochen."
+#: Ui/MainWindow.NotesList.cs:240 Ui/MainWindow.Page.cs:142
+#: Ui/MainWindow.Page.cs:229
+msgid "No more notes"
+msgstr "Keine weiteren Notizen"
 
-#: ..\..\Cli\CliRunner.cs:273
-#, csharp-format
-msgid ""
-"The encoding of {0} could not be recognized, so PlanCake never changes it."
-msgstr ""
-"Die Codierung von {0} konnte nicht erkannt werden, daher ändert PlanCake die "
-"Datei nie."
-
-#: ..\..\Utils\LocalizedText.cs:52
-msgid ""
-"The encoding of this file could not be recognized, so it was opened read-"
-"only and is never changed. Notes cannot be added to it."
-msgstr ""
-"Die Codierung dieser Datei konnte nicht erkannt werden, daher wurde sie "
-"schreibgeschützt geöffnet und wird nie geändert. Notizen können nicht "
-"hinzugefügt werden."
-
-#: ..\..\Cli\CliRunner.cs:427 ..\..\Ui\MainWindow.Opening.cs:147
-#, csharp-format
-msgid "The file {0} does not exist."
-msgstr "Die Datei {0} existiert nicht."
-
-#: ..\..\Ui\MainWindow.Opening.cs:77
+#: Ui/MainWindow.Opening.cs:79
 #, csharp-format
 msgid ""
 "The file {0} is open in another PlanCake window, which does not respond."
@@ -1091,170 +1234,346 @@ msgstr ""
 "Die Datei {0} ist in einem anderen PlanCake-Fenster geöffnet, das nicht "
 "antwortet."
 
-#: ..\..\Notes\NoteActionRunner.cs:222 ..\..\Notes\NoteActionRunner.cs:240
-msgid "The file changed, so there is nothing more to undo or redo."
+#: Ui/MainWindow.Opening.cs:261
+msgid "A note has no closing marker, so it runs to the end of the file."
 msgstr ""
-"Die Datei hat sich geändert, daher gibt es nichts mehr rückgängig zu machen "
-"oder zu wiederholen."
+"Eine Notiz hat keine Endmarkierung und reicht daher bis zum Ende der Datei."
 
-#: ..\..\Notes\NoteActionRunner.cs:163 ..\..\Notes\NoteActionRunner.cs:184
-#: ..\..\Notes\NoteActionRunner.cs:204 ..\..\Notes\NoteActionRunner.cs:258
-#: ..\..\Ui\MainWindow.Notes.cs:201
-msgid "The file changed. Please try again."
-msgstr "Die Datei hat sich geändert. Bitte versuchen Sie es erneut."
-
-#: ..\..\Services\MarkdownDownloader.cs:337
+#: Ui/MainWindow.Page.cs:121
 #, csharp-format
-msgid "The file is larger than {0} MB, the most PlanCake downloads."
-msgstr ""
-"Die Datei ist größer als {0} MB, das Maximum, das PlanCake herunterlädt."
+msgid "To open a Markdown file, press {0}."
+msgstr "Um eine Markdown-Datei zu öffnen, drücken Sie {0}."
 
-#: ..\..\Cli\CliRunner.cs:263 ..\..\Ui\MainWindow.Opening.cs:253
+#: Ui/MainWindow.Page.cs:122
 #, csharp-format
-msgid "The file was converted from {0} to UTF-8."
-msgstr "Die Datei wurde von {0} in UTF-8 konvertiert."
+msgid "To open one from a link, press {0}."
+msgstr "Um eine Datei über einen Link zu öffnen, drücken Sie {0}."
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:114
-msgid "The file was not reloaded. Press F5 to reload it."
-msgstr ""
-"Die Datei wurde nicht neu geladen. Drücken Sie F5, um sie neu zu laden."
+#: Ui/MainWindow.Page.cs:123
+msgid "You can also drag a Markdown file here."
+msgstr "Sie können auch eine Markdown-Datei hierher ziehen."
 
-#: ..\..\Cli\CliRunner.cs:320
-msgid "The HTML file to write"
-msgstr "Die zu schreibende HTML-Datei"
-
-#: ..\..\Cli\CliRunner.cs:324
-msgid ""
-"The language of the document, such as en or fr (default: the document "
-"language in the settings)"
-msgstr ""
-"Die Sprache des Dokuments, z. B. en oder fr (Standard: die Dokumentsprache "
-"in den Einstellungen)"
-
-#: ..\..\Services\UpdateService.cs:347
-msgid "The latest version of PlanCake is one you chose to skip."
-msgstr ""
-"Die neueste Version von PlanCake ist eine, die Sie überspringen wollten."
-
-#: ..\..\Ui\MainWindow.Links.cs:34
+#: Ui/MainWindow.Page.cs:124
 #, csharp-format
-msgid "The link target does not exist: {0}"
-msgstr "Das Linkziel existiert nicht: {0}"
+msgid "For the user manual, press {0}."
+msgstr "Für das Benutzerhandbuch drücken Sie {0}."
 
-#: ..\..\Cli\CliRunner.cs:219
-msgid "The Markdown file to check for notes"
-msgstr "Die Markdown-Datei, die auf Notizen geprüft werden soll"
+#: Ui/MainWindow.Page.cs:158 Ui/MainWindow.Page.cs:232
+msgid "No more blocks"
+msgstr "Keine weiteren Blöcke"
 
-#: ..\..\Cli\CliRunner.cs:318
-msgid "The Markdown file to export"
-msgstr "Die zu exportierende Markdown-Datei"
+#: Ui/MainWindow.Settings.cs:183 Ui/MainWindow.cs:217
+msgid "Ready"
+msgstr "Bereit"
 
-#: ..\..\Cli\CliRunner.cs:183
-msgid "The Markdown file to list the notes of"
-msgstr "Die Markdown-Datei, deren Notizen aufgelistet werden sollen"
+#: Ui/MainWindow.Settings.cs:216
+#, csharp-format
+msgid "Document language: {0}"
+msgstr "Dokumentsprache: {0}"
 
-#: ..\..\Cli\CliRunner.cs:245
-msgid "The Markdown file to remove every note from"
-msgstr "Die Markdown-Datei, aus der alle Notizen entfernt werden sollen"
+#: Ui/MainWindow.Updates.cs:84
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
 
-#: ..\..\Cli\CliRunner.cs:369
-msgid "The marker a note ends with (default: the one in the settings)"
-msgstr ""
-"Die Markierung, mit der eine Notiz endet (Standard: die in den Einstellungen)"
+#: Ui/MainWindow.cs:293
+#, csharp-format
+msgid "Unable to start the document view: {0}"
+msgstr "Die Dokumentansicht kann nicht gestartet werden: {0}"
 
-#: ..\..\Cli\CliRunner.cs:365
-msgid "The marker a note starts with (default: the one in the settings)"
-msgstr ""
-"Die Markierung, mit der eine Notiz beginnt (Standard: die in den "
-"Einstellungen)"
+#: Ui/MainWindow.cs:425
+#, csharp-format
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
-#: ..\..\Ui\SettingsDialog.cs:228
-msgid "The markers cannot be used"
-msgstr "Die Markierungen können nicht verwendet werden"
+#: Ui/NoteDialog.cs:54
+msgid "Edit note"
+msgstr "Notiz bearbeiten"
 
-#: ..\..\Ui\NoteDialog.cs:110
+#: Ui/NoteDialog.cs:54
+msgid "Add note"
+msgstr "Notiz hinzufügen"
+
+#: Ui/NoteDialog.cs:65
+msgid "Note on:"
+msgstr "Notiz zu:"
+
+#: Ui/NoteDialog.cs:71
+msgid "&Note:"
+msgstr "&Notiz:"
+
+#: Ui/NoteDialog.cs:121
+msgid "Type a note first."
+msgstr "Geben Sie zuerst eine Notiz ein."
+
+#: Ui/NoteDialog.cs:138
 msgid "The note cannot be saved"
 msgstr "Die Notiz kann nicht gespeichert werden"
 
-#: ..\..\Notes\NoteActionRunner.cs:126
+#: Ui/OpenLinkDialog.cs:17
+msgid "Open from link"
+msgstr "Über Link öffnen"
+
+#: Ui/OpenLinkDialog.cs:20
+msgid "&Link:"
+msgstr "&Link:"
+
+#: Ui/OpenLinkDialog.cs:47
+msgid "Please enter a link."
+msgstr "Bitte geben Sie einen Link ein."
+
+#: Ui/OpenLinkDialog.cs:58
+msgid "Invalid link"
+msgstr "Ungültiger Link"
+
+#: Ui/OpeningDialog.cs:20
+msgid "Opening a file"
+msgstr "Datei wird geöffnet"
+
+#: Ui/OpeningDialog.cs:32
 #, csharp-format
-msgid "The note cannot contain {0}, which marks the end of a note."
-msgstr ""
-"Die Notiz darf {0} nicht enthalten, da dies das Ende einer Notiz markiert."
+msgid "Opening {0}…"
+msgstr "{0} wird geöffnet…"
 
-#: ..\..\Notes\NoteActionRunner.cs:128
+#: Ui/SettingsDialog.cs:66
+msgid "General"
+msgstr "Allgemein"
+
+#: Ui/SettingsDialog.cs:68
+msgid "&Interface language:"
+msgstr "Oberflächen&sprache:"
+
+#: Ui/SettingsDialog.cs:72
+msgid "&Document language:"
+msgstr "&Dokumentsprache:"
+
+#: Ui/SettingsDialog.cs:75
+msgid "&When the file changes on disk:"
+msgstr "&Wenn sich die Datei auf dem Datenträger ändert:"
+
+#: Ui/SettingsDialog.cs:76
+msgid "Reload it"
+msgstr "Neu laden"
+
+#: Ui/SettingsDialog.cs:77
+msgid "Ask before reloading it"
+msgstr "Vor dem Neuladen fragen"
+
+#: Ui/SettingsDialog.cs:79
+msgid "Ask before deleting a &note"
+msgstr "Vor dem Löschen einer &Notiz fragen"
+
+#: Ui/SettingsDialog.cs:81
+msgid "Ask before checking or unchecking a &task"
+msgstr "Vor dem Abha&ken einer Aufgabe oder dem Entfernen des Häkchens fragen"
+
+#: Ui/SettingsDialog.cs:83
+msgid "Show the notes &list"
+msgstr "Notiz&liste anzeigen"
+
+#: Ui/SettingsDialog.cs:85
+msgid "Check for &updates on startup"
+msgstr "Beim Start nach &Updates suchen"
+
+#: Ui/SettingsDialog.cs:88
+msgid "Check for updates in the &background:"
+msgstr "Im &Hintergrund nach Updates suchen:"
+
+#: Ui/SettingsDialog.cs:92
+msgid "O&pening marker:"
+msgstr "An&fangsmarkierung:"
+
+#: Ui/SettingsDialog.cs:95
+msgid ""
+"Clo&sing marker (leave empty for a single marker that runs to the end of the "
+"line):"
+msgstr ""
+"&Endmarkierung (leer lassen für eine einzelne Markierung, die bis zum "
+"Zeilenende reicht):"
+
+#: Ui/SettingsDialog.cs:100
+msgid "&Enter or a click on a block:"
+msgstr "Eingabetaste oder &Mausklick auf einen Block:"
+
+#: Ui/SettingsDialog.cs:101
+msgid "Adds a note"
+msgstr "Fügt eine Notiz hinzu"
+
+#: Ui/SettingsDialog.cs:102
+msgid "Opens the context menu"
+msgstr "Öffnet das Kontextmenü"
+
+#: Ui/SettingsDialog.cs:108
 #, csharp-format
-msgid "The note cannot contain {0}, which marks the start of a note."
+msgid "Enter in the note dialo&g ({0} does the other):"
+msgstr "Eingabetaste im Noti&zdialog ({0} bewirkt das Gegenteil):"
+
+#: Ui/SettingsDialog.cs:109
+msgid "Saves the note"
+msgstr "Speichert die Notiz"
+
+#: Ui/SettingsDialog.cs:110
+msgid "Starts a new line"
+msgstr "Beginnt eine neue Zeile"
+
+#: Ui/SettingsDialog.cs:114
+msgid "Advanced"
+msgstr "Erweitert"
+
+#: Ui/SettingsDialog.cs:115
+msgid "Con&vert to UTF-8 on opening"
+msgstr "Beim Öffnen in UTF-8 kon&vertieren"
+
+#: Ui/SettingsDialog.cs:212
+msgid ""
+"Windows lets only you choose which program opens Markdown files. This button "
+"opens PlanCake's page in Windows Settings, where you can choose PlanCake "
+"for .md and .markdown files."
 msgstr ""
-"Die Notiz darf {0} nicht enthalten, da dies den Anfang einer Notiz markiert."
+"Welches Programm Markdown-Dateien öffnet, können unter Windows nur Sie "
+"selbst festlegen. Diese Schaltfläche öffnet die Seite von PlanCake in den "
+"Windows-Einstellungen, wo Sie PlanCake für .md- und .markdown-Dateien "
+"auswählen können."
 
-#: ..\..\Notes\NoteActionRunner.cs:129
-msgid "The note cannot contain a line break."
-msgstr "Die Notiz darf keinen Zeilenumbruch enthalten."
+#: Ui/SettingsDialog.cs:216
+msgid "Choose PlanCake for &Markdown files in Windows Settings..."
+msgstr ""
+"&PlanCake für Markdown-Dateien in den Windows-Einstellungen auswählen..."
 
-#: ..\..\Notes\NoteActionRunner.cs:124
-msgid "The note is empty."
-msgstr "Die Notiz ist leer."
+#: Ui/SettingsDialog.cs:238
+msgid "A marker cannot start or end with a double quote."
+msgstr ""
+"Eine Markierung darf nicht mit einem doppelten Anführungszeichen beginnen "
+"oder enden."
 
-#: ..\..\Notes\NoteActionRunner.cs:109
+#: Ui/SettingsDialog.cs:249
+msgid "Once a day"
+msgstr "Einmal täglich"
+
+#: Ui/SettingsDialog.cs:250
+msgid "Every 3 days"
+msgstr "Alle 3 Tage"
+
+#: Ui/SettingsDialog.cs:251
+msgid "Once a week"
+msgstr "Einmal wöchentlich"
+
+#: Ui/SettingsDialog.cs:252
+msgid "Once a month"
+msgstr "Einmal monatlich"
+
+#: Ui/SettingsDialog.cs:253
+msgid "Never"
+msgstr "Nie"
+
+#: Ui/SettingsDialog.cs:339
+msgid "Unable to open Windows Settings."
+msgstr "Die Windows-Einstellungen können nicht geöffnet werden."
+
+#: Ui/SettingsDialog.cs:346
+msgid "The markers cannot be used"
+msgstr "Die Markierungen können nicht verwendet werden"
+
+#: Ui/ShortcutsDialog.cs:22 Ui/ShortcutsDialog.cs:26 Ui/ShortcutsDialog.cs:34
+msgid "Keyboard shortcuts"
+msgstr "Tastenkombinationen"
+
+#: Ui/ShortcutsDialog.cs:30
+msgid "Command"
+msgstr "Befehl"
+
+#: Ui/ShortcutsDialog.cs:31
+msgid "Shortcut"
+msgstr "Tastenkombination"
+
+#: Ui/ShortcutsDialog.cs:76
+msgid "In the document: add a note after a block, or edit a note"
+msgstr ""
+"Im Dokument: eine Notiz nach einem Block hinzufügen oder eine Notiz "
+"bearbeiten"
+
+#: Ui/ShortcutsDialog.cs:77
+msgid "In the document: menu of a block or a note"
+msgstr "Im Dokument: Menü eines Blocks oder einer Notiz"
+
+#: Ui/ShortcutsDialog.cs:79
+msgid "In the document: check or uncheck a task"
+msgstr "Im Dokument: eine Aufgabe abhaken oder das Häkchen entfernen"
+
+#: Ui/ShortcutsDialog.cs:82
+msgid "In the notes list: go to the note in the document"
+msgstr "In der Notizliste: zur Notiz im Dokument springen"
+
+#: Ui/ShortcutsDialog.cs:83
+msgid "In the notes list: delete the note"
+msgstr "In der Notizliste: die Notiz löschen"
+
+#: Ui/ShortcutsDialog.cs:84
+msgid "In the notes list: menu of the note"
+msgstr "In der Notizliste: Menü der Notiz"
+
+#: Ui/ShortcutsDialog.cs:85
+msgid "Exit"
+msgstr "Beenden"
+
+#: Ui/UpdateAvailableDialog.cs:26
+msgid "A new version of PlanCake is available"
+msgstr "Eine neue Version von PlanCake ist verfügbar"
+
+#: Ui/UpdateAvailableDialog.cs:31
 #, csharp-format
 msgid ""
-"The note on line {0} has no closing marker, so it runs to the end of the "
-"file, and a note added here would become part of it. Add the closing marker "
-"in an editor first."
+"PlanCake {0} is available. You have {1}. Would you like to download and "
+"install it now?"
 msgstr ""
-"Die Notiz in Zeile {0} hat keine Endmarkierung und reicht daher bis zum Ende "
-"der Datei; eine hier hinzugefügte Notiz würde Teil davon. Fügen Sie die "
-"Endmarkierung zuerst in einem Editor hinzu."
+"PlanCake {0} ist verfügbar. Sie haben {1}. Möchten Sie es jetzt "
+"herunterladen und installieren?"
 
-#: ..\..\Notes\NoteActionRunner.cs:113
-#, csharp-format
-msgid ""
-"The note on line {0} has no closing marker, so it runs to the end of the "
-"file, and changing it would change the rest of the file too. Add the closing "
-"marker in an editor first."
+#: Ui/UpdateAvailableDialog.cs:33
+msgid "This is a critical update, so it can't be skipped."
 msgstr ""
-"Die Notiz in Zeile {0} hat keine Endmarkierung und reicht daher bis zum Ende "
-"der Datei; sie zu ändern würde auch den Rest der Datei ändern. Fügen Sie die "
-"Endmarkierung zuerst in einem Editor hinzu."
+"Dies ist ein kritisches Update und kann daher nicht übersprungen werden."
 
-#: ..\..\Utils\LocalizedText.cs:20
+#: Ui/UpdateAvailableDialog.cs:45
+msgid "Release &notes:"
+msgstr "&Versionshinweise:"
+
+#: Ui/UpdateAvailableDialog.cs:55
+msgid "&Install Update"
+msgstr "&Update installieren"
+
+#: Ui/UpdateAvailableDialog.cs:56
+msgid "&Skip This Version"
+msgstr "Diese Version über&springen"
+
+#: Ui/UpdateAvailableDialog.cs:57
+msgid "&Remind Me Later"
+msgstr "Später &erinnern"
+
+#: Utils/DialogHelper.cs:43
+msgid "&Yes"
+msgstr "&Ja"
+
+#: Utils/DialogHelper.cs:43
+msgid "&No"
+msgstr "&Nein"
+
+#: Utils/LocalizedText.cs:20
 msgid "The opening marker cannot be empty."
 msgstr "Die Anfangsmarkierung darf nicht leer sein."
 
-#: ..\..\Cli\CliRunner.cs:203 ..\..\Cli\CliRunner.cs:347
-#, csharp-format
-msgid "The output file cannot be the file itself: {0}"
-msgstr "Die Ausgabedatei darf nicht die Datei selbst sein: {0}"
+#: Utils/LocalizedText.cs:21
+msgid "A marker cannot start or end with a space."
+msgstr "Eine Markierung darf nicht mit einem Leerzeichen beginnen oder enden."
 
-#: ..\..\Ui\MainWindow.Settings.cs:34 ..\..\Ui\MainWindow.Settings.cs:152
-#: ..\..\Ui\MainWindow.NotesList.cs:182
-msgid "The settings could not be saved. They apply until PlanCake is closed."
-msgstr ""
-"Die Einstellungen konnten nicht gespeichert werden. Sie gelten, bis PlanCake "
-"geschlossen wird."
+#: Utils/LocalizedText.cs:22
+msgid "A marker cannot contain a line break."
+msgstr "Eine Markierung darf keinen Zeilenumbruch enthalten."
 
-#: ..\..\Ui\MainWindow.NotesList.cs:103 ..\..\Ui\MainWindow.Notes.cs:317
-msgid "The start of the document"
-msgstr "Der Anfang des Dokuments"
+#: Utils/LocalizedText.cs:23
+msgid "The closing marker must differ from the opening marker."
+msgstr "Die Endmarkierung muss sich von der Anfangsmarkierung unterscheiden."
 
-#: ..\..\Ui\MainWindow.Commands.cs:364
-msgid "The user manual could not be found."
-msgstr "Das Benutzerhandbuch wurde nicht gefunden."
-
-#: ..\..\Cli\CliRunner.cs:75
-msgid ""
-"The user manual describes every command: press F1 in the window, or open "
-"help\\<language>\\manual.html in the folder of plancake.exe."
-msgstr ""
-"Das Benutzerhandbuch beschreibt jeden Befehl: Drücken Sie F1 im Fenster, "
-"oder öffnen Sie help\\<Sprache>\\manual.html im Ordner von plancake.exe."
-
-#: ..\..\Notes\NoteActionRunner.cs:179 ..\..\Ui\MainWindow.Notes.cs:344
-msgid "There are no notes to delete."
-msgstr "Es gibt keine Notizen zum Löschen."
-
-#: ..\..\Utils\LocalizedText.cs:38
+#: Utils/LocalizedText.cs:37
 #, csharp-format
 msgid ""
 "This file is in {0} but has an invalid byte on line {1}, so it was opened "
@@ -1264,7 +1583,7 @@ msgstr ""
 "Byte. Sie wurde daher schreibgeschützt geöffnet und wird nie geändert. "
 "Notizen können nicht hinzugefügt werden."
 
-#: ..\..\Utils\LocalizedText.cs:45
+#: Utils/LocalizedText.cs:44
 #, csharp-format
 msgid ""
 "This file is not in UTF-8 and could not be converted, so it was opened read-"
@@ -1274,7 +1593,16 @@ msgstr ""
 "wurde daher schreibgeschützt als {0} geöffnet. Notizen können nicht "
 "hinzugefügt werden."
 
-#: ..\..\Utils\LocalizedText.cs:58
+#: Utils/LocalizedText.cs:51
+msgid ""
+"The encoding of this file could not be recognized, so it was opened read-"
+"only and is never changed. Notes cannot be added to it."
+msgstr ""
+"Die Codierung dieser Datei konnte nicht erkannt werden, daher wurde sie "
+"schreibgeschützt geöffnet und wird nie geändert. Notizen können nicht "
+"hinzugefügt werden."
+
+#: Utils/LocalizedText.cs:57
 #, csharp-format
 msgid ""
 "This file is not in UTF-8, so it was opened read-only as {0}. Notes cannot "
@@ -1286,227 +1614,15 @@ msgstr ""
 "konvertieren, aktivieren Sie in den Einstellungen das Konvertieren von "
 "Dateien, die nicht in UTF-8 vorliegen."
 
-#: ..\..\Ui\MainWindow.Links.cs:37
-#, csharp-format
-msgid "This link cannot be opened: {0}"
-msgstr "Dieser Link kann nicht geöffnet werden: {0}"
-
-#: ..\..\Services\MarkdownDownloader.cs:332
-msgid "This link leads to a web page, not a Markdown file."
-msgstr "Dieser Link führt zu einer Webseite, nicht zu einer Markdown-Datei."
-
-#: ..\..\Ui\MainWindow.Page.cs:121
-#, csharp-format
-msgid "To open a Markdown file, press {0}."
-msgstr "Um eine Markdown-Datei zu öffnen, drücken Sie {0}."
-
-#: ..\..\Ui\MainWindow.Page.cs:122
-#, csharp-format
-msgid "To open one from a link, press {0}."
-msgstr "Um eine Datei über einen Link zu öffnen, drücken Sie {0}."
-
-#: ..\..\Ui\NoteDialog.cs:88
-msgid "Type a note first."
-msgstr "Geben Sie zuerst eine Notiz ein."
-
-#: ..\..\Services\UpdateService.cs:349
-msgid "Unable to check for updates. Please try again later."
-msgstr ""
-"Aktualisierungen konnten nicht geprüft werden. Bitte versuchen Sie es später "
-"erneut."
-
-#: ..\..\Ui\MainWindow.Notes.cs:311
-msgid "Unable to copy to the clipboard"
-msgstr "Kopieren in die Zwischenablage nicht möglich"
-
-#: ..\..\Ui\AboutDialog.cs:105
-msgid "Unable to copy to the clipboard."
-msgstr "Kopieren in die Zwischenablage nicht möglich."
-
-#: ..\..\Ui\AboutDialog.cs:63 ..\..\Ui\AboutDialog.cs:93
-#: ..\..\Ui\MainWindow.Links.cs:82
-#, csharp-format
-msgid "Unable to open {0}"
-msgstr "{0} kann nicht geöffnet werden"
-
-#: ..\..\Cli\CliRunner.cs:433 ..\..\Ui\MainWindow.Opening.cs:50
-#: ..\..\Ui\MainWindow.Opening.cs:153
-#, csharp-format
-msgid "Unable to open {0}: {1}"
-msgstr "{0} kann nicht geöffnet werden: {1}"
-
-#: ..\..\Ui\SettingsDialog.cs:215
-msgid "Unable to open Windows Settings."
-msgstr "Die Windows-Einstellungen können nicht geöffnet werden."
-
-#: ..\..\Ui\MainWindow.Commands.cs:82
-msgid "Unable to read the clipboard"
-msgstr "Lesen der Zwischenablage nicht möglich"
-
-#: ..\..\Ui\MainWindow.Commands.cs:337 ..\..\Ui\MainWindow.Commands.cs:339
-#, csharp-format
-msgid "Unable to reload {0}: {1}"
-msgstr "{0} kann nicht neu geladen werden: {1}"
-
-#: ..\..\Services\MarkdownDownloader.cs:199
-#, csharp-format
-msgid "Unable to save the file to {0}: {1}"
-msgstr "Die Datei kann nicht unter {0} gespeichert werden: {1}"
-
-#: ..\..\Ui\MainWindow.cs:232
-#, csharp-format
-msgid "Unable to start the document view: {0}"
-msgstr "Die Dokumentansicht kann nicht gestartet werden: {0}"
-
-#: ..\..\Cli\CliRunner.cs:304 ..\..\Ui\MainWindow.Commands.cs:287
-#: ..\..\Cli\CliRunner.cs:510
-#, csharp-format
-msgid "Unable to write {0}: {1}"
-msgstr "{0} kann nicht geschrieben werden: {1}"
-
-#: ..\..\Notes\NoteActionRunner.cs:292
-#, csharp-format
-msgid "Unable to write the file: {0}"
-msgstr "Die Datei kann nicht geschrieben werden: {0}"
-
-#: ..\..\Ui\MainWindow.Notes.cs:179
-msgid "Uncheck task"
-msgstr "Häkchen entfernen"
-
-#: ..\..\Ui\HostCommands.cs:126
-msgid "Undo"
-msgstr "Rückgängig"
-
-#: ..\..\Notes\NoteActionRunner.cs:304
-msgid "Undone: all notes deleted"
-msgstr "Löschen aller Notizen rückgängig gemacht"
-
-#: ..\..\Notes\NoteActionRunner.cs:301
-msgid "Undone: note added"
-msgstr "Hinzufügen der Notiz rückgängig gemacht"
-
-#: ..\..\Notes\NoteActionRunner.cs:303
-msgid "Undone: note deleted"
-msgstr "Löschen der Notiz rückgängig gemacht"
-
-#: ..\..\Notes\NoteActionRunner.cs:302
-msgid "Undone: note edited"
-msgstr "Bearbeiten der Notiz rückgängig gemacht"
-
-#: ..\..\Notes\NoteActionRunner.cs:305
-msgid "Undone: task checked"
-msgstr "Abhaken der Aufgabe rückgängig gemacht"
-
-#: ..\..\Notes\NoteActionRunner.cs:306
-msgid "Undone: task unchecked"
-msgstr "Entfernen des Häkchens rückgängig gemacht"
-
-#: ..\..\Cli\CliRunner.cs:63
-#, csharp-format
-msgid "Unrecognized command: {0}. Did you mean {1}?"
-msgstr "Unbekannter Befehl: {0}. Meinten Sie {1}?"
-
-#: ..\..\Cli\CliRunner.cs:59
-#, csharp-format
-msgid "Unrecognized option: {0}"
-msgstr "Unbekannte Option: {0}"
-
-#: ..\..\Ui\HostCommands.cs:167
-msgid "Up Arrow"
-msgstr "Nach-oben"
-
-#: ..\..\Services\UpdateService.cs:348
-msgid "Update checks could not be started. The log has the details."
-msgstr ""
-"Die Prüfung auf Aktualisierungen konnte nicht gestartet werden. Die "
-"Einzelheiten stehen im Protokoll."
-
-#: ..\..\Ui\HostCommands.cs:131 ..\..\Ui\MainWindow.Commands.cs:365
-msgid "User manual"
-msgstr "Benutzerhandbuch"
-
-#: ..\..\Utils\LocalizedText.cs:68
+#: Utils/LocalizedText.cs:68
 msgid "User note"
 msgstr "Benutzernotiz"
 
-#: ..\..\Ui\AboutDialog.cs:29
-#, csharp-format
-msgid "Version {0}"
-msgstr "Version {0}"
-
-#: ..\..\Cli\CliRunner.cs:440
-#, csharp-format
-msgid ""
-"Warning: {0} is in {1} but has an invalid byte on line {2}, which shows as a "
-"replacement character."
-msgstr ""
-"Warnung: {0} ist in {1} codiert, enthält aber in Zeile {2} ein ungültiges "
-"Byte, das als Ersatzzeichen angezeigt wird."
-
-#: ..\..\Cli\CliRunner.cs:445
-#, csharp-format
-msgid ""
-"Warning: the encoding of {0} could not be recognized; what could not be "
-"decoded shows as replacement characters."
-msgstr ""
-"Warnung: Die Codierung von {0} konnte nicht erkannt werden; was nicht "
-"decodiert werden konnte, wird als Ersatzzeichen angezeigt."
-
-#: ..\..\Cli\CliRunner.cs:466
-#, csharp-format
-msgid ""
-"Warning: the note on line {0} has no closing marker, so it runs to the end "
-"of the file."
-msgstr ""
-"Warnung: Die Notiz in Zeile {0} hat keine Endmarkierung und reicht daher bis "
-"zum Ende der Datei."
-
-#: ..\..\Program.cs:211
-msgid "WebView2 Runtime not found"
-msgstr "WebView2-Runtime nicht gefunden"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:379
-msgid ""
-"Windows lets only you choose which program opens Markdown files. This button "
-"opens PlanCake's page in Windows Settings, where you can choose PlanCake "
-"for .md and .markdown files."
-msgstr ""
-"Welches Programm Markdown-Dateien öffnet, können unter Windows nur Sie "
-"selbst festlegen. Diese Schaltfläche öffnet die Seite von PlanCake in den "
-"Windows-Einstellungen, wo Sie PlanCake für .md- und .markdown-Dateien "
-"auswählen können."
-
-#: ..\..\Cli\CliRunner.cs:186
-msgid "Write to this file (UTF-8 without BOM) instead of the standard output"
-msgstr "In diese Datei (UTF-8 ohne BOM) statt in die Standardausgabe schreiben"
-
-#: ..\..\Ui\MainWindow.Page.cs:123
-msgid "You can also drag a Markdown file here."
-msgstr "Sie können auch eine Markdown-Datei hierher ziehen."
-
-#: ..\..\Program.cs:208
-#, csharp-format
-msgid "You can download it from {0}. Open the download page now?"
-msgstr "Sie können sie von {0} herunterladen. Die Downloadseite jetzt öffnen?"
-
-#: ..\..\Ui\MainWindow.Commands.cs:20
-#, csharp-format
-msgid "Zoom {0}%"
-msgstr "Zoom {0} %"
-
-#: ..\..\Ui\MainWindow.Menu.cs:72
-msgid "Zoom &out"
-msgstr "Ver&kleinern"
-
-#: ..\..\Ui\HostCommands.cs:128
-msgid "Zoom in"
-msgstr "Vergrößern"
-
-#: ..\..\Ui\HostCommands.cs:129
-msgid "Zoom out"
-msgstr "Verkleinern"
-
-#: ..\..\Utils\LocalizedText.cs:68
+#: Utils/LocalizedText.cs:68
 msgctxt "Task check box"
 msgid "Done"
 msgstr "Erledigt"
+
+#: Utils/ReleaseNotes.cs:35
+msgid "No release notes were published with this update."
+msgstr "Zu diesem Update wurden keine Versionshinweise veröffentlicht."

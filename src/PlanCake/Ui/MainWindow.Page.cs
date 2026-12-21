@@ -165,7 +165,7 @@ internal sealed partial class MainWindow {
 
     /// <summary>
     /// Every message the page sends, read by <see cref="PageMessageRouter"/>. This runs inside a
-    /// WebView2 event: anything that may open a dialog or a menu is deferred with <c>BeginInvoke</c>.
+    /// WebView2 event: anything that may open a dialog or a menu is deferred (<see cref="Defer"/>).
     /// </summary>
     private void OnPageMessage(object? sender, PageMessageEventArgs e) {
         Log.Debug("Page message {Json}", e.Message.GetRawText());
@@ -199,16 +199,16 @@ internal sealed partial class MainWindow {
                 UpdatePosition(position);
                 break;
             case PageIntent.AddNote add:
-                BeginInvoke(WhileCurrent(add.Target, () => AddNote(add.Target, add.Block)));
+                Defer(WhileCurrent(add.Target, () => AddNote(add.Target, add.Block)));
                 break;
             case PageIntent.EditNote edit:
-                BeginInvoke(WhileCurrent(edit.Target, () => EditNote(edit.Target, edit.Note)));
+                Defer(WhileCurrent(edit.Target, () => EditNote(edit.Target, edit.Note)));
                 break;
             case PageIntent.ShowContextMenu menu:
-                BeginInvoke(WhileCurrent(menu.Target, () => ShowContextMenu(menu.Target, menu.Rect, menu.Scale)));
+                Defer(WhileCurrent(menu.Target, () => ShowContextMenu(menu.Target, menu.Rect, menu.Scale)));
                 break;
             case PageIntent.ToggleTask toggle:
-                BeginInvoke(() => {
+                Defer(() => {
                     if (toggle.Target.Generation == _generation) {
                         ToggleTask(toggle.Target, toggle.Item, toggle.Checked);
                     } else {
@@ -220,10 +220,10 @@ internal sealed partial class MainWindow {
                 TaskToggleDropped();
                 break;
             case PageIntent.OpenLink link:
-                BeginInvoke(() => OpenLink(link.Href));
+                Defer(() => OpenLink(link.Href));
                 break;
             case PageIntent.GoBack:
-                BeginInvoke(() => RunCommand(HostCommand.Back, Keys.Back));
+                Defer(() => RunCommand(HostCommand.Back, Keys.Back));
                 break;
             case PageIntent.NoMoreNotes:
                 _announcer.Announce(_("No more notes"));
@@ -232,7 +232,7 @@ internal sealed partial class MainWindow {
                 _announcer.Announce(_("No more blocks"));
                 break;
             case PageIntent.DropFiles drop:
-                BeginInvoke(() => OpenDroppedFiles(drop.Files));
+                Defer(() => OpenDroppedFiles(drop.Files));
                 break;
             case PageIntent.Unknown unknown:
                 Log.Warning("Unknown page message {Type}", unknown.Type);

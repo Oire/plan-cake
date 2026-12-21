@@ -1,10 +1,10 @@
 using System.ComponentModel;
 using System.Diagnostics;
-using GetText.WindowsForms;
 using Oire.PlanCake.Notes;
 using Oire.PlanCake.Utils;
 using Oire.PlanCake.Utils.Enums;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 using App = Oire.PlanCake.Utils.Constants.App;
 
@@ -15,55 +15,210 @@ namespace Oire.PlanCake.Ui;
 /// (General, Notes, Advanced). OK writes them to <see cref="Config"/> and saves the file; the
 /// window then applies them without a restart. Cancel and Escape leave <see cref="Config"/> as it was.
 /// </summary>
-internal sealed partial class SettingsDialog: Form {
-    /// <summary>The interface languages offered, the system default first.</summary>
-    private IReadOnlyList<LanguageOption> _interfaceLanguages = [];
+internal sealed class SettingsDialog: Dialog {
+    /// <summary>The index of the Notes tab, which holds the markers.</summary>
+    private const int NotesPage = 1;
+
+    /// <summary>The width a label wraps at, in logical pixels.</summary>
+    private const int LabelWidth = 230;
+
+    /// <summary>How long the typing in a marker's box must pause before its error is said.</summary>
+    private static readonly TimeSpan _typingPause = TimeSpan.FromMilliseconds(700);
+
+    private readonly Notebook tabControl;
+    private readonly ChoiceBox<string> languageComboBox;
+    private readonly ChoiceBox<string> documentLanguageComboBox;
+    private readonly ChoiceBox<ExternalChangeAction> externalChangeComboBox;
+    private readonly CheckBox confirmNoteDeleteCheckBox;
+    private readonly CheckBox confirmTaskToggleCheckBox;
+    private readonly CheckBox showNotesListCheckBox;
+    private readonly CheckBox checkUpdatesOnStartupCheckBox;
+    private readonly ChoiceBox<UpdateCheckInterval> updateIntervalComboBox;
+    private readonly TextCtrl openingMarkerTextBox;
+    private readonly TextCtrl closingMarkerTextBox;
+    private readonly StaticText markersErrorLabel;
+    private readonly ChoiceBox<BlockEnterAction> blockEnterComboBox;
+    private readonly ChoiceBox<NoteEnterAction> noteEnterComboBox;
+    private readonly CheckBox convertToUtf8CheckBox;
+    private readonly LiveRegion _liveRegion;
+
+    /// <summary>The first field of each tab, which Ctrl+Tab lands on.</summary>
+    private readonly Window[] _firstFields;
 
     /// <summary>
     /// The red of the markers error: 4.5:1 or more against the dialog and its tabs. Not used in
     /// high contrast.
     /// </summary>
-    internal static readonly Color ErrorColor = Color.FromArgb(0xC4, 0x2B, 0x1C);
+    internal static readonly Color ErrorColor = new(0xC4, 0x2B, 0x1C);
 
     /// <summary>Says a new reason the markers cannot be used once the typing pauses.</summary>
-    private readonly System.Windows.Forms.Timer _markersErrorTimer;
+    private readonly Timer _markersErrorTimer = new();
 
     /// <summary>The reason last spoken, so the same one is not said again on every key press.</summary>
     private string? _spokenMarkersError;
 
-    public SettingsDialog() {
-        InitializeComponent();
-        Localizer.Localize(this, Utils.Localization.Catalog);
+    /// <param name="parent">The window the dialog opens over.</param>
+    public SettingsDialog(Window? parent) : base(parent, _("Settings")) {
         TextDirection.Apply(this);
-        TextDirection.KeepLeftToRight(openingMarkerTextBox, closingMarkerTextBox);
-        Text = _("Settings");
+        tabControl = new Notebook(this) { Name = "tabControl" };
 
-        components ??= new System.ComponentModel.Container();
-        _markersErrorTimer = new System.Windows.Forms.Timer(components) { Interval = 700 };
-        _markersErrorTimer.Tick += OnMarkersErrorTimerTick;
+        // A label right before each field, so a screen reader names the field after it.
+        var general = AddPage("generalTab", _("General"));
+        languageComboBox = AddChoice(
+            general, 0, "languageComboBox", _("&Interface language:"),
+            LanguageList.InterfaceLanguages(_("System default")).Select(option => (option.Code, option.Name))
+        );
+        documentLanguageComboBox = AddChoice(
+            general, 1, "documentLanguageComboBox", _("&Document language:"),
+            LanguageList.DocumentLanguages().Select(option => (option.Code, option.Name))
+        );
+        externalChangeComboBox = AddChoice(general, 2, "externalChangeComboBox", _("&When the file changes on disk:"), [
+            (ExternalChangeAction.AutoReload, _("Reload it")),
+            (ExternalChangeAction.Ask, _("Ask before reloading it")),
+        ]);
+        confirmNoteDeleteCheckBox = AddCheckBox(general, 3, "confirmNoteDeleteCheckBox", _("Ask before deleting a &note"));
+        confirmTaskToggleCheckBox = AddCheckBox(
+            general, 4, "confirmTaskToggleCheckBox", _("Ask before checking or unchecking a &task")
+        );
+        showNotesListCheckBox = AddCheckBox(general, 5, "showNotesListCheckBox", _("Show the notes &list"));
+        checkUpdatesOnStartupCheckBox = AddCheckBox(
+            general, 6, "checkUpdatesOnStartupCheckBox", _("Check for &updates on startup")
+        );
+        updateIntervalComboBox = AddChoice(
+            general, 7, "updateIntervalComboBox", _("Check for updates in the &background:"), UpdateIntervalOptions()
+        );
+
+        var notes = AddPage("notesTab", _("Notes"));
+        openingMarkerTextBox = AddTextBox(notes, 0, "openingMarkerTextBox", _("O&pening marker:"));
+        closingMarkerTextBox = AddTextBox(
+            notes, 1, "closingMarkerTextBox",
+            _("Clo&sing marker (leave empty for a single marker that runs to the end of the line):")
+        );
+        TextDirection.KeepLeftToRight(openingMarkerTextBox, closingMarkerTextBox);
+        markersErrorLabel = new StaticText(notes.Page, String.Empty) { Name = "markersErrorLabel" };
+        notes.Grid.Add(markersErrorLabel, new GridPosition(2, 0), new GridSpan(1, 2), SizerFlags.Default.Expand());
+        blockEnterComboBox = AddChoice(notes, 3, "blockEnterComboBox", _("&Enter or a click on a block:"), [
+            (BlockEnterAction.AddNote, _("Adds a note")),
+            (BlockEnterAction.ContextMenu, _("Opens the context menu")),
+        ]);
+
+        // The items stay short enough to show whole in the closed box; the label says Ctrl+Enter.
+        var ctrlEnter = HostCommands.KeyText(Keys.Control | Keys.Enter);
+        noteEnterComboBox = AddChoice(
+            notes, 4, "noteEnterComboBox", _("Enter in the note dialo&g ({0} does the other):", ctrlEnter), [
+                (NoteEnterAction.Save, _("Saves the note")),
+                (NoteEnterAction.NewLine, _("Starts a new line")),
+            ]
+        );
+
+        var advanced = AddPage("advancedTab", _("Advanced"));
+        convertToUtf8CheckBox = AddCheckBox(advanced, 0, "convertToUtf8CheckBox", _("Con&vert to UTF-8 on opening"));
+
+        // The portable version registers nothing, so Windows has no PlanCake page to open.
+        AddDefaultAppButton(advanced, DefaultApps.ShowsSettingsButton(App.IsPortable, DefaultApps.IsRegistered()));
+
+        var okButton = new Button(this, _("&OK"), StandardId.Ok) { Name = "okButton" };
+        var cancelButton = new Button(this, _("&Cancel"), StandardId.Cancel) { Name = "cancelButton" };
+        okButton.SetDefault();
+        _liveRegion = new LiveRegion(this);
+        _firstFields = [languageComboBox, openingMarkerTextBox, convertToUtf8CheckBox];
 
         // An error stands out by its "Error:" prefix first; the red is extra, and high contrast
         // keeps the theme's own text color.
-        if (!SystemInformation.HighContrast) {
-            markersErrorLabel.ForeColor = ErrorColor;
+        if (!HighContrast.IsOn) {
+            markersErrorLabel.ForegroundColor = ErrorColor;
         }
 
-        FillChoices();
         LoadSettings();
+
+        var layout = new BoxSizer(Orientation.Vertical);
+        layout.Add(tabControl, new SizerFlags(1).Expand());
+        DialogButtons.LayOut(this, layout, okButton, cancelButton);
+        MinClientSize = FromDip(new Size(520, 390));
+        Fit();
+        CenterOnParent();
+        ShowMarkersError();
 
         openingMarkerTextBox.TextChanged += OnMarkerTextChanged;
         closingMarkerTextBox.TextChanged += OnMarkerTextChanged;
-        tabControl.Selected += OnTabSelected;
-        ShowMarkersError();
-
-        // The portable version registers nothing, so Windows has no PlanCake page to open.
-        var showsDefaultApp = DefaultApps.ShowsSettingsButton(App.IsPortable, DefaultApps.IsRegistered());
-        defaultAppLabel.Visible = showsDefaultApp;
-        defaultAppButton.Visible = showsDefaultApp;
-        defaultAppButton.Click += OnDefaultAppClick;
+        _markersErrorTimer.Tick += OnMarkersErrorTimerTick;
+        tabControl.PageChanged += OnTabChanged;
+        okButton.Click += OnOkClick;
+        Destroying += (_, _) => _markersErrorTimer.Dispose();
 
         // The first field of the first tab, not the tab strip.
-        ActiveControl = languageComboBox;
+        languageComboBox.SetFocus();
+    }
+
+    /// <summary>A tab of the dialog: its panel, and the grid its labels and fields go into.</summary>
+    private readonly record struct SettingsPage(Panel Page, GridBagSizer Grid);
+
+    private SettingsPage AddPage(string name, string title) {
+        var page = new Panel(tabControl) { Name = name };
+        var grid = new GridBagSizer(new Size(FromDip(8), FromDip(8)));
+        var border = new BoxSizer(Orientation.Vertical);
+        border.Add(grid, new SizerFlags(1).Expand().Border(Direction.All, FromDip(10)));
+        page.Sizer = border;
+        tabControl.AddPage(page, title);
+
+        return new SettingsPage(page, grid);
+    }
+
+    private void AddLabel(SettingsPage page, int row, string fieldName, string text) {
+        var label = new StaticText(page.Page, text) {
+            Name = fieldName.Replace("ComboBox", "Label", StringComparison.Ordinal)
+                .Replace("TextBox", "Label", StringComparison.Ordinal),
+        };
+        label.Wrap(FromDip(LabelWidth));
+        page.Grid.Add(label, new GridPosition(row, 0), flags: SizerFlags.Default.CenterVertical());
+    }
+
+    private ChoiceBox<T> AddChoice<T>(
+        SettingsPage page, int row, string name, string label, IEnumerable<(T Value, string Text)> choices
+    ) {
+        AddLabel(page, row, name, label);
+        var box = new ChoiceBox<T>(page.Page, choices) { Name = name };
+        AddField(page, row, box);
+
+        return box;
+    }
+
+    private TextCtrl AddTextBox(SettingsPage page, int row, string name, string label) {
+        AddLabel(page, row, name, label);
+        var box = new TextCtrl(page.Page) { Name = name };
+        AddField(page, row, box);
+
+        return box;
+    }
+
+    private static void AddField(SettingsPage page, int row, Window field) {
+        page.Grid.Add(field, new GridPosition(row, 1), flags: SizerFlags.Default.Expand().CenterVertical());
+
+        if (row == 0) {
+            page.Grid.AddGrowableColumn(1);
+        }
+    }
+
+    private static CheckBox AddCheckBox(SettingsPage page, int row, string name, string text) {
+        var box = new CheckBox(page.Page, text) { Name = name };
+        page.Grid.Add(box, new GridPosition(row, 0), new GridSpan(1, 2));
+
+        return box;
+    }
+
+    private void AddDefaultAppButton(SettingsPage page, bool show) {
+        var label = new StaticText(page.Page, _("Windows lets only you choose which program opens Markdown files. This button opens PlanCake's page in Windows Settings, where you can choose PlanCake for .md and .markdown files.")) {
+            Name = "defaultAppLabel",
+        };
+        label.Wrap(FromDip(2 * LabelWidth));
+        var button = new Button(page.Page, _("Choose PlanCake for &Markdown files in Windows Settings...")) {
+            Name = "defaultAppButton",
+        };
+        button.Click += OnDefaultAppClick;
+        label.Show(show);
+        button.Show(show);
+        page.Grid.Add(label, new GridPosition(1, 0), new GridSpan(1, 2));
+        page.Grid.Add(button, new GridPosition(2, 0), new GridSpan(1, 2));
     }
 
     /// <summary>True when OK was pressed but the settings file could not be written.</summary>
@@ -86,36 +241,6 @@ internal sealed partial class SettingsDialog: Form {
         return LocalizedText.MarkersError(error);
     }
 
-    private void FillChoices() {
-        _interfaceLanguages = LanguageList.InterfaceLanguages(_("System default"));
-        languageComboBox.Items.AddRange([.. _interfaceLanguages.Select(option => new Choice<string>(option.Code, option.Name))]);
-        documentLanguageComboBox.Items.AddRange([
-            .. LanguageList.DocumentLanguages().Select(option => new Choice<string>(option.Code, option.Name)),
-        ]);
-
-        externalChangeComboBox.Items.AddRange([
-            new Choice<ExternalChangeAction>(ExternalChangeAction.AutoReload, _("Reload it")),
-            new Choice<ExternalChangeAction>(ExternalChangeAction.Ask, _("Ask before reloading it")),
-        ]);
-
-        blockEnterComboBox.Items.AddRange([
-            new Choice<BlockEnterAction>(BlockEnterAction.AddNote, _("Adds a note")),
-            new Choice<BlockEnterAction>(BlockEnterAction.ContextMenu, _("Opens the context menu")),
-        ]);
-
-        // The items stay short enough to show whole in the closed box; the label says Ctrl+Enter.
-        var ctrlEnter = HostCommands.KeyText(Keys.Control | Keys.Enter);
-        noteEnterLabel.Text = _("Enter in the note dialo&g ({0} does the other):", ctrlEnter);
-        noteEnterComboBox.Items.AddRange([
-            new Choice<NoteEnterAction>(NoteEnterAction.Save, _("Saves the note")),
-            new Choice<NoteEnterAction>(NoteEnterAction.NewLine, _("Starts a new line")),
-        ]);
-
-        updateIntervalComboBox.Items.AddRange([
-            .. UpdateIntervalOptions().Select(option => new Choice<UpdateCheckInterval>(option.Interval, option.Text)),
-        ]);
-    }
-
     /// <summary>
     /// The background update check intervals the dialog offers, in the order of
     /// <see cref="UpdateCheckInterval"/> (most frequent first, never last), in the interface language.
@@ -132,51 +257,40 @@ internal sealed partial class SettingsDialog: Form {
         var general = Config.General;
         var notes = Config.Notes;
 
-        Select(languageComboBox, LanguageList.Find(_interfaceLanguages, general.Language).Code);
-        Select(documentLanguageComboBox, general.DefaultDocumentLanguage);
-        Select(externalChangeComboBox, general.ExternalChangeAction);
-        confirmNoteDeleteCheckBox.Checked = general.ConfirmNoteDelete;
-        confirmTaskToggleCheckBox.Checked = general.ConfirmTaskToggle;
-        showNotesListCheckBox.Checked = general.ShowNotesList;
-        checkUpdatesOnStartupCheckBox.Checked = general.CheckForUpdatesOnStartup;
-        Select(updateIntervalComboBox, general.UpdateCheckInterval);
+        languageComboBox.Value = LanguageList.Find(LanguageList.InterfaceLanguages(String.Empty), general.Language).Code;
+        documentLanguageComboBox.Value = general.DefaultDocumentLanguage;
+        externalChangeComboBox.Value = general.ExternalChangeAction;
+        confirmNoteDeleteCheckBox.IsChecked = general.ConfirmNoteDelete;
+        confirmTaskToggleCheckBox.IsChecked = general.ConfirmTaskToggle;
+        showNotesListCheckBox.IsChecked = general.ShowNotesList;
+        checkUpdatesOnStartupCheckBox.IsChecked = general.CheckForUpdatesOnStartup;
+        updateIntervalComboBox.Value = general.UpdateCheckInterval;
 
-        openingMarkerTextBox.Text = notes.OpeningMarker;
-        closingMarkerTextBox.Text = notes.ClosingMarker;
-        Select(blockEnterComboBox, notes.BlockEnterAction);
-        Select(noteEnterComboBox, notes.NoteEnterAction);
+        openingMarkerTextBox.ChangeValue(notes.OpeningMarker);
+        closingMarkerTextBox.ChangeValue(notes.ClosingMarker);
+        blockEnterComboBox.Value = notes.BlockEnterAction;
+        noteEnterComboBox.Value = notes.NoteEnterAction;
 
-        convertToUtf8CheckBox.Checked = Config.Advanced.ConvertToUtf8;
+        convertToUtf8CheckBox.IsChecked = Config.Advanced.ConvertToUtf8;
     }
-
-    /// <summary>Selects the item holding <paramref name="value"/>, else the first one.</summary>
-    private static void Select<T>(ComboBox comboBox, T value) {
-        var index = comboBox.Items.Cast<Choice<T>>().ToList()
-            .FindIndex(choice => EqualityComparer<T>.Default.Equals(choice.Value, value));
-        comboBox.SelectedIndex = Math.Max(index, 0);
-    }
-
-    private static T Selected<T>(ComboBox comboBox) => ((Choice<T>)comboBox.SelectedItem!).Value;
 
     /// <summary>What the label under the markers says for <paramref name="error"/>: empty when there is none.</summary>
     internal static string MarkersErrorText(string? error) => error is null ? String.Empty : _("Error: {0}", error);
 
-    private void OnMarkerTextChanged(object? sender, EventArgs e) {
+    private void OnMarkerTextChanged(object? sender, CommandEventArgs e) {
         ShowMarkersError();
-        _markersErrorTimer.Stop();
-        _markersErrorTimer.Start();
+        _markersErrorTimer.Start(_typingPause, oneShot: true);
     }
 
     /// <summary>
     /// Says the reason the markers cannot be used when it is new, once the typing pauses: the label
     /// is silent, and JAWS reads a box's description in neither of its modes (docs/jaws-spike.md).
     /// </summary>
-    private void OnMarkersErrorTimerTick(object? sender, EventArgs e) {
-        _markersErrorTimer.Stop();
-        var error = DescribeMarkersError(openingMarkerTextBox.Text, closingMarkerTextBox.Text);
+    private void OnMarkersErrorTimerTick(object? sender, TimerEventArgs e) {
+        var error = DescribeMarkersError(openingMarkerTextBox.Value, closingMarkerTextBox.Value);
 
         if (error is not null && error != _spokenMarkersError) {
-            StatusAnnouncer.Speak(ActiveControl ?? this, MarkersErrorText(error));
+            _liveRegion.Announce(MarkersErrorText(error));
         }
 
         _spokenMarkersError = error;
@@ -184,94 +298,100 @@ internal sealed partial class SettingsDialog: Form {
 
     /// <summary>Shows why the markers cannot be used in the label under them, and returns it.</summary>
     private string? ShowMarkersError() {
-        var error = DescribeMarkersError(openingMarkerTextBox.Text, closingMarkerTextBox.Text);
-        markersErrorLabel.Text = MarkersErrorText(error);
+        var error = DescribeMarkersError(openingMarkerTextBox.Value, closingMarkerTextBox.Value);
+        markersErrorLabel.LabelText = MarkersErrorText(error);
+        markersErrorLabel.Wrap(FromDip(2 * LabelWidth));
+        markersErrorLabel.Parent?.Layout();
 
         return error;
     }
 
     /// <summary>
     /// Ctrl+Tab and Ctrl+Shift+Tab land on the first field of the tab they switch to, not on the
-    /// tab strip (as in SIC). The arrow keys on the strip keep moving between tabs. Deferred:
-    /// the tab control takes the focus itself after this event.
+    /// tab strip (as in SIC), and never leave the focus on a field that is hidden now. The arrow
+    /// keys on the strip, which has the focus then, keep moving between tabs. Deferred: the tab
+    /// control still switches its pages after this event. The page comes from the control: the
+    /// event's own <c>Selection</c> is always 0 in WxKit 0.2.0-preview.6.
     /// </summary>
-    private void OnTabSelected(object? sender, TabControlEventArgs e) {
-        if (e.TabPage is not { } page || (ModifierKeys & Keys.Control) == 0) {
+    private void OnTabChanged(object? sender, BookCtrlEventArgs e) {
+        e.Skip();
+
+        if (tabControl.HasFocus) {
             return;
         }
 
-        BeginInvoke(() => page.SelectNextControl(null, forward: true, tabStopOnly: true, nested: true, wrap: true));
+        Application.Post(() => {
+            if (!IsDisposed && tabControl.Selection is >= 0 and var page) {
+                _firstFields[page].SetFocus();
+            }
+        });
     }
 
     /// <summary>
     /// Opens PlanCake's page in Windows Settings → Default apps. A launcher, not a setting: it
     /// saves nothing, and the dialog stays open.
     /// </summary>
-    private void OnDefaultAppClick(object? sender, EventArgs e) {
+    private void OnDefaultAppClick(object? sender, CommandEventArgs e) {
         try {
             Process.Start(new ProcessStartInfo(DefaultApps.SettingsUri) { UseShellExecute = true })?.Dispose();
         } catch (Exception ex) when (ex is Win32Exception or InvalidOperationException) {
             Log.Error(ex, "Unable to open {Uri}", DefaultApps.SettingsUri);
-            DialogHelper.Show(_("Unable to open Windows Settings."), _("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+            DialogHelper.Show(_("Unable to open Windows Settings."), _("Error"), MessageIcon.Error);
         }
     }
 
-    protected override void OnFormClosing(FormClosingEventArgs e) {
-        base.OnFormClosing(e);
-
-        if (DialogResult != DialogResult.OK) {
-            return;
-        }
-
+    private void OnOkClick(object? sender, CommandEventArgs e) {
         if (ShowMarkersError() is { } error) {
             Log.Debug("Settings: markers rejected: {Error}", error);
-            DialogHelper.Show(error, _("The markers cannot be used"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            e.Cancel = true;
-            tabControl.SelectedTab = notesTab;
-            openingMarkerTextBox.Focus();
+            DialogHelper.Show(error, _("The markers cannot be used"), MessageIcon.Warning);
+            tabControl.Selection = NotesPage;
+            openingMarkerTextBox.SetFocus();
 
             return;
         }
 
         SaveSettings();
+        EndModal(StandardId.Ok);
     }
 
     private void SaveSettings() {
         var general = Config.General;
         var notes = Config.Notes;
 
-        general.Language = Selected<string>(languageComboBox);
-        general.DefaultDocumentLanguage = Selected<string>(documentLanguageComboBox);
-        general.ExternalChangeAction = Selected<ExternalChangeAction>(externalChangeComboBox);
-        general.ConfirmNoteDelete = confirmNoteDeleteCheckBox.Checked;
-        general.ConfirmTaskToggle = confirmTaskToggleCheckBox.Checked;
-        general.ShowNotesList = showNotesListCheckBox.Checked;
-        general.CheckForUpdatesOnStartup = checkUpdatesOnStartupCheckBox.Checked;
-        general.UpdateCheckInterval = Selected<UpdateCheckInterval>(updateIntervalComboBox);
+        general.Language = languageComboBox.Value;
+        general.DefaultDocumentLanguage = documentLanguageComboBox.Value;
+        general.ExternalChangeAction = externalChangeComboBox.Value;
+        general.ConfirmNoteDelete = confirmNoteDeleteCheckBox.IsChecked;
+        general.ConfirmTaskToggle = confirmTaskToggleCheckBox.IsChecked;
+        general.ShowNotesList = showNotesListCheckBox.IsChecked;
+        general.CheckForUpdatesOnStartup = checkUpdatesOnStartupCheckBox.IsChecked;
+        general.UpdateCheckInterval = updateIntervalComboBox.Value;
 
-        notes.OpeningMarker = openingMarkerTextBox.Text;
-        notes.ClosingMarker = closingMarkerTextBox.Text;
-        notes.BlockEnterAction = Selected<BlockEnterAction>(blockEnterComboBox);
-        notes.NoteEnterAction = Selected<NoteEnterAction>(noteEnterComboBox);
+        notes.OpeningMarker = openingMarkerTextBox.Value;
+        notes.ClosingMarker = closingMarkerTextBox.Value;
+        notes.BlockEnterAction = blockEnterComboBox.Value;
+        notes.NoteEnterAction = noteEnterComboBox.Value;
 
-        Config.Advanced.ConvertToUtf8 = convertToUtf8CheckBox.Checked;
+        Config.Advanced.ConvertToUtf8 = convertToUtf8CheckBox.IsChecked;
 
         SaveFailed = !Config.Save();
         Log.Information("Settings saved: failed={Failed}", SaveFailed);
     }
 
-    protected override void OnFormClosed(FormClosedEventArgs e) {
-        openingMarkerTextBox.TextChanged -= OnMarkerTextChanged;
-        closingMarkerTextBox.TextChanged -= OnMarkerTextChanged;
-        tabControl.Selected -= OnTabSelected;
-        defaultAppButton.Click -= OnDefaultAppClick;
-        _markersErrorTimer.Stop();
-        _markersErrorTimer.Tick -= OnMarkersErrorTimerTick;
-        base.OnFormClosed(e);
-    }
+    /// <summary>A drop-down list of a setting's values, each with the text shown for it.</summary>
+    private sealed class ChoiceBox<T>: Choice {
+        private readonly List<T> _values;
 
-    /// <summary>An item of a combo box: a setting's value and the text shown for it.</summary>
-    private sealed record Choice<T>(T Value, string Text) {
-        public override string ToString() => Text;
+        public ChoiceBox(Window parent, IEnumerable<(T Value, string Text)> choices) : this(parent, choices.ToList()) { }
+
+        private ChoiceBox(Window parent, List<(T Value, string Text)> choices)
+            : base(parent, choices.Select(choice => choice.Text)) =>
+            _values = [.. choices.Select(choice => choice.Value)];
+
+        /// <summary>The value selected; one that is not in the list selects the first.</summary>
+        public T Value {
+            get => _values[Math.Max(Selection, 0)];
+            set => Selection = Math.Max(_values.IndexOf(value), 0);
+        }
     }
 }

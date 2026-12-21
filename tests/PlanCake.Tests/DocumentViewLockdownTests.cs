@@ -1,9 +1,9 @@
 using AwesomeAssertions;
 using Microsoft.Web.WebView2.Core;
-using Microsoft.Web.WebView2.WinForms;
 using Oire.PlanCake.Notes;
 using Oire.PlanCake.Rendering;
 using Oire.PlanCake.Ui;
+using WxKit;
 using Xunit;
 
 namespace Oire.PlanCake.Tests;
@@ -11,9 +11,10 @@ namespace Oire.PlanCake.Tests;
 /// <summary>
 /// The lockdown of the document view, in a real WebView2: a plan's raw HTML can neither run
 /// script that talks to the host, nor take the view anywhere, nor pass for a block or a check box
-/// the page acts on. The view is built in a form that is never shown, so no window appears and
+/// the page acts on. The view is made in a frame that is never shown, so no window appears and
 /// the focus stays where it is. Skipped where the WebView2 Runtime is not installed.
 /// </summary>
+[Collection(LocalizationCollection.Name)]
 [Trait("Category", "WebView2")]
 public class DocumentViewLockdownTests: IDisposable {
     private static readonly TimeSpan _timeout = TimeSpan.FromSeconds(30);
@@ -77,25 +78,19 @@ public class DocumentViewLockdownTests: IDisposable {
         var navigations = new List<(string Uri, bool Canceled)>();
         var frameNavigations = new List<(string Uri, bool Canceled)>();
 
-        StaLoop.Run(_timeout, async () => {
-            using var form = new Form();
-            using var view = new DocumentView { Dock = DockStyle.Fill };
-            form.Controls.Add(view);
-
-            // The handles exist; the form is never shown.
-            _ = form.Handle;
-            _ = view.Handle;
-
+        Gui.Run(async () => {
+            var frame = new Frame(null, "Lockdown");
+            var view = new DocumentView(frame);
             await view.InitializeAsync(_userData);
 
             // Added after the view's own handlers, so these see what the view decided.
-            var core = view.Controls.OfType<WebView2>().Single().CoreWebView2;
+            var core = view.Core!;
             core.NavigationStarting += (_, e) => navigations.Add((e.Uri, e.Cancel));
             core.FrameNavigationStarting += (_, e) => frameNavigations.Add((e.Uri, e.Cancel));
             view.MessageReceived += (_, e) => messages.Add(e.Type);
 
             view.Navigate("index.html");
-            await StaLoop.WaitFor(() => messages.Contains(PageMessages.Ready), _timeout);
+            await Gui.WaitFor(() => messages.Contains(PageMessages.Ready), _timeout);
 
             view.PostMessage(new RenderMessage(render.Html, 1, "en", "Plan", null));
 
@@ -116,7 +111,15 @@ public class DocumentViewLockdownTests: IDisposable {
 
             // The same click on the real paragraph does reach the host: the page works.
             await core.ExecuteScriptAsync("""document.querySelector("main p[data-lines]").click();""");
-            await StaLoop.WaitFor(() => messages.Contains(PageMessages.Activate), _timeout);
+            await Gui.WaitFor(() => messages.Contains(PageMessages.Activate), _timeout);
+
+            // The window may still move the focus here as it closes.
+            view.CloseBrowser();
+            FluentActions.Invoking(() => {
+                view.FocusDocument();
+                view.EnterByTab(forward: true);
+            }).Should().NotThrow();
+            frame.Destroy();
         });
 
         // Whatever the plan starts (the meta refresh, the frame) is refused.
@@ -133,43 +136,6 @@ internal sealed class WebView2FactAttribute: FactAttribute {
             CoreWebView2Environment.GetAvailableBrowserVersionString();
         } catch (WebView2RuntimeNotFoundException) {
             Skip = "The WebView2 Runtime is not installed.";
-        }
-    }
-}
-
-/// <summary>
-/// Runs asynchronous test code on a single-threaded apartment thread with a WinForms message
-/// loop, which WebView2 needs for its events and continuations.
-/// </summary>
-internal static class StaLoop {
-    public static void Run(TimeSpan timeout, Func<Task> action) => Sta.Run(() => {
-        SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
-
-        var task = action();
-        var deadline = DateTime.UtcNow + timeout + timeout;
-
-        while (!task.IsCompleted) {
-            if (DateTime.UtcNow > deadline) {
-                throw new TimeoutException("The WebView2 test did not finish in time.");
-            }
-
-            Application.DoEvents();
-            Thread.Sleep(5);
-        }
-
-        task.GetAwaiter().GetResult();
-    });
-
-    /// <summary>Waits, with the message loop running, until <paramref name="condition"/> holds.</summary>
-    public static async Task WaitFor(Func<bool> condition, TimeSpan timeout) {
-        var deadline = DateTime.UtcNow + timeout;
-
-        while (!condition()) {
-            if (DateTime.UtcNow > deadline) {
-                throw new TimeoutException("The page did not answer in time.");
-            }
-
-            await Task.Delay(50);
         }
     }
 }

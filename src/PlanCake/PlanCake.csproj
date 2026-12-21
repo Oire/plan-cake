@@ -3,7 +3,8 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
-    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WxKit and wxWidgets are native, so the build and the publish are for one runtime. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Platforms>x64</Platforms>
@@ -15,7 +16,7 @@
     <ApplicationIcon>PlanCake.ico</ApplicationIcon>
     <!-- Trims the satellite assemblies NuGet packages ship for languages we do not
          serve. UI strings come from gettext catalogs under locale/, not from .resx; this
-         lists the languages the app ships a catalog for (LanguageList.SupportedCodes). -->
+         lists the languages the app has a catalog for (LanguageList.SupportedCodes). -->
     <SatelliteResourceLanguages>en;ru;uk;fr;he;de</SatelliteResourceLanguages>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>false</SelfContained>
@@ -33,6 +34,11 @@
          The +sha suffix would otherwise end up in the informational version and in the
          About box; GitVersion already encodes the commit distance in the fourth field. -->
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- The gettext catalogs are named after App.Name, not after the executable. -->
+    <WxKitTranslationDomain>PlanCake</WxKitTranslationDomain>
+    <!-- dotnet build -t:WxKitUpdateCatalogs extracts the strings into this template and merges
+         it into every catalog. -->
+    <WxKitTranslationTemplate>locale/messages.pot</WxKitTranslationTemplate>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
@@ -55,8 +61,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="GetText.NET" Version="10.0.1" />
-    <PackageReference Include="GetText.NET.WindowsForms" Version="10.0.1" />
     <PackageReference Include="GitVersion.MsBuild" Version="7.0.2">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
@@ -64,28 +68,32 @@
     <PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
     <PackageReference Include="NetSparkleUpdater.SparkleUpdater" Version="3.1.0" />
-    <PackageReference Include="NetSparkleUpdater.UI.WinForms.NetCore" Version="3.1.0" />
-    <PackageReference Include="Oire.WinForms.NativeControls" Version="1.2.0" />
     <PackageReference Include="Serilog" Version="4.4.2" />
     <PackageReference Include="Serilog.Formatting.Compact" Version="3.1.0" />
     <PackageReference Include="Serilog.Sinks.File" Version="8.0.0" />
     <PackageReference Include="System.CommandLine" Version="3.0.1" />
     <PackageReference Include="sharpconfig-huanlin" Version="4.2.0" />
     <PackageReference Include="UTF.Unknown" Version="2.8.0" />
+    <PackageReference Include="WxKit" Version="0.2.0-preview.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The catalogs, which every build compiles with gettext's msgfmt and embeds in the
+         assembly, with wxWidgets' own for the same languages. -->
+    <WxKitCatalog Include="locale/ru/PlanCake.po" Language="ru" />
+    <WxKitCatalog Include="locale/uk/PlanCake.po" Language="uk" />
+    <WxKitCatalog Include="locale/fr/PlanCake.po" Language="fr" />
+    <WxKitCatalog Include="locale/he/PlanCake.po" Language="he" />
+    <WxKitCatalog Include="locale/de/PlanCake.po" Language="de" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- ApplicationIcon puts the icon in the exe for File Explorer, shortcuts and the taskbar,
-         but a form still shows the WinForms default: MainWindow loads this copy for its own. -->
+         but a window needs one of its own: MainWindow loads this copy. -->
     <EmbeddedResource Include="PlanCake.ico" LogicalName="PlanCake.ico" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- .mo files are build output compiled from the .po sources by
-         locale\scripts\Compile-Translations.ps1; a clean checkout has none. -->
-    <None Update="locale\**\*.mo">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <!-- The page the WebView2 shows, served from the virtual host https://app.plancake/.
          Kept out of the single-file bundle: WebView2 reads it from disk next to the exe. -->
     <None Update="web\**\*">

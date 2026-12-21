@@ -41,7 +41,6 @@ $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $RepoRoot = Split-Path -Parent $ScriptDir
 $ProjectDir = Join-Path $RepoRoot "src\PlanCake"
 $ProjectPath = Join-Path $ProjectDir "PlanCake.csproj"
-$CompileTranslationsPath = Join-Path $ProjectDir "locale\scripts\Compile-Translations.ps1"
 $IssPath = Join-Path $ScriptDir "plancake.iss"
 $OutputDir = Join-Path $ScriptDir "Output"
 
@@ -51,13 +50,13 @@ $BuildOutputPath = Join-Path $ProjectDir "bin\x64\Release"
 $PublishOutputPath = Join-Path $BuildOutputPath "publish"
 
 # What ships, in the installer and in the portable zip alike (plancake.iss lists the same set).
-# The single-file publish leaves everything but the exe beside it: WebView2Loader.dll (a native
-# DLL the bundle cannot hold), web\ (the page WebView2 shows), help\ (the user manual), locale\
-# (the compiled .mo catalogs), and LICENSE.txt (the repository's LICENSE, renamed by the .csproj
+# The single-file publish leaves everything but the exe beside it: wxkitnative.dll (wxWidgets) and
+# WebView2Loader.dll (native libraries), web\ (the page WebView2 shows), help\ (the user manual),
+# and LICENSE.txt (the repository's LICENSE, renamed by the .csproj
 # so Notepad and Explorer know it as text) and THIRD-PARTY-NOTICES.txt (Help > About > Licenses
 # opens them). The publish folder also holds files that do not ship: plancake.pdb, the WebView2
 # XML docs and a second WebView2Loader.dll under runtimes\.
-$ShippedItems = @("plancake.exe", "WebView2Loader.dll", "web", "help", "locale", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt")
+$ShippedItems = @("plancake.exe", "wxkitnative.dll", "WebView2Loader.dll", "web", "help", "LICENSE.txt", "THIRD-PARTY-NOTICES.txt")
 
 Write-Host "PlanCake Installer Build Script" -ForegroundColor Green
 Write-Host "===============================" -ForegroundColor Green
@@ -236,20 +235,6 @@ if (!$SkipBuild) {
         Remove-Item -Path $BuildOutputPath -Recurse -Force
     }
 
-    # The .mo catalogs are build output (gitignored): without this step the publish has no
-    # locale folder and every language silently falls back to English. -Strict fails on fuzzy
-    # entries, which msgfmt would leave out of the .mo.
-    # Run in a child process of the same PowerShell: its exit code is then the script's own,
-    # not whatever the last msgfmt call left in $LASTEXITCODE.
-    Write-Host "Compiling translations..." -ForegroundColor Yellow
-    $PowerShellPath = (Get-Process -Id $PID).Path
-    & $PowerShellPath -NoProfile -ExecutionPolicy Bypass -File $CompileTranslationsPath -Strict
-
-    if ($LASTEXITCODE -ne 0) {
-        Write-Error "Translation compilation failed with exit code $LASTEXITCODE"
-        exit $LASTEXITCODE
-    }
-
     Write-Host "Publishing PlanCake (Release, win-x64)..." -ForegroundColor Yellow
 
     try {
@@ -282,6 +267,7 @@ Write-Host "Verifying publish output..." -ForegroundColor Yellow
 
 $RequiredFiles = @(
     "plancake.exe",
+    "wxkitnative.dll",
     "WebView2Loader.dll",
     "web\index.html",
     "help\en\manual.html",
@@ -295,16 +281,6 @@ foreach ($File in $RequiredFiles) {
         Write-Error "Required file not found: $FilePath"
         exit 1
     }
-}
-
-# One compiled catalog per .po source; a missing one means that language ships in English.
-$PoCount = @(Get-ChildItem -Path (Join-Path $ProjectDir "locale") -File -Recurse |
-    Where-Object { $_.Extension -eq ".po" }).Count
-$MoCount = @(Get-ChildItem -Path (Join-Path $PublishOutputPath "locale") -File -Recurse -ErrorAction SilentlyContinue |
-    Where-Object { $_.Extension -eq ".mo" }).Count
-if ($MoCount -ne $PoCount) {
-    Write-Error "Found $MoCount compiled catalogs in the publish output for $PoCount .po files. Run Compile-Translations.ps1 -Strict and publish again."
-    exit 1
 }
 
 # The translation glossaries are for writing the manual, not for shipping.
