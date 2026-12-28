@@ -2,9 +2,9 @@ using System.Globalization;
 using NetSparkleUpdater;
 using NetSparkleUpdater.Enums;
 using NetSparkleUpdater.SignatureVerifiers;
-using NetSparkleUpdater.UI.WinForms;
 using Oire.PlanCake.Utils.Enums;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 using App = Oire.PlanCake.Utils.Constants.App;
 
@@ -26,7 +26,7 @@ file sealed class SerilogSparkleLogWriter: NetSparkleUpdater.Interfaces.ILogger 
 /// <see cref="App.AppcastUrl"/> (ported from SIC!). A check never throws and never stops the app:
 /// a failure is logged and reported as <see cref="UpdateCheckOutcome.Failed"/>. The caller
 /// decides what to tell the user; only an available update shows a window of its own
-/// (NetSparkle's).
+/// (<see cref="UpdateWindows"/>).
 /// </summary>
 /// <remarks>
 /// Every PlanCake window is a process of its own. Only one of them, the first to start, checks
@@ -53,7 +53,7 @@ internal sealed class UpdateService: IDisposable {
     private IDisposable? _backgroundChecks;
 
     /// <summary>Retries the claim while another window does the background checks; null once this one does.</summary>
-    private System.Windows.Forms.Timer? _takeOver;
+    private Timer? _takeOver;
 
     /// <summary>The interval the background checks are to run at, once this window does them.</summary>
     private UpdateCheckInterval _wantedInterval = UpdateCheckInterval.Never;
@@ -62,11 +62,16 @@ internal sealed class UpdateService: IDisposable {
     private bool _loopRunning;
     private bool _disposed;
 
-    private UpdateService(string publicKey, IDisposable? backgroundChecks, Func<UpdateCheckInterval?> currentInterval) {
+    private UpdateService(
+        Window owner,
+        string publicKey,
+        IDisposable? backgroundChecks,
+        Func<UpdateCheckInterval?> currentInterval
+    ) {
         _backgroundChecks = backgroundChecks;
         _currentInterval = currentInterval;
         _sparkle = new SparkleUpdater(App.AppcastUrl, new Ed25519Checker(SecurityMode.Strict, publicKey)) {
-            UIFactory = new UIFactory(null),
+            UIFactory = new UpdateWindows(owner),
             RelaunchAfterUpdate = false,
             LogWriter = new SerilogSparkleLogWriter(),
             TmpDownloadFileNameWithExtension = $"plancake-update-{Guid.NewGuid()}.exe",
@@ -74,9 +79,9 @@ internal sealed class UpdateService: IDisposable {
 
         if (backgroundChecks is null) {
             // Created on the UI thread, like the service, so it ticks there.
-            _takeOver = new System.Windows.Forms.Timer { Interval = (int)TakeOverInterval.TotalMilliseconds };
+            _takeOver = new Timer();
             _takeOver.Tick += (_, _) => TryTakeOverBackgroundChecks();
-            _takeOver.Start();
+            _takeOver.Start(TakeOverInterval);
         }
 
         Log.Information(
@@ -92,16 +97,19 @@ internal sealed class UpdateService: IDisposable {
     public bool DoesBackgroundChecks => _backgroundChecks is not null;
 
     /// <summary>
-    /// Creates the service on the UI thread (NetSparkle shows its windows through the thread it
-    /// was created on), or returns <see langword="null"/> when NetSparkle cannot be set up, which
+    /// Creates the service on the UI thread, or returns <see langword="null"/> when NetSparkle cannot be set up, which
     /// is logged: this window then never checks.
     /// </summary>
+    /// <param name="owner">
+    /// The window the update windows open over, which closes once an update's installer runs.
+    /// </param>
     /// <param name="currentInterval">
     /// The interval Settings asks for, read again from the file (another window may have changed
     /// it), for a window taking the background checks over; <see langword="null"/> when it cannot
     /// take them over now.
     /// </param>
-    public static UpdateService? Create(Func<UpdateCheckInterval?> currentInterval) {
+    public static UpdateService? Create(Window owner, Func<UpdateCheckInterval?> currentInterval) {
+        ArgumentNullException.ThrowIfNull(owner);
         ArgumentNullException.ThrowIfNull(currentInterval);
 
         // NetSparkle's checker takes any string without complaint, and every check would then
@@ -117,7 +125,7 @@ internal sealed class UpdateService: IDisposable {
         var backgroundChecks = TryClaimBackgroundChecks(BackgroundChecksName);
 
         try {
-            return new UpdateService(App.UpdatePublicKey, backgroundChecks, currentInterval);
+            return new UpdateService(owner, App.UpdatePublicKey, backgroundChecks, currentInterval);
         } catch (Exception ex) {
             Log.Error(ex, "UpdateService: unable to initialize; update checks are off");
             backgroundChecks?.Dispose();
@@ -294,7 +302,7 @@ internal sealed class UpdateService: IDisposable {
     };
 
     /// <summary>
-    /// Reads the appcast once. When an update is available, NetSparkle's update window is shown;
+    /// Reads the appcast once. When an update is available, the update window is shown;
     /// every other outcome is only returned (and logged), for the caller to announce or not.
     /// Never throws: a failure (no network, an unreachable server, a bad signature) is
     /// <see cref="UpdateCheckOutcome.Failed"/>.
@@ -338,7 +346,7 @@ internal sealed class UpdateService: IDisposable {
 
     /// <summary>
     /// What Help → Check for updates tells the user after <paramref name="outcome"/>, in the
-    /// interface language; <see langword="null"/> when an update is available (NetSparkle's
+    /// interface language; <see langword="null"/> when an update is available (its own
     /// window says so).
     /// </summary>
     internal static string? Describe(UpdateCheckOutcome outcome) => outcome switch {

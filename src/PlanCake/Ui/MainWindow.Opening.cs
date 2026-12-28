@@ -2,7 +2,9 @@ using Oire.PlanCake.Notes;
 using Oire.PlanCake.Rendering;
 using Oire.PlanCake.Utils;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
+using SingleInstance = Oire.PlanCake.Utils.SingleInstance;
 
 namespace Oire.PlanCake.Ui;
 
@@ -228,9 +230,9 @@ internal sealed partial class MainWindow {
 
             Log.Information("Opening {Path} takes a while; showing the progress dialog", path);
 
-            using var dialog = new OpeningDialog(Path.GetFileName(path), work);
+            using var dialog = new OpeningDialog(this, Path.GetFileName(path), work);
 
-            return dialog.ShowDialog(this) == DialogResult.OK;
+            return dialog.ShowModal() == StandardId.Ok;
         } finally {
             _opening = false;
         }

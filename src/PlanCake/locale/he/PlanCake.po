@@ -13,40 +13,114 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: GetText.NET Extractor\n"
 
-#: ..\..\Cli\CliRunner.cs:392
-msgid "--single-token and --close-marker cannot be used together."
-msgstr "לא ניתן לשלב את האפשרות --single-token עם האפשרות --close-marker."
-
-#: ..\..\Ui\MainWindow.cs:339
+#: Cli/CliRunner.cs:59
 #, csharp-format
-msgid "{0} - {1}"
-msgstr "{0} - {1}"
+msgid "Unrecognized option: {0}"
+msgstr "אפשרות לא מוכרת: {0}"
 
-#: ..\..\Cli\CliRunner.cs:414 ..\..\Ui\MainWindow.Opening.cs:57
+#: Cli/CliRunner.cs:63
 #, csharp-format
-msgid "{0} is a folder, not a file."
-msgstr "{0} היא תיקייה, לא קובץ."
+msgid "Unrecognized command: {0}. Did you mean {1}?"
+msgstr "פקודה לא מוכרת: {0}. האם התכוונתם ל-{1}?"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:71
+#: Cli/CliRunner.cs:71
+msgid ""
+"PlanCake: read Markdown files comfortably and leave notes right where they "
+"belong. Without a command, \"plancake [file]\" opens the window, with the "
+"file if one is given."
+msgstr ""
+"PlanCake: קריאה נוחה של קובצי Markdown והוספת הערות בדיוק במקום הנכון. ללא "
+"פקודה, \"plancake [file]\" פותח את החלון, עם הקובץ אם צוין."
+
+#: Cli/CliRunner.cs:74
+msgid ""
+"Exit codes: 0 when the command succeeds, 1 on an error, 3 when \"check\" "
+"finds notes."
+msgstr "קודי יציאה: 0 כשהפקודה מצליחה, 1 בשגיאה, 3 כש-\"check\" מוצאת הערות."
+
+#: Cli/CliRunner.cs:75
+msgid ""
+"The user manual describes every command: press F1 in the window, or open "
+"help\\<language>\\manual.html in the folder of plancake.exe."
+msgstr ""
+"מדריך המשתמש מתאר כל פקודה: הקישו F1 בחלון, או פתחו את "
+"help\\<שפה>\\manual.html בתיקייה של plancake.exe."
+
+#: Cli/CliRunner.cs:170 Program.cs:219 Ui/SettingsDialog.cs:278
 #, csharp-format
-msgid "{0} is back and was reloaded."
-msgstr "הקובץ {0} חזר ונטען מחדש."
+msgid "Error: {0}"
+msgstr "שגיאה: {0}"
 
-#: ..\..\Ui\MainWindow.Notes.cs:191
+#: Cli/CliRunner.cs:183
+msgid "The Markdown file to list the notes of"
+msgstr "קובץ ה-Markdown שאת ההערות שלו יש להציג"
+
+#: Cli/CliRunner.cs:184
+msgid "Print the notes as JSON"
+msgstr "הצגת ההערות כ-JSON"
+
+#: Cli/CliRunner.cs:186
+msgid "Write to this file (UTF-8 without BOM) instead of the standard output"
+msgstr "כתיבה לקובץ זה (UTF-8 ללא BOM) במקום לפלט הסטנדרטי"
+
+#: Cli/CliRunner.cs:189
+msgid "List the notes of a file with the blocks they follow"
+msgstr "הצגת ההערות של קובץ עם הבלוקים שהן באות אחריהם"
+
+#: Cli/CliRunner.cs:203 Cli/CliRunner.cs:347
+#, csharp-format
+msgid "The output file cannot be the file itself: {0}"
+msgstr "קובץ הפלט לא יכול להיות הקובץ עצמו: {0}"
+
+#: Cli/CliRunner.cs:219
+msgid "The Markdown file to check for notes"
+msgstr "קובץ ה-Markdown שבו יש לבדוק הערות"
+
+#: Cli/CliRunner.cs:221
+msgid "Print how many notes a file has; exit code 3 when it has any"
+msgstr "הצגת מספר ההערות בקובץ; קוד יציאה 3 אם יש בו הערות"
+
+#: Cli/CliRunner.cs:236
+#, csharp-format
+msgid "{0} note"
+msgid_plural "{0} notes"
+msgstr[0] "הערה אחת"
+msgstr[1] "{0} הערות"
+
+#: Cli/CliRunner.cs:245
+msgid "The Markdown file to remove every note from"
+msgstr "קובץ ה-Markdown שממנו יש להסיר את כל ההערות"
+
+#: Cli/CliRunner.cs:247
+msgid ""
+"Convert a file that is not UTF-8 to UTF-8 (without BOM), whatever the "
+"settings say"
+msgstr "המרת קובץ שאינו ב-UTF-8 ל-UTF-8 (ללא BOM), ללא קשר להגדרות"
+
+#: Cli/CliRunner.cs:250
+msgid "Remove every note from a file"
+msgstr "הסרת כל ההערות מקובץ"
+
+#: Cli/CliRunner.cs:263 Ui/MainWindow.Opening.cs:255
+#, csharp-format
+msgid "The file was converted from {0} to UTF-8."
+msgstr "הקובץ הומר מ-{0} ל-UTF-8."
+
+#: Cli/CliRunner.cs:272
 #, csharp-format
 msgid ""
-"{0} is no longer there: it was deleted, renamed or moved. Notes cannot be "
-"changed until it is back."
+"The encoding of {0} could not be recognized, so PlanCake never changes it."
+msgstr "לא ניתן לזהות את הקידוד של {0}, ולכן PlanCake לעולם לא משנה אותו."
+
+#: Cli/CliRunner.cs:280
+msgid ""
+"Nothing was removed: a note without a closing marker would take the rest of "
+"the file with it. Add the closing marker first."
 msgstr ""
-"הקובץ {0} כבר לא נמצא: הוא נמחק, שמו שונה או שהוא הועבר. לא ניתן לשנות הערות "
-"עד שהוא יחזור."
+"דבר לא הוסר: הערה ללא סמן סגירה הייתה מוחקת איתה את שאר הקובץ. הוסיפו קודם "
+"את סמן הסגירה."
 
-#: ..\..\Cli\CliRunner.cs:336
-#, csharp-format
-msgid "{0} is not a language code."
-msgstr "{0} אינו קוד שפה."
-
-#: ..\..\Cli\CliRunner.cs:287
+#: Cli/CliRunner.cs:286
 #, csharp-format
 msgid ""
 "{0} is not in UTF-8 but in {1}, and it could not be converted, so PlanCake "
@@ -55,7 +129,7 @@ msgstr ""
 "הקובץ {0} אינו בקידוד UTF-8 אלא ב-{1}, ולא ניתן היה להמיר אותו, ולכן "
 "PlanCake לא משנה אותו."
 
-#: ..\..\Cli\CliRunner.cs:294
+#: Cli/CliRunner.cs:293
 #, csharp-format
 msgid ""
 "{0} is not in UTF-8 but in {1}, so PlanCake does not change it. To convert "
@@ -66,213 +140,184 @@ msgstr ""
 "אותו, הריצו את הפקודה שוב עם האפשרות --convert, או הפעילו בהגדרות של "
 "PlanCake את ההמרה של קבצים שאינם ב-UTF-8."
 
-#: ..\..\Ui\MainWindow.Commands.cs:35
+#: Cli/CliRunner.cs:304 Cli/CliRunner.cs:510 Ui/MainWindow.Commands.cs:278
 #, csharp-format
-msgid "{0} no longer exists and was removed from the history."
-msgstr "הקובץ {0} כבר לא קיים והוסר מההיסטוריה."
+msgid "Unable to write {0}: {1}"
+msgstr "לא ניתן לכתוב את {0}: {1}"
 
-#: ..\..\Cli\CliRunner.cs:236
+#: Cli/CliRunner.cs:309
 #, csharp-format
-msgid "{0} note"
-msgid_plural "{0} notes"
-msgstr[0] "הערה אחת"
-msgstr[1] "{0} הערות"
+msgid "Removed {0} note"
+msgid_plural "Removed {0} notes"
+msgstr[0] "הוסרה הערה אחת"
+msgstr[1] "הוסרו {0} הערות"
 
-#: ..\..\Notes\NoteActionRunner.cs:182
+#: Cli/CliRunner.cs:318
+msgid "The Markdown file to export"
+msgstr "קובץ ה-Markdown לייצוא"
+
+#: Cli/CliRunner.cs:320
+msgid "The HTML file to write"
+msgstr "קובץ ה-HTML שאליו יש לכתוב"
+
+#: Cli/CliRunner.cs:324
+msgid ""
+"The language of the document, such as en or fr (default: the document "
+"language in the settings)"
+msgstr "שפת המסמך, כגון en או fr (ברירת מחדל: שפת המסמך בהגדרות)"
+
+#: Cli/CliRunner.cs:327
+msgid "Export a file as standalone HTML with its notes"
+msgstr "ייצוא קובץ כ-HTML עצמאי עם ההערות שלו"
+
+#: Cli/CliRunner.cs:336
+#, csharp-format
+msgid "{0} is not a language code."
+msgstr "{0} אינו קוד שפה."
+
+#: Cli/CliRunner.cs:365
+msgid "The marker a note starts with (default: the one in the settings)"
+msgstr "הסמן שבו הערה מתחילה (ברירת מחדל: זה שבהגדרות)"
+
+#: Cli/CliRunner.cs:369
+msgid "The marker a note ends with (default: the one in the settings)"
+msgstr "הסמן שבו הערה מסתיימת (ברירת מחדל: זה שבהגדרות)"
+
+#: Cli/CliRunner.cs:373
+msgid "A note has no closing marker and ends with its line"
+msgstr "להערה אין סמן סגירה, והיא מסתיימת בסוף השורה שלה"
+
+#: Cli/CliRunner.cs:392
+msgid "--single-token and --close-marker cannot be used together."
+msgstr "לא ניתן לשלב את האפשרות --single-token עם האפשרות --close-marker."
+
+#: Cli/CliRunner.cs:414 Ui/MainWindow.Opening.cs:59
+#, csharp-format
+msgid "{0} is a folder, not a file."
+msgstr "{0} היא תיקייה, לא קובץ."
+
+#: Cli/CliRunner.cs:427 Ui/MainWindow.Opening.cs:149
+#, csharp-format
+msgid "The file {0} does not exist."
+msgstr "הקובץ {0} לא קיים."
+
+#: Cli/CliRunner.cs:433 Ui/MainWindow.Opening.cs:52
+#: Ui/MainWindow.Opening.cs:155
+#, csharp-format
+msgid "Unable to open {0}: {1}"
+msgstr "לא ניתן לפתוח את {0}: {1}"
+
+#: Cli/CliRunner.cs:439
+#, csharp-format
+msgid ""
+"Warning: {0} is in {1} but has an invalid byte on line {2}, which shows as a "
+"replacement character."
+msgstr "אזהרה: {0} בקידוד {1} אך יש בו בית לא תקין בשורה {2}, המוצג כתו חלופי."
+
+#: Cli/CliRunner.cs:444
+#, csharp-format
+msgid ""
+"Warning: the encoding of {0} could not be recognized; what could not be "
+"decoded shows as replacement characters."
+msgstr ""
+"אזהרה: לא ניתן לזהות את הקידוד של {0}; מה שלא ניתן היה לפענח מוצג כתווים "
+"חלופיים."
+
+#: Cli/CliRunner.cs:465
+#, csharp-format
+msgid ""
+"Warning: the note on line {0} has no closing marker, so it runs to the end "
+"of the file."
+msgstr "אזהרה: להערה בשורה {0} אין סמן סגירה, ולכן היא נמשכת עד סוף הקובץ."
+
+#: Notes/NoteActionRunner.cs:109
+#, csharp-format
+msgid ""
+"The note on line {0} has no closing marker, so it runs to the end of the "
+"file, and a note added here would become part of it. Add the closing marker "
+"in an editor first."
+msgstr ""
+"להערה בשורה {0} אין סמן סגירה, ולכן היא נמשכת עד סוף הקובץ, והערה שתתווסף "
+"כאן תהפוך לחלק ממנה. הוסיפו קודם את סמן הסגירה בעורך."
+
+#: Notes/NoteActionRunner.cs:113
+#, csharp-format
+msgid ""
+"The note on line {0} has no closing marker, so it runs to the end of the "
+"file, and changing it would change the rest of the file too. Add the closing "
+"marker in an editor first."
+msgstr ""
+"להערה בשורה {0} אין סמן סגירה, ולכן היא נמשכת עד סוף הקובץ, ושינוי שלה ישנה "
+"גם את שאר הקובץ. הוסיפו קודם את סמן הסגירה בעורך."
+
+#: Notes/NoteActionRunner.cs:124
+msgid "The note is empty."
+msgstr "ההערה ריקה."
+
+#: Notes/NoteActionRunner.cs:126
+#, csharp-format
+msgid "The note cannot contain {0}, which marks the end of a note."
+msgstr "ההערה לא יכולה להכיל את {0}, שמסמן את סוף ההערה."
+
+#: Notes/NoteActionRunner.cs:128
+#, csharp-format
+msgid "The note cannot contain {0}, which marks the start of a note."
+msgstr "ההערה לא יכולה להכיל את {0}, שמסמן את תחילת ההערה."
+
+#: Notes/NoteActionRunner.cs:129
+msgid "The note cannot contain a line break."
+msgstr "ההערה לא יכולה להכיל מעבר שורה."
+
+#: Notes/NoteActionRunner.cs:146
+msgid "Note added"
+msgstr "ההערה נוספה"
+
+#: Notes/NoteActionRunner.cs:153
+msgid "Note edited"
+msgstr "ההערה נערכה"
+
+#: Notes/NoteActionRunner.cs:162
+msgid "Note deleted"
+msgstr "ההערה נמחקה"
+
+#: Notes/NoteActionRunner.cs:163 Notes/NoteActionRunner.cs:184
+#: Notes/NoteActionRunner.cs:204 Notes/NoteActionRunner.cs:258
+#: Ui/MainWindow.Notes.cs:203
+msgid "The file changed. Please try again."
+msgstr "הקובץ השתנה. נסו שוב."
+
+#: Notes/NoteActionRunner.cs:179 Ui/MainWindow.Notes.cs:347
+msgid "There are no notes to delete."
+msgstr "אין הערות למחיקה."
+
+#: Notes/NoteActionRunner.cs:182
 #, csharp-format
 msgid "{0} note deleted"
 msgid_plural "All {0} notes deleted"
 msgstr[0] "ההערה נמחקה"
 msgstr[1] "כל {0} ההערות נמחקו"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:103
-#, csharp-format
-msgid "{0} was changed outside PlanCake. Reload it?"
-msgstr "הקובץ {0} שונה מחוץ ל-PlanCake. לטעון אותו מחדש?"
+#: Notes/NoteActionRunner.cs:201
+msgid "Task checked"
+msgstr "המשימה סומנה"
 
-#: ..\..\Ui\MainWindow.Menu.cs:96
-msgid "&About PlanCake"
-msgstr "&אודות PlanCake"
+#: Notes/NoteActionRunner.cs:201
+msgid "Task unchecked"
+msgstr "הסימון של המשימה הוסר"
 
-#: ..\..\Ui\MainWindow.Notes.cs:256
-msgid "&Add note..."
-msgstr "&הוסף הערה..."
+#: Notes/NoteActionRunner.cs:211 Ui/MainWindow.Notes.cs:215
+msgid "Nothing to undo"
+msgstr "אין מה לבטל"
 
-#: ..\..\Ui\MainWindow.Menu.cs:75
-msgid "&Back"
-msgstr "&אחורה"
+#: Notes/NoteActionRunner.cs:222 Notes/NoteActionRunner.cs:240
+msgid "The file changed, so there is nothing more to undo or redo."
+msgstr "הקובץ השתנה, ולכן אין עוד מה לבטל או לבצע שוב."
 
-#: ..\..\Ui\NoteDialog.Designer.cs:98 ..\..\Ui\OpeningDialog.Designer.cs:66
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:70
-#: ..\..\Ui\SettingsDialog.Designer.cs:404
-msgid "&Cancel"
-msgstr "&ביטול"
+#: Notes/NoteActionRunner.cs:229 Ui/MainWindow.Notes.cs:215
+msgid "Nothing to redo"
+msgstr "אין מה לבצע שוב"
 
-#: ..\..\Ui\MainWindow.Menu.cs:95
-msgid "&Check for updates"
-msgstr "בדוק &עדכונים"
-
-#: ..\..\Ui\ShortcutsDialog.Designer.cs:63
-msgid "&Close"
-msgstr "&סגור"
-
-#: ..\..\Ui\MainWindow.Notes.cs:268
-msgid "&Copy block text"
-msgstr "העתק &טקסט של הבלוק"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:135
-msgid "&Copy info"
-msgstr "&העתק מידע"
-
-#: ..\..\Ui\MainWindow.Menu.cs:37
-msgid "&Delete all notes"
-msgstr "&מחק את כל ההערות"
-
-#: ..\..\Ui\MainWindow.Menu.cs:82 ..\..\Ui\MainWindow.NotesList.cs:82
-#: ..\..\Ui\MainWindow.Notes.cs:264
-msgid "&Delete note"
-msgstr "&מחק הערה"
-
-#: ..\..\Ui\MainWindow.Menu.cs:60
-msgid "&Document language"
-msgstr "שפת &מסמך"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:154
-msgid "&Document language:"
-msgstr "שפת &מסמך:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:33
-msgid "&Edit"
-msgstr "&עריכה"
-
-#: ..\..\Ui\MainWindow.Menu.cs:81 ..\..\Ui\MainWindow.NotesList.cs:81
-#: ..\..\Ui\MainWindow.Notes.cs:260
-msgid "&Edit note..."
-msgstr "&ערוך הערה..."
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:314
-msgid "&Enter or a click on a block:"
-msgstr "Enter או &לחיצה על בלוק:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:20
-msgid "&File"
-msgstr "&קובץ"
-
-#: ..\..\Ui\MainWindow.Menu.cs:76
-msgid "&Forward"
-msgstr "&קדימה"
-
-#: ..\..\Ui\MainWindow.Menu.cs:91
-msgid "&Help"
-msgstr "ע&זרה"
-
-#: ..\..\Ui\MainWindow.Menu.cs:48
-msgid "&Interface language"
-msgstr "&שפת ממשק"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:138
-msgid "&Interface language:"
-msgstr "&שפת ממשק:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:93
-msgid "&Keyboard shortcuts"
-msgstr "&קיצורי מקלדת"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:143
-msgid "&Licenses"
-msgstr "&רישיונות"
-
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:48
-msgid "&Link:"
-msgstr "&קישור:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:84
-msgid "&Next note"
-msgstr "הערה &הבאה"
-
-#: ..\..\Ui\NoteDialog.Designer.cs:72
-msgid "&Note:"
-msgstr "&הערה:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:80
-msgid "&Notes"
-msgstr "&הערות"
-
-#: ..\..\Ui\MainWindow.Menu.cs:41
-msgid "&Notes list"
-msgstr "&רשימת הערות"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:163 ..\..\Ui\NoteDialog.Designer.cs:92
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:64
-#: ..\..\Ui\SettingsDialog.Designer.cs:398
-msgid "&OK"
-msgstr "&אישור"
-
-#: ..\..\Ui\MainWindow.Menu.cs:21
-msgid "&Open..."
-msgstr "&פתח..."
-
-#: ..\..\Ui\MainWindow.Menu.cs:85
-msgid "&Previous note"
-msgstr "הערה &קודמת"
-
-#: ..\..\Ui\MainWindow.Menu.cs:35
-msgid "&Redo"
-msgstr "ב&צע שוב"
-
-#: ..\..\Ui\MainWindow.Menu.cs:77
-msgid "&Reload"
-msgstr "&טען מחדש"
-
-#: ..\..\Ui\MainWindow.Menu.cs:28
-msgid "&Settings..."
-msgstr "ה&גדרות..."
-
-#: ..\..\Ui\MainWindow.Menu.cs:42
-msgid "&Switch pane"
-msgstr "&החלף חלונית"
-
-#: ..\..\Ui\MainWindow.Menu.cs:34
-msgid "&Undo"
-msgstr "&בטל"
-
-#: ..\..\Ui\MainWindow.Menu.cs:92
-msgid "&User manual"
-msgstr "&מדריך המשתמש"
-
-#: ..\..\Ui\MainWindow.Menu.cs:40
-msgid "&View"
-msgstr "&תצוגה"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:170
-msgid "&When the file changes on disk:"
-msgstr "&כאשר הקובץ משתנה בדיסק:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:43
-msgid "&Wider notes list"
-msgstr "הר&חב רשימת הערות"
-
-#: ..\..\Ui\MainWindow.Menu.cs:71
-msgid "&Zoom in"
-msgstr "ה&גדל תצוגה"
-
-#: ..\..\Ui\MainWindow.Commands.cs:118 ..\..\Ui\MainWindow.Commands.cs:148
-msgid "A download is already in progress."
-msgstr "הורדה כבר מתבצעת."
-
-#: ..\..\Utils\LocalizedText.cs:22
-msgid "A marker cannot contain a line break."
-msgstr "סמן לא יכול להכיל מעבר שורה."
-
-#: ..\..\Ui\SettingsDialog.cs:83
-msgid "A marker cannot start or end with a double quote."
-msgstr "סמן לא יכול להתחיל או להסתיים במירכאות כפולות."
-
-#: ..\..\Utils\LocalizedText.cs:21
-msgid "A marker cannot start or end with a space."
-msgstr "סמן לא יכול להתחיל או להסתיים ברווח."
-
-#: ..\..\Notes\NoteActionRunner.cs:287
+#: Notes/NoteActionRunner.cs:286
 msgid ""
 "A note added here would be inside a code block that is never closed, so it "
 "would not count as a note. Close the code block in an editor first."
@@ -280,533 +325,548 @@ msgstr ""
 "הערה שתתווסף כאן תהיה בתוך בלוק קוד שלעולם אינו נסגר, ולכן לא תיחשב להערה. "
 "סגרו קודם את בלוק הקוד בעורך."
 
-#: ..\..\Cli\CliRunner.cs:373
-msgid "A note has no closing marker and ends with its line"
-msgstr "להערה אין סמן סגירה, והיא מסתיימת בסוף השורה שלה"
+#: Notes/NoteActionRunner.cs:292
+#, csharp-format
+msgid "Unable to write the file: {0}"
+msgstr "לא ניתן לכתוב את הקובץ: {0}"
 
-#: ..\..\Ui\MainWindow.Opening.cs:259
-msgid "A note has no closing marker, so it runs to the end of the file."
-msgstr "להערה אין סמן סגירה, ולכן היא נמשכת עד סוף הקובץ."
+#: Notes/NoteActionRunner.cs:301
+msgid "Undone: note added"
+msgstr "הוספת ההערה בוטלה"
 
-#: ..\..\Ui\AboutDialog.cs:26 ..\..\Ui\HostCommands.cs:132
+#: Notes/NoteActionRunner.cs:302
+msgid "Undone: note edited"
+msgstr "עריכת ההערה בוטלה"
+
+#: Notes/NoteActionRunner.cs:303
+msgid "Undone: note deleted"
+msgstr "מחיקת ההערה בוטלה"
+
+#: Notes/NoteActionRunner.cs:304
+msgid "Undone: all notes deleted"
+msgstr "מחיקת כל ההערות בוטלה"
+
+#: Notes/NoteActionRunner.cs:305
+msgid "Undone: task checked"
+msgstr "סימון המשימה בוטל"
+
+#: Notes/NoteActionRunner.cs:306
+msgid "Undone: task unchecked"
+msgstr "הסרת הסימון של המשימה בוטלה"
+
+#: Notes/NoteActionRunner.cs:311
+msgid "Redone: note added"
+msgstr "הוספת ההערה בוצעה שוב"
+
+#: Notes/NoteActionRunner.cs:312
+msgid "Redone: note edited"
+msgstr "עריכת ההערה בוצעה שוב"
+
+#: Notes/NoteActionRunner.cs:313
+msgid "Redone: note deleted"
+msgstr "מחיקת ההערה בוצעה שוב"
+
+#: Notes/NoteActionRunner.cs:314
+msgid "Redone: all notes deleted"
+msgstr "מחיקת כל ההערות בוצעה שוב"
+
+#: Notes/NoteActionRunner.cs:315
+msgid "Redone: task checked"
+msgstr "סימון המשימה בוצע שוב"
+
+#: Notes/NoteActionRunner.cs:316
+msgid "Redone: task unchecked"
+msgstr "הסרת הסימון של המשימה בוצעה שוב"
+
+#: Program.cs:143
+#, csharp-format
+msgid "Something went wrong: {0}"
+msgstr "משהו השתבש: {0}"
+
+#: Program.cs:145
+msgid "The details are in the log. Keep PlanCake open?"
+msgstr "הפרטים נמצאים ביומן. להשאיר את PlanCake פתוח?"
+
+#: Program.cs:146 Program.cs:176 Ui/AboutDialog.cs:103 Ui/AboutDialog.cs:133
+#: Ui/MainWindow.cs:294 Ui/MainWindow.cs:405 Ui/SettingsDialog.cs:339
+msgid "Error"
+msgstr "שגיאה"
+
+#: Program.cs:164
+#, csharp-format
+msgid "PlanCake could not start: {0}"
+msgstr "לא ניתן להפעיל את PlanCake: {0}"
+
+#: Program.cs:166
+#, csharp-format
+msgid "The details are in the logs in {0}. Please report the problem at {1}."
+msgstr "הפרטים נמצאים ביומנים בתיקייה {0}. דווחו על הבעיה בכתובת {1}."
+
+#: Program.cs:175
+msgid "Open the log folder now?"
+msgstr "לפתוח את תיקיית היומנים עכשיו?"
+
+#: Program.cs:242
+msgid ""
+"PlanCake needs the Microsoft Edge WebView2 Runtime, which is not installed "
+"on this computer."
+msgstr ""
+"כדי לפעול, PlanCake זקוק ל-Microsoft Edge WebView2 Runtime, שאינו מותקן "
+"במחשב זה."
+
+#: Program.cs:244
+#, csharp-format
+msgid "You can download it from {0}. Open the download page now?"
+msgstr "ניתן להוריד אותו מ-{0}. לפתוח את דף ההורדה עכשיו?"
+
+#: Program.cs:247
+msgid "WebView2 Runtime not found"
+msgstr "לא נמצא WebView2 Runtime"
+
+#: Services/MarkdownDownloader.cs:113 Ui/OpenLinkDialog.cs:52
+msgid "Please enter a valid link starting with http:// or https://."
+msgstr "הזינו קישור תקין שמתחיל ב-http:// או ב-https://."
+
+#: Services/MarkdownDownloader.cs:137
+#, csharp-format
+msgid "The download failed: the server answered {0} {1}."
+msgstr "ההורדה נכשלה: השרת השיב {0} {1}."
+
+#: Services/MarkdownDownloader.cs:170
+#, csharp-format
+msgid "The download took longer than {0} seconds and was stopped."
+msgstr "ההורדה נמשכה יותר מ-{0} שניות והופסקה."
+
+#: Services/MarkdownDownloader.cs:177 Ui/MainWindow.Commands.cs:166
+#, csharp-format
+msgid "The download failed: {0}"
+msgstr "ההורדה נכשלה: {0}"
+
+#: Services/MarkdownDownloader.cs:199
+#, csharp-format
+msgid "Unable to save the file to {0}: {1}"
+msgstr "לא ניתן לשמור את הקובץ ב-{0}: {1}"
+
+#: Services/MarkdownDownloader.cs:332
+msgid "This link leads to a web page, not a Markdown file."
+msgstr "קישור זה מוביל לדף אינטרנט, לא לקובץ Markdown."
+
+#: Services/MarkdownDownloader.cs:337
+#, csharp-format
+msgid "The file is larger than {0} MB, the most PlanCake downloads."
+msgstr "הקובץ גדול מ-{0} MB, הגודל המרבי ש-PlanCake מוריד."
+
+#: Services/UpdateService.cs:354
+msgid "PlanCake is up to date."
+msgstr "הגרסה של PlanCake עדכנית."
+
+#: Services/UpdateService.cs:355
+msgid "The latest version of PlanCake is one you chose to skip."
+msgstr "הגרסה האחרונה של PlanCake היא גרסה שבחרתם לדלג עליה."
+
+#: Services/UpdateService.cs:356
+msgid "Update checks could not be started. The log has the details."
+msgstr "לא ניתן היה להפעיל את בדיקת העדכונים. הפרטים נמצאים ביומן."
+
+#: Services/UpdateService.cs:357 Services/UpdateWindows.cs:49
+msgid "Unable to check for updates. Please try again later."
+msgstr "לא ניתן לבדוק עדכונים. נסו שוב מאוחר יותר."
+
+#: Services/UpdateWindows.cs:42
+#, csharp-format
+msgid ""
+"The update was downloaded to \"{0}\", but PlanCake doesn't know how to run "
+"it. Please run it yourself."
+msgstr ""
+"העדכון הורד אל \"{0}\", אך PlanCake לא יודע כיצד להפעיל אותו. הפעילו אותו "
+"בעצמכם."
+
+#: Services/UpdateWindows.cs:45
+msgid "Your current version is up to date."
+msgstr "הגרסה הנוכחית שלכם מעודכנת."
+
+#: Services/UpdateWindows.cs:47
+msgid "The latest available update was previously skipped."
+msgstr "העדכון הזמין האחרון דולג בעבר."
+
+#: Services/UpdateWindows.cs:57
+#, csharp-format
+msgid ""
+"The update could not be downloaded:\n"
+"{0}"
+msgstr ""
+"לא ניתן היה להוריד את העדכון:\n"
+"{0}"
+
+#: Services/UpdateWindows.cs:71 Ui/DownloadProgressDialog.cs:33
+#: Ui/UpdateAvailableDialog.cs:21
+msgid "Software Update"
+msgstr "עדכון תוכנה"
+
+#: Ui/AboutDialog.cs:28 Ui/HostCommands.cs:131
 msgid "About PlanCake"
 msgstr "אודות PlanCake"
 
-#: ..\..\Ui\NoteDialog.cs:54
-msgid "Add note"
-msgstr "הוספת הערה"
+#: Ui/AboutDialog.cs:38
+msgid "Read Markdown files comfortably and leave notes right where they belong"
+msgstr "קריאה נוחה של קובצי Markdown והוספת הערות בדיוק במקום הנכון"
 
-#: ..\..\Ui\SettingsDialog.cs:102
-msgid "Adds a note"
-msgstr "מוסיף הערה"
+#: Ui/AboutDialog.cs:40
+#, csharp-format
+msgid "Version {0}"
+msgstr "גרסה {0}"
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:343
-msgid "Advanced"
-msgstr "מתקדם"
+#: Ui/AboutDialog.cs:42
+msgid "PlanCake on GitHub"
+msgstr "PlanCake ב-GitHub"
 
-#: ..\..\Ui\MainWindow.Commands.cs:55 ..\..\Ui\MainWindow.Commands.cs:265
-msgid "All files"
-msgstr "כל הקבצים"
+#: Ui/AboutDialog.cs:43
+msgid "&Copy info"
+msgstr "&העתק מידע"
 
-#: ..\..\Ui\HostCommands.cs:149
-msgid "Alt"
-msgstr "Alt"
+#: Ui/AboutDialog.cs:44
+msgid "&Licenses"
+msgstr "&רישיונות"
 
-#: ..\..\Ui\HostCommands.cs:174
-msgid "Applications"
-msgstr "מקש יישומים"
+#: Ui/AboutDialog.cs:46 Ui/NoteDialog.cs:73 Ui/OpenLinkDialog.cs:23
+#: Ui/SettingsDialog.cs:122
+msgid "&OK"
+msgstr "&אישור"
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:195
-msgid "Ask before checking or unchecking a &task"
-msgstr "שאל לפני &סימון משימה או ביטול הסימון שלה"
+#: Ui/AboutDialog.cs:103 Ui/AboutDialog.cs:133 Ui/MainWindow.Links.cs:83
+#, csharp-format
+msgid "Unable to open {0}"
+msgstr "לא ניתן לפתוח את {0}"
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:186
-msgid "Ask before deleting a &note"
-msgstr "שאל לפני מחיקת &הערה"
-
-#: ..\..\Ui\SettingsDialog.cs:98
-msgid "Ask before reloading it"
-msgstr "שאל לפני טעינה מחדש"
-
-#: ..\..\Ui\HostCommands.cs:119
-msgid "Back to the previous file"
-msgstr "חזרה לקובץ הקודם"
-
-#: ..\..\Ui\HostCommands.cs:169
-msgid "Backspace"
-msgstr "Backspace"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:48
-msgid "Block"
-msgstr "בלוק"
-
-#: ..\..\Ui\MainWindow.Notes.cs:308
-msgid "Block text copied"
-msgstr "טקסט הבלוק הועתק"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:213
-msgid "Check for &updates on startup"
-msgstr "בדוק &עדכונים בעת ההפעלה"
-
-#: ..\..\Ui\MainWindow.Updates.cs:88
-msgid "Check for updates"
-msgstr "בדיקת עדכונים"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:222
-msgid "Check for updates in the &background:"
-msgstr "בדיקת עדכונים ב&רקע:"
-
-#: ..\..\Ui\MainWindow.Notes.cs:179
-msgid "Check task"
-msgstr "סימון משימה"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:388
-msgid "Choose PlanCake for &Markdown files in Windows Settings..."
-msgstr "בחר ב-PlanCake עבור &קובצי Markdown בהגדרות Windows..."
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:289
-msgid ""
-"Clo&sing marker (leave empty for a single marker that runs to the end of the "
-"line):"
-msgstr "סמן ס&גירה (השאירו ריק לסמן יחיד שנמשך עד סוף השורה):"
-
-#: ..\..\Ui\HostCommands.cs:175
-msgid "Comma"
-msgstr "פסיק"
-
-#: ..\..\Ui\ShortcutsDialog.cs:29
-msgid "Command"
-msgstr "פקודה"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:369
-msgid "Con&vert to UTF-8 on opening"
-msgstr "המר ל-UTF-8 בע&ת הפתיחה"
-
-#: ..\..\Cli\CliRunner.cs:247
-msgid ""
-"Convert a file that is not UTF-8 to UTF-8 (without BOM), whatever the "
-"settings say"
-msgstr "המרת קובץ שאינו ב-UTF-8 ל-UTF-8 (ללא BOM), ללא קשר להגדרות"
-
-#: ..\..\Ui\AboutDialog.cs:102
+#: Ui/AboutDialog.cs:141
 msgid "Copied"
 msgstr "הועתק"
 
-#: ..\..\Ui\HostCommands.cs:145
+#: Ui/AboutDialog.cs:144
+msgid "Unable to copy to the clipboard."
+msgstr "לא ניתן להעתיק ללוח הגזירים."
+
+#: Ui/DownloadProgressDialog.cs:35
+#, csharp-format
+msgid "Downloading PlanCake {0}..."
+msgstr "מוריד את PlanCake {0}..."
+
+#: Ui/DownloadProgressDialog.cs:38
+msgid "&Install"
+msgstr "&התקן"
+
+#: Ui/DownloadProgressDialog.cs:39 Ui/NoteDialog.cs:74 Ui/OpenLinkDialog.cs:24
+#: Ui/OpeningDialog.cs:36 Ui/SettingsDialog.cs:123
+msgid "&Cancel"
+msgstr "&ביטול"
+
+#: Ui/DownloadProgressDialog.cs:71
+#, csharp-format
+msgid "{0} of {1}"
+msgstr "{0} מתוך {1}"
+
+#: Ui/DownloadProgressDialog.cs:82
+msgid "The download is complete."
+msgstr "ההורדה הושלמה."
+
+#: Ui/DownloadProgressDialog.cs:83
+msgid "Choose Install to close PlanCake and install the update."
+msgstr "בחרו התקן כדי לסגור את PlanCake ולהתקין את העדכון."
+
+#: Ui/DownloadProgressDialog.cs:89
+msgid "The download could not be verified, so it won't be installed."
+msgstr "לא ניתן היה לאמת את ההורדה, ולכן היא לא תותקן."
+
+#: Ui/DownloadProgressDialog.cs:90
+msgid "Please try again later, or download PlanCake from its website."
+msgstr "נסו שוב מאוחר יותר, או הורידו את PlanCake מאתר האינטרנט שלו."
+
+#: Ui/DownloadProgressDialog.cs:91 Ui/DownloadProgressDialog.cs:111
+#: Ui/ShortcutsDialog.cs:41
+msgid "&Close"
+msgstr "&סגור"
+
+#: Ui/DownloadProgressDialog.cs:109
+msgid "The update can't be installed."
+msgstr "לא ניתן להתקין את העדכון."
+
+#: Ui/DownloadProgressDialog.cs:129
+#, csharp-format
+msgid "{0:0.0} MB"
+msgstr "{0:0.0} MB"
+
+#: Ui/DownloadProgressDialog.cs:130
+#, csharp-format
+msgid "{0:0} KB"
+msgstr "{0:0} KB"
+
+#: Ui/HostCommands.cs:112
+msgid "Open a file"
+msgstr "פתיחת קובץ"
+
+#: Ui/HostCommands.cs:113
+msgid "Open from the clipboard"
+msgstr "פתיחה מלוח הגזירים"
+
+#: Ui/HostCommands.cs:114
+msgid "Open from a link"
+msgstr "פתיחה מקישור"
+
+#: Ui/HostCommands.cs:115
+msgid "Open in the editor"
+msgstr "פתיחה בעורך"
+
+#: Ui/HostCommands.cs:116 Ui/SettingsDialog.cs:61
+msgid "Settings"
+msgstr "הגדרות"
+
+#: Ui/HostCommands.cs:117
+msgid "Reload the file"
+msgstr "טעינה מחדש של הקובץ"
+
+#: Ui/HostCommands.cs:118
+msgid "Back to the previous file"
+msgstr "חזרה לקובץ הקודם"
+
+#: Ui/HostCommands.cs:119
+msgid "Forward to the next file"
+msgstr "קדימה לקובץ הבא"
+
+#: Ui/HostCommands.cs:120
+msgid "Switch between the document and the notes list"
+msgstr "מעבר בין המסמך לרשימת ההערות"
+
+#: Ui/HostCommands.cs:121
+msgid "Next note"
+msgstr "ההערה הבאה"
+
+#: Ui/HostCommands.cs:122
+msgid "Previous note"
+msgstr "ההערה הקודמת"
+
+#: Ui/HostCommands.cs:123
+msgid "Next block"
+msgstr "הבלוק הבא"
+
+#: Ui/HostCommands.cs:124
+msgid "Previous block"
+msgstr "הבלוק הקודם"
+
+#: Ui/HostCommands.cs:125
+msgid "Undo"
+msgstr "בטל"
+
+#: Ui/HostCommands.cs:126
+msgid "Redo"
+msgstr "בצע שוב"
+
+#: Ui/HostCommands.cs:127
+msgid "Zoom in"
+msgstr "הגדלת התצוגה"
+
+#: Ui/HostCommands.cs:128
+msgid "Zoom out"
+msgstr "הקטנת התצוגה"
+
+#: Ui/HostCommands.cs:129
+msgid "Reset zoom"
+msgstr "איפוס גודל התצוגה"
+
+#: Ui/HostCommands.cs:130 Ui/MainWindow.Commands.cs:356
+msgid "User manual"
+msgstr "מדריך המשתמש"
+
+#: Ui/HostCommands.cs:144
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: ..\..\Ui\HostCommands.cs:170
-msgid "Delete"
-msgstr "Delete"
+#: Ui/HostCommands.cs:148
+msgid "Alt"
+msgstr "Alt"
 
-#: ..\..\Ui\MainWindow.Notes.cs:362
-msgid "Delete all notes"
-msgstr "מחיקת כל ההערות"
+#: Ui/HostCommands.cs:152
+msgid "Shift"
+msgstr "Shift"
 
-#: ..\..\Ui\MainWindow.Notes.cs:112
-msgid "Delete note"
-msgstr "מחיקת הערה"
+#: Ui/HostCommands.cs:164
+msgid "Left Arrow"
+msgstr "חץ שמאלה"
 
-#: ..\..\Ui\MainWindow.Notes.cs:361
-#, csharp-format
-msgid "Delete the note in this file?"
-msgid_plural "Delete all {0} notes in this file?"
-msgstr[0] "למחוק את ההערה בקובץ זה?"
-msgstr[1] "למחוק את כל {0} ההערות בקובץ זה?"
+#: Ui/HostCommands.cs:165
+msgid "Right Arrow"
+msgstr "חץ ימינה"
 
-#: ..\..\Ui\MainWindow.Notes.cs:112
-#, csharp-format
-msgid ""
-"Delete this note?\n"
-"\n"
-"{0}"
-msgstr ""
-"למחוק הערה זו?\n"
-"\n"
-"{0}"
+#: Ui/HostCommands.cs:166
+msgid "Up Arrow"
+msgstr "חץ למעלה"
 
-#: ..\..\Ui\MainWindow.Settings.cs:202
-#, csharp-format
-msgid "Document language: {0}"
-msgstr "שפת המסמך: {0}"
-
-#: ..\..\Ui\HostCommands.cs:168
+#: Ui/HostCommands.cs:167
 msgid "Down Arrow"
 msgstr "חץ למטה"
 
-#: ..\..\Ui\MainWindow.Commands.cs:191
-#, csharp-format
-msgid "Downloaded and saved to {0}"
-msgstr "הקובץ הורד ונשמר ב-{0}"
+#: Ui/HostCommands.cs:168
+msgid "Backspace"
+msgstr "Backspace"
 
-#: ..\..\Ui\MainWindow.Commands.cs:160
+#: Ui/HostCommands.cs:169
+msgid "Delete"
+msgstr "Delete"
+
+#: Ui/HostCommands.cs:170
+msgid "Enter"
+msgstr "Enter"
+
+#: Ui/HostCommands.cs:171
+msgid "Space"
+msgstr "רווח"
+
+#: Ui/HostCommands.cs:172
+msgid "Tab"
+msgstr "Tab"
+
+#: Ui/HostCommands.cs:173
+msgid "Applications"
+msgstr "מקש יישומים"
+
+#: Ui/HostCommands.cs:174
+msgid "Comma"
+msgstr "פסיק"
+
+#: Ui/HostCommands.cs:175
+msgid "Plus"
+msgstr "פלוס"
+
+#: Ui/HostCommands.cs:176
+msgid "Minus"
+msgstr "מינוס"
+
+#: Ui/HostCommands.cs:177
+msgid "Numpad Plus"
+msgstr "פלוס במקלדת הנומרית"
+
+#: Ui/HostCommands.cs:178
+msgid "Numpad Minus"
+msgstr "מינוס במקלדת הנומרית"
+
+#: Ui/MainWindow.Commands.cs:21
+#, csharp-format
+msgid "Zoom {0}%"
+msgstr "גודל תצוגה {0}%"
+
+#: Ui/MainWindow.Commands.cs:36
+#, csharp-format
+msgid "{0} no longer exists and was removed from the history."
+msgstr "הקובץ {0} כבר לא קיים והוסר מההיסטוריה."
+
+#: Ui/MainWindow.Commands.cs:40
+msgid "No previous file"
+msgstr "אין קובץ קודם"
+
+#: Ui/MainWindow.Commands.cs:40
+msgid "No next file"
+msgstr "אין קובץ הבא"
+
+#: Ui/MainWindow.Commands.cs:56
+msgid "Open"
+msgstr "פתיחה"
+
+#: Ui/MainWindow.Commands.cs:58
+msgid "Markdown files"
+msgstr "קובצי Markdown"
+
+#: Ui/MainWindow.Commands.cs:58 Ui/MainWindow.Commands.cs:261
+msgid "All files"
+msgstr "כל הקבצים"
+
+#: Ui/MainWindow.Commands.cs:83
+msgid "Unable to read the clipboard"
+msgstr "לא ניתן לקרוא את לוח הגזירים"
+
+#: Ui/MainWindow.Commands.cs:98
+msgid "None of the copied files is a Markdown file (.md, .markdown)."
+msgstr "אף אחד מהקבצים שהועתקו אינו קובץ Markdown (.md, .markdown)."
+
+#: Ui/MainWindow.Commands.cs:101
+msgid "The clipboard holds no Markdown file or link."
+msgstr "אין בלוח הגזירים קובץ Markdown או קישור."
+
+#: Ui/MainWindow.Commands.cs:111 Ui/MainWindow.Commands.cs:141
+msgid "A download is already in progress."
+msgstr "הורדה כבר מתבצעת."
+
+#: Ui/MainWindow.Commands.cs:153
 #, csharp-format
 msgid "Downloading from {0}..."
 msgstr "מוריד מ-{0}..."
 
-#: ..\..\Ui\MainWindow.Menu.cs:30
-msgid "E&xit"
-msgstr "י&ציאה"
-
-#: ..\..\Ui\NoteDialog.cs:54
-msgid "Edit note"
-msgstr "עריכת הערה"
-
-#: ..\..\Ui\HostCommands.cs:171
-msgid "Enter"
-msgstr "Enter"
-
-#: ..\..\Ui\SettingsDialog.cs:108
+#: Ui/MainWindow.Commands.cs:184
 #, csharp-format
-msgid "Enter in the note dialo&g ({0} does the other):"
-msgstr "Enter ב&חלון ההערה ({0} עושה את ההפך):"
+msgid "Downloaded and saved to {0}"
+msgstr "הקובץ הורד ונשמר ב-{0}"
 
-#: ..\..\Ui\MainWindow.cs:233 ..\..\Program.cs:107 ..\..\Program.cs:144
-#: ..\..\Program.cs:150 ..\..\Ui\AboutDialog.cs:63 ..\..\Ui\MainWindow.cs:319
-#: ..\..\Ui\AboutDialog.cs:93 ..\..\Ui\SettingsDialog.cs:215
-msgid "Error"
-msgstr "שגיאה"
+#: Ui/MainWindow.Commands.cs:207 Ui/MainWindow.Commands.cs:252
+#: Ui/MainWindow.Commands.cs:296 Ui/MainWindow.Page.cs:119
+msgid "No file is open."
+msgstr "אין קובץ פתוח."
 
-#: ..\..\Program.cs:183 ..\..\Cli\CliRunner.cs:170
-#: ..\..\Ui\SettingsDialog.cs:162
-#, csharp-format
-msgid "Error: {0}"
-msgstr "שגיאה: {0}"
-
-#: ..\..\Ui\SettingsDialog.cs:125
-msgid "Every 3 days"
-msgstr "כל 3 ימים"
-
-#: ..\..\Ui\ShortcutsDialog.cs:67
-msgid "Exit"
-msgstr "יציאה"
-
-#: ..\..\Cli\CliRunner.cs:74
-msgid ""
-"Exit codes: 0 when the command succeeds, 1 on an error, 3 when \"check\" "
-"finds notes."
-msgstr "קודי יציאה: 0 כשהפקודה מצליחה, 1 בשגיאה, 3 כש-\"check\" מוצאת הערות."
-
-#: ..\..\Ui\MainWindow.Menu.cs:26
-msgid "Export &notes..."
-msgstr "&ייצא הערות..."
-
-#: ..\..\Cli\CliRunner.cs:327
-msgid "Export a file as standalone HTML with its notes"
-msgstr "ייצוא קובץ כ-HTML עצמאי עם ההערות שלו"
-
-#: ..\..\Ui\MainWindow.Commands.cs:264
+#: Ui/MainWindow.Commands.cs:258
 msgid "Export notes"
 msgstr "ייצוא הערות"
 
-#: ..\..\Ui\MainWindow.Commands.cs:295
+#: Ui/MainWindow.Commands.cs:261
+msgid "JSON files"
+msgstr "קובצי JSON"
+
+#: Ui/MainWindow.Commands.cs:285
 #, csharp-format
 msgid "Exported {0} note to {1}"
 msgid_plural "Exported {0} notes to {1}"
 msgstr[0] "הערה אחת יוצאה אל {1}"
 msgstr[1] "{0} הערות יוצאו אל {1}"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:104
-msgid "File changed"
-msgstr "הקובץ השתנה"
-
-#: ..\..\Ui\MainWindow.FileFollowing.cs:81
-#: ..\..\Ui\MainWindow.FileFollowing.cs:110 ..\..\Ui\MainWindow.Commands.cs:316
+#: Ui/MainWindow.Commands.cs:307 Ui/MainWindow.FileFollowing.cs:69
+#: Ui/MainWindow.FileFollowing.cs:98
 msgid "File reloaded"
 msgstr "הקובץ נטען מחדש"
 
-#: ..\..\Ui\MainWindow.Page.cs:124
+#: Ui/MainWindow.Commands.cs:328 Ui/MainWindow.Commands.cs:330
 #, csharp-format
-msgid "For the user manual, press {0}."
-msgstr "למדריך המשתמש, הקישו {0}."
+msgid "Unable to reload {0}: {1}"
+msgstr "לא ניתן לטעון מחדש את {0}: {1}"
 
-#: ..\..\Ui\HostCommands.cs:120
-msgid "Forward to the next file"
-msgstr "קדימה לקובץ הבא"
+#: Ui/MainWindow.Commands.cs:355
+msgid "The user manual could not be found."
+msgstr "מדריך המשתמש לא נמצא."
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:93
-msgid "General"
-msgstr "כללי"
-
-#: ..\..\Ui\ShortcutsDialog.cs:58
-msgid "In the document: add a note after a block, or edit a note"
-msgstr "במסמך: הוספת הערה אחרי בלוק, או עריכת הערה"
-
-#: ..\..\Ui\ShortcutsDialog.cs:61
-msgid "In the document: check or uncheck a task"
-msgstr "במסמך: סימון משימה או ביטול הסימון שלה"
-
-#: ..\..\Ui\ShortcutsDialog.cs:59
-msgid "In the document: menu of a block or a note"
-msgstr "במסמך: תפריט של בלוק או של הערה"
-
-#: ..\..\Ui\ShortcutsDialog.cs:65
-msgid "In the notes list: delete the note"
-msgstr "ברשימת ההערות: מחיקת ההערה"
-
-#: ..\..\Ui\ShortcutsDialog.cs:64
-msgid "In the notes list: go to the note in the document"
-msgstr "ברשימת ההערות: מעבר להערה במסמך"
-
-#: ..\..\Ui\ShortcutsDialog.cs:66
-msgid "In the notes list: menu of the note"
-msgstr "ברשימת ההערות: תפריט ההערה"
-
-#: ..\..\Ui\OpenLinkDialog.cs:49
-msgid "Invalid link"
-msgstr "קישור לא תקין"
-
-#: ..\..\Ui\MainWindow.Commands.cs:265
-msgid "JSON files"
-msgstr "קובצי JSON"
-
-#: ..\..\Ui\ShortcutsDialog.Designer.cs:46 ..\..\Ui\ShortcutsDialog.cs:27
-#: ..\..\Ui\ShortcutsDialog.cs:33
-msgid "Keyboard shortcuts"
-msgstr "קיצורי מקלדת"
-
-#: ..\..\Ui\HostCommands.cs:165
-msgid "Left Arrow"
-msgstr "חץ שמאלה"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:47
-msgid "Lines"
-msgstr "שורות"
-
-#: ..\..\Cli\CliRunner.cs:189
-msgid "List the notes of a file with the blocks they follow"
-msgstr "הצגת ההערות של קובץ עם הבלוקים שהן באות אחריהם"
-
-#: ..\..\Ui\MainWindow.Notes.cs:174
+#: Ui/MainWindow.FileFollowing.cs:59
 #, csharp-format
-msgid ""
-"Mark this task as done? The file on disk will be changed.\n"
-"\n"
-"{0}"
-msgstr ""
-"לסמן משימה זו כבוצעה? הקובץ בדיסק ישתנה.\n"
-"\n"
-"{0}"
+msgid "{0} is back and was reloaded."
+msgstr "הקובץ {0} חזר ונטען מחדש."
 
-#: ..\..\Ui\MainWindow.Notes.cs:175
+#: Ui/MainWindow.FileFollowing.cs:91
 #, csharp-format
-msgid ""
-"Mark this task as not done? The file on disk will be changed.\n"
-"\n"
-"{0}"
-msgstr ""
-"לסמן משימה זו כלא בוצעה? הקובץ בדיסק ישתנה.\n"
-"\n"
-"{0}"
+msgid "{0} was changed outside PlanCake. Reload it?"
+msgstr "הקובץ {0} שונה מחוץ ל-PlanCake. לטעון אותו מחדש?"
 
-#: ..\..\Ui\MainWindow.Commands.cs:55
-msgid "Markdown files"
-msgstr "קובצי Markdown"
+#: Ui/MainWindow.FileFollowing.cs:92
+msgid "File changed"
+msgstr "הקובץ השתנה"
 
-#: ..\..\Ui\HostCommands.cs:177
-msgid "Minus"
-msgstr "מינוס"
+#: Ui/MainWindow.FileFollowing.cs:102
+msgid "The file was not reloaded. Press F5 to reload it."
+msgstr "הקובץ לא נטען מחדש. הקישו F5 כדי לטעון אותו מחדש."
 
-#: ..\..\Ui\MainWindow.Menu.cs:44
-msgid "N&arrower notes list"
-msgstr "ה&צר רשימת הערות"
-
-#: ..\..\Ui\SettingsDialog.cs:128
-msgid "Never"
-msgstr "אף פעם"
-
-#: ..\..\Ui\MainWindow.Menu.cs:87
-msgid "Next &block"
-msgstr "&בלוק הבא"
-
-#: ..\..\Ui\HostCommands.cs:124
-msgid "Next block"
-msgstr "הבלוק הבא"
-
-#: ..\..\Ui\HostCommands.cs:122
-msgid "Next note"
-msgstr "ההערה הבאה"
-
-#: ..\..\Ui\MainWindow.Commands.cs:214 ..\..\Ui\MainWindow.Commands.cs:259
-#: ..\..\Ui\MainWindow.Commands.cs:305 ..\..\Ui\MainWindow.Page.cs:119
-msgid "No file is open."
-msgstr "אין קובץ פתוח."
-
-#: ..\..\Ui\MainWindow.Page.cs:158 ..\..\Ui\MainWindow.Page.cs:232
-msgid "No more blocks"
-msgstr "אין עוד בלוקים"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:254 ..\..\Ui\MainWindow.Page.cs:142
-#: ..\..\Ui\MainWindow.Page.cs:229
-msgid "No more notes"
-msgstr "אין עוד הערות"
-
-#: ..\..\Ui\MainWindow.Commands.cs:39
-msgid "No next file"
-msgstr "אין קובץ הבא"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:241
-msgid "No notes"
-msgstr "אין הערות"
-
-#: ..\..\Ui\MainWindow.Commands.cs:39
-msgid "No previous file"
-msgstr "אין קובץ קודם"
-
-#: ..\..\Ui\MainWindow.Commands.cs:97
-msgid "None of the copied files is a Markdown file (.md, .markdown)."
-msgstr "אף אחד מהקבצים שהועתקו אינו קובץ Markdown (.md, .markdown)."
-
-#: ..\..\Ui\MainWindow.NotesList.cs:46
-msgid "Note"
-msgstr "הערה"
-
-#: ..\..\Notes\NoteActionRunner.cs:146
-msgid "Note added"
-msgstr "ההערה נוספה"
-
-#: ..\..\Notes\NoteActionRunner.cs:162
-msgid "Note deleted"
-msgstr "ההערה נמחקה"
-
-#: ..\..\Notes\NoteActionRunner.cs:153
-msgid "Note edited"
-msgstr "ההערה נערכה"
-
-#: ..\..\Ui\NoteDialog.Designer.cs:56
-msgid "Note on:"
-msgstr "הערה על:"
-
-#: ..\..\Ui\MainWindow.Designer.cs:101 ..\..\Ui\MainWindow.NotesList.cs:49
-#: ..\..\Ui\SettingsDialog.Designer.cs:236
-msgid "Notes"
-msgstr "הערות"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:223
+#: Ui/MainWindow.Links.cs:35
 #, csharp-format
-msgid "Notes list {0}%"
-msgstr "רשימת הערות {0}%"
+msgid "The link target does not exist: {0}"
+msgstr "יעד הקישור לא קיים: {0}"
 
-#: ..\..\Ui\MainWindow.NotesList.cs:201
-msgid "Notes list hidden"
-msgstr "רשימת ההערות מוסתרת"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:201
-msgid "Notes list shown"
-msgstr "רשימת ההערות מוצגת"
-
-#: ..\..\Notes\NoteActionRunner.cs:229 ..\..\Ui\MainWindow.Notes.cs:213
-msgid "Nothing to redo"
-msgstr "אין מה לבצע שוב"
-
-#: ..\..\Notes\NoteActionRunner.cs:211 ..\..\Ui\MainWindow.Notes.cs:213
-msgid "Nothing to undo"
-msgstr "אין מה לבטל"
-
-#: ..\..\Cli\CliRunner.cs:281
-msgid ""
-"Nothing was removed: a note without a closing marker would take the rest of "
-"the file with it. Add the closing marker first."
-msgstr ""
-"דבר לא הוסר: הערה ללא סמן סגירה הייתה מוחקת איתה את שאר הקובץ. הוסיפו קודם "
-"את סמן הסגירה."
-
-#: ..\..\Ui\HostCommands.cs:179
-msgid "Numpad Minus"
-msgstr "מינוס במקלדת הנומרית"
-
-#: ..\..\Ui\HostCommands.cs:178
-msgid "Numpad Plus"
-msgstr "פלוס במקלדת הנומרית"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:274
-msgid "O&pening marker:"
-msgstr "סמן &פתיחה:"
-
-#: ..\..\Ui\SettingsDialog.cs:124
-msgid "Once a day"
-msgstr "פעם ביום"
-
-#: ..\..\Ui\SettingsDialog.cs:127
-msgid "Once a month"
-msgstr "פעם בחודש"
-
-#: ..\..\Ui\SettingsDialog.cs:126
-msgid "Once a week"
-msgstr "פעם בשבוע"
-
-#: ..\..\Ui\MainWindow.Links.cs:91
-msgid "Only Markdown files (.md, .markdown) can be opened."
-msgstr "ניתן לפתוח רק קובצי Markdown (.md, .markdown)."
-
-#: ..\..\Ui\MainWindow.Commands.cs:54
-msgid "Open"
-msgstr "פתיחה"
-
-#: ..\..\Ui\HostCommands.cs:113
-msgid "Open a file"
-msgstr "פתיחת קובץ"
-
-#: ..\..\Ui\MainWindow.Menu.cs:22
-msgid "Open from &clipboard"
-msgstr "פתח מ&לוח הגזירים"
-
-#: ..\..\Ui\MainWindow.Menu.cs:23
-msgid "Open from &link..."
-msgstr "פתח מ&קישור..."
-
-#: ..\..\Ui\HostCommands.cs:115
-msgid "Open from a link"
-msgstr "פתיחה מקישור"
-
-#: ..\..\Ui\OpenLinkDialog.cs:19
-msgid "Open from link"
-msgstr "פתיחה מקישור"
-
-#: ..\..\Ui\HostCommands.cs:114
-msgid "Open from the clipboard"
-msgstr "פתיחה מלוח הגזירים"
-
-#: ..\..\Ui\MainWindow.Menu.cs:25
-msgid "Open in &editor"
-msgstr "פתח ב&עורך"
-
-#: ..\..\Ui\HostCommands.cs:116
-msgid "Open in the editor"
-msgstr "פתיחה בעורך"
-
-#: ..\..\Ui\MainWindow.Links.cs:52
-msgid "Open link"
-msgstr "פתיחת קישור"
-
-#: ..\..\Program.cs:143
-msgid "Open the log folder now?"
-msgstr "לפתוח את תיקיית היומנים עכשיו?"
-
-#: ..\..\Ui\OpeningDialog.cs:28
+#: Ui/MainWindow.Links.cs:38
 #, csharp-format
-msgid "Opening {0}…"
-msgstr "פותח את {0}…"
+msgid "This link cannot be opened: {0}"
+msgstr "לא ניתן לפתוח קישור זה: {0}"
 
-#: ..\..\Ui\OpeningDialog.cs:25
-msgid "Opening a file"
-msgstr "פתיחת קובץ"
-
-#: ..\..\Ui\SettingsDialog.cs:103
-msgid "Opens the context menu"
-msgstr "פותח את תפריט ההקשר"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:71
-msgid "PlanCake"
-msgstr "PlanCake"
-
-#: ..\..\Program.cs:125
-#, csharp-format
-msgid "PlanCake could not start: {0}"
-msgstr "לא ניתן להפעיל את PlanCake: {0}"
-
-#: ..\..\Ui\MainWindow.Links.cs:51
+#: Ui/MainWindow.Links.cs:52
 #, csharp-format
 msgid ""
 "PlanCake does not open this file from a link, since opening it could run a "
@@ -822,392 +882,636 @@ msgstr ""
 "\n"
 "להציג אותו בסייר הקבצים?"
 
-#: ..\..\Services\UpdateService.cs:346
-msgid "PlanCake is up to date."
-msgstr "הגרסה של PlanCake עדכנית."
+#: Ui/MainWindow.Links.cs:53
+msgid "Open link"
+msgstr "פתיחת קישור"
 
-#: ..\..\Program.cs:206
-msgid ""
-"PlanCake needs the Microsoft Edge WebView2 Runtime, which is not installed "
-"on this computer."
-msgstr ""
-"כדי לפעול, PlanCake זקוק ל-Microsoft Edge WebView2 Runtime, שאינו מותקן "
-"במחשב זה."
+#: Ui/MainWindow.Links.cs:92
+msgid "Only Markdown files (.md, .markdown) can be opened."
+msgstr "ניתן לפתוח רק קובצי Markdown (.md, .markdown)."
 
-#: ..\..\Ui\AboutDialog.Designer.cs:111
-msgid "PlanCake on GitHub"
-msgstr "PlanCake ב-GitHub"
+#: Ui/MainWindow.Menu.cs:19
+msgid "&File"
+msgstr "&קובץ"
 
-#: ..\..\Cli\CliRunner.cs:72
-msgid ""
-"PlanCake: read Markdown files comfortably and leave notes right where they "
-"belong. Without a command, \"plancake [file]\" opens the window, with the "
-"file if one is given."
-msgstr ""
-"PlanCake: קריאה נוחה של קובצי Markdown והוספת הערות בדיוק במקום הנכון. ללא "
-"פקודה, \"plancake [file]\" פותח את החלון, עם הקובץ אם צוין."
+#: Ui/MainWindow.Menu.cs:20
+msgid "&Open..."
+msgstr "&פתח..."
 
-#: ..\..\Ui\OpenLinkDialog.cs:32
-msgid "Please enter a link."
-msgstr "הזינו קישור."
+#: Ui/MainWindow.Menu.cs:21
+msgid "Open from &clipboard"
+msgstr "פתח מ&לוח הגזירים"
 
-#: ..\..\Services\MarkdownDownloader.cs:113 ..\..\Ui\OpenLinkDialog.cs:37
-msgid "Please enter a valid link starting with http:// or https://."
-msgstr "הזינו קישור תקין שמתחיל ב-http:// או ב-https://."
+#: Ui/MainWindow.Menu.cs:22
+msgid "Open from &link..."
+msgstr "פתח מ&קישור..."
 
-#: ..\..\Ui\HostCommands.cs:176
-msgid "Plus"
-msgstr "פלוס"
+#: Ui/MainWindow.Menu.cs:24
+msgid "Open in &editor"
+msgstr "פתח ב&עורך"
 
-#: ..\..\Ui\MainWindow.Menu.cs:88
-msgid "Previous b&lock"
-msgstr "ב&לוק קודם"
+#: Ui/MainWindow.Menu.cs:25
+msgid "Export &notes..."
+msgstr "&ייצא הערות..."
 
-#: ..\..\Ui\HostCommands.cs:125
-msgid "Previous block"
-msgstr "הבלוק הקודם"
+#: Ui/MainWindow.Menu.cs:27
+msgid "&Settings..."
+msgstr "ה&גדרות..."
 
-#: ..\..\Ui\HostCommands.cs:123
-msgid "Previous note"
-msgstr "ההערה הקודמת"
+#: Ui/MainWindow.Menu.cs:29
+msgid "E&xit"
+msgstr "י&ציאה"
 
-#: ..\..\Cli\CliRunner.cs:221
-msgid "Print how many notes a file has; exit code 3 when it has any"
-msgstr "הצגת מספר ההערות בקובץ; קוד יציאה 3 אם יש בו הערות"
+#: Ui/MainWindow.Menu.cs:32
+msgid "&Edit"
+msgstr "&עריכה"
 
-#: ..\..\Cli\CliRunner.cs:184
-msgid "Print the notes as JSON"
-msgstr "הצגת ההערות כ-JSON"
+#: Ui/MainWindow.Menu.cs:33
+msgid "&Undo"
+msgstr "&בטל"
 
-#: ..\..\Ui\MainWindow.Menu.cs:73
-msgid "R&eset zoom"
-msgstr "א&פס גודל תצוגה"
+#: Ui/MainWindow.Menu.cs:34
+msgid "&Redo"
+msgstr "ב&צע שוב"
 
-#: ..\..\Ui\AboutDialog.Designer.cs:81
-msgid "Read Markdown files comfortably and leave notes right where they belong"
-msgstr "קריאה נוחה של קובצי Markdown והוספת הערות בדיוק במקום הנכון"
+#: Ui/MainWindow.Menu.cs:36
+msgid "&Delete all notes"
+msgstr "&מחק את כל ההערות"
 
-#: ..\..\Ui\MainWindow.Designer.cs:122
-msgid "Ready"
-msgstr "מוכן"
+#: Ui/MainWindow.Menu.cs:39
+msgid "&View"
+msgstr "&תצוגה"
 
-#: ..\..\Ui\HostCommands.cs:127
-msgid "Redo"
-msgstr "בצע שוב"
+#: Ui/MainWindow.Menu.cs:40
+msgid "&Notes list"
+msgstr "&רשימת הערות"
 
-#: ..\..\Notes\NoteActionRunner.cs:314
-msgid "Redone: all notes deleted"
-msgstr "מחיקת כל ההערות בוצעה שוב"
+#: Ui/MainWindow.Menu.cs:41
+msgid "&Switch pane"
+msgstr "&החלף חלונית"
 
-#: ..\..\Notes\NoteActionRunner.cs:311
-msgid "Redone: note added"
-msgstr "הוספת ההערה בוצעה שוב"
+#: Ui/MainWindow.Menu.cs:42
+msgid "&Wider notes list"
+msgstr "הר&חב רשימת הערות"
 
-#: ..\..\Notes\NoteActionRunner.cs:313
-msgid "Redone: note deleted"
-msgstr "מחיקת ההערה בוצעה שוב"
+#: Ui/MainWindow.Menu.cs:43
+msgid "N&arrower notes list"
+msgstr "ה&צר רשימת הערות"
 
-#: ..\..\Notes\NoteActionRunner.cs:312
-msgid "Redone: note edited"
-msgstr "עריכת ההערה בוצעה שוב"
+#: Ui/MainWindow.Menu.cs:47
+msgid "&Interface language"
+msgstr "&שפת ממשק"
 
-#: ..\..\Notes\NoteActionRunner.cs:315
-msgid "Redone: task checked"
-msgstr "סימון המשימה בוצע שוב"
-
-#: ..\..\Notes\NoteActionRunner.cs:316
-msgid "Redone: task unchecked"
-msgstr "הסרת הסימון של המשימה בוצעה שוב"
-
-#: ..\..\Ui\SettingsDialog.cs:97
-msgid "Reload it"
-msgstr "טען אותו מחדש"
-
-#: ..\..\Ui\HostCommands.cs:118
-msgid "Reload the file"
-msgstr "טעינה מחדש של הקובץ"
-
-#: ..\..\Cli\CliRunner.cs:250
-msgid "Remove every note from a file"
-msgstr "הסרת כל ההערות מקובץ"
-
-#: ..\..\Cli\CliRunner.cs:309
-#, csharp-format
-msgid "Removed {0} note"
-msgid_plural "Removed {0} notes"
-msgstr[0] "הוסרה הערה אחת"
-msgstr[1] "הוסרו {0} הערות"
-
-#: ..\..\Ui\HostCommands.cs:130
-msgid "Reset zoom"
-msgstr "איפוס גודל התצוגה"
-
-#: ..\..\Ui\HostCommands.cs:166
-msgid "Right Arrow"
-msgstr "חץ ימינה"
-
-#: ..\..\Ui\SettingsDialog.cs:110
-msgid "Saves the note"
-msgstr "שומר את ההערה"
-
-#: ..\..\Ui\HostCommands.cs:117 ..\..\Ui\SettingsDialog.cs:39
-msgid "Settings"
-msgstr "הגדרות"
-
-#: ..\..\Ui\HostCommands.cs:153
-msgid "Shift"
-msgstr "Shift"
-
-#: ..\..\Ui\ShortcutsDialog.cs:30
-msgid "Shortcut"
-msgstr "קיצור"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:204
-msgid "Show the notes &list"
-msgstr "ה&צג את רשימת ההערות"
-
-#: ..\..\Program.cs:104
-#, csharp-format
-msgid "Something went wrong: {0}"
-msgstr "משהו השתבש: {0}"
-
-#: ..\..\Ui\HostCommands.cs:172
-msgid "Space"
-msgstr "רווח"
-
-#: ..\..\Ui\SettingsDialog.cs:111
-msgid "Starts a new line"
-msgstr "מתחיל שורה חדשה"
-
-#: ..\..\Ui\HostCommands.cs:121
-msgid "Switch between the document and the notes list"
-msgstr "מעבר בין המסמך לרשימת ההערות"
-
-#: ..\..\Ui\MainWindow.Menu.cs:49 ..\..\Ui\SettingsDialog.cs:90
+#: Ui/MainWindow.Menu.cs:48 Ui/SettingsDialog.cs:69
 msgid "System default"
 msgstr "שפת המערכת"
 
-#: ..\..\Ui\HostCommands.cs:173
-msgid "Tab"
-msgstr "Tab"
+#: Ui/MainWindow.Menu.cs:59
+msgid "&Document language"
+msgstr "שפת &מסמך"
 
-#: ..\..\Notes\NoteActionRunner.cs:201
-msgid "Task checked"
-msgstr "המשימה סומנה"
+#: Ui/MainWindow.Menu.cs:70
+msgid "&Zoom in"
+msgstr "ה&גדל תצוגה"
 
-#: ..\..\Notes\NoteActionRunner.cs:201
-msgid "Task unchecked"
-msgstr "הסימון של המשימה הוסר"
+#: Ui/MainWindow.Menu.cs:71
+msgid "Zoom &out"
+msgstr "הקטן &תצוגה"
 
-#: ..\..\Ui\MainWindow.Notes.cs:302
+#: Ui/MainWindow.Menu.cs:72
+msgid "R&eset zoom"
+msgstr "א&פס גודל תצוגה"
+
+#: Ui/MainWindow.Menu.cs:74
+msgid "&Back"
+msgstr "&אחורה"
+
+#: Ui/MainWindow.Menu.cs:75
+msgid "&Forward"
+msgstr "&קדימה"
+
+#: Ui/MainWindow.Menu.cs:76
+msgid "&Reload"
+msgstr "&טען מחדש"
+
+#: Ui/MainWindow.Menu.cs:79
+msgid "&Notes"
+msgstr "&הערות"
+
+#: Ui/MainWindow.Menu.cs:80 Ui/MainWindow.Notes.cs:262
+#: Ui/MainWindow.NotesList.cs:87
+msgid "&Edit note..."
+msgstr "&ערוך הערה..."
+
+#: Ui/MainWindow.Menu.cs:81 Ui/MainWindow.Notes.cs:266
+#: Ui/MainWindow.NotesList.cs:88
+msgid "&Delete note"
+msgstr "&מחק הערה"
+
+#: Ui/MainWindow.Menu.cs:83
+msgid "&Next note"
+msgstr "הערה &הבאה"
+
+#: Ui/MainWindow.Menu.cs:84
+msgid "&Previous note"
+msgstr "הערה &קודמת"
+
+#: Ui/MainWindow.Menu.cs:86
+msgid "Next &block"
+msgstr "&בלוק הבא"
+
+#: Ui/MainWindow.Menu.cs:87
+msgid "Previous b&lock"
+msgstr "ב&לוק קודם"
+
+#: Ui/MainWindow.Menu.cs:90
+msgid "&Help"
+msgstr "ע&זרה"
+
+#: Ui/MainWindow.Menu.cs:91
+msgid "&User manual"
+msgstr "&מדריך המשתמש"
+
+#: Ui/MainWindow.Menu.cs:92
+msgid "&Keyboard shortcuts"
+msgstr "&קיצורי מקלדת"
+
+#: Ui/MainWindow.Menu.cs:94
+msgid "&Check for updates"
+msgstr "בדוק &עדכונים"
+
+#: Ui/MainWindow.Menu.cs:95
+msgid "&About PlanCake"
+msgstr "&אודות PlanCake"
+
+#: Ui/MainWindow.Notes.cs:114
+#, csharp-format
+msgid ""
+"Delete this note?\n"
+"\n"
+"{0}"
+msgstr ""
+"למחוק הערה זו?\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:114
+msgid "Delete note"
+msgstr "מחיקת הערה"
+
+#: Ui/MainWindow.Notes.cs:176
+#, csharp-format
+msgid ""
+"Mark this task as done? The file on disk will be changed.\n"
+"\n"
+"{0}"
+msgstr ""
+"לסמן משימה זו כבוצעה? הקובץ בדיסק ישתנה.\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:177
+#, csharp-format
+msgid ""
+"Mark this task as not done? The file on disk will be changed.\n"
+"\n"
+"{0}"
+msgstr ""
+"לסמן משימה זו כלא בוצעה? הקובץ בדיסק ישתנה.\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:181
+msgid "Check task"
+msgstr "סימון משימה"
+
+#: Ui/MainWindow.Notes.cs:181
+msgid "Uncheck task"
+msgstr "ביטול סימון משימה"
+
+#: Ui/MainWindow.Notes.cs:192
+#, csharp-format
+msgid ""
+"{0} is no longer there: it was deleted, renamed or moved. Notes cannot be "
+"changed until it is back."
+msgstr ""
+"הקובץ {0} כבר לא נמצא: הוא נמחק, שמו שונה או שהוא הועבר. לא ניתן לשנות הערות "
+"עד שהוא יחזור."
+
+#: Ui/MainWindow.Notes.cs:258
+msgid "&Add note..."
+msgstr "&הוסף הערה..."
+
+#: Ui/MainWindow.Notes.cs:270
+msgid "&Copy block text"
+msgstr "העתק &טקסט של הבלוק"
+
+#: Ui/MainWindow.Notes.cs:306
 msgid "The block has no text to copy."
 msgstr "אין בבלוק טקסט להעתקה."
 
-#: ..\..\Ui\MainWindow.Commands.cs:100
-msgid "The clipboard holds no Markdown file or link."
-msgstr "אין בלוח הגזירים קובץ Markdown או קישור."
+#: Ui/MainWindow.Notes.cs:311
+msgid "Block text copied"
+msgstr "טקסט הבלוק הועתק"
 
-#: ..\..\Utils\LocalizedText.cs:23
-msgid "The closing marker must differ from the opening marker."
-msgstr "סמן הסגירה חייב להיות שונה מסמן הפתיחה."
+#: Ui/MainWindow.Notes.cs:314
+msgid "Unable to copy to the clipboard"
+msgstr "לא ניתן להעתיק ללוח הגזירים"
 
-#: ..\..\Program.cs:106
-msgid "The details are in the log. Keep PlanCake open?"
-msgstr "הפרטים נמצאים ביומן. להשאיר את PlanCake פתוח?"
+#: Ui/MainWindow.Notes.cs:320 Ui/MainWindow.NotesList.cs:125
+msgid "The start of the document"
+msgstr "תחילת המסמך"
 
-#: ..\..\Program.cs:128
+#: Ui/MainWindow.Notes.cs:364
 #, csharp-format
-msgid "The details are in the logs in {0}. Please report the problem at {1}."
-msgstr "הפרטים נמצאים ביומנים בתיקייה {0}. דווחו על הבעיה בכתובת {1}."
+msgid "Delete the note in this file?"
+msgid_plural "Delete all {0} notes in this file?"
+msgstr[0] "למחוק את ההערה בקובץ זה?"
+msgstr[1] "למחוק את כל {0} ההערות בקובץ זה?"
 
-#: ..\..\Services\MarkdownDownloader.cs:177 ..\..\Ui\MainWindow.Commands.cs:173
+#: Ui/MainWindow.Notes.cs:365
+msgid "Delete all notes"
+msgstr "מחיקת כל ההערות"
+
+#: Ui/MainWindow.NotesList.cs:76 Ui/MainWindow.NotesList.cs:78
+#: Ui/SettingsDialog.cs:91
+msgid "Notes"
+msgstr "הערות"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Note"
+msgstr "הערה"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Lines"
+msgstr "שורות"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Block"
+msgstr "בלוק"
+
+#: Ui/MainWindow.NotesList.cs:169 Ui/MainWindow.Settings.cs:34
+#: Ui/MainWindow.Settings.cs:156
+msgid "The settings could not be saved. They apply until PlanCake is closed."
+msgstr "לא ניתן לשמור את ההגדרות. הן יחולו עד לסגירת PlanCake."
+
+#: Ui/MainWindow.NotesList.cs:188
+msgid "Notes list shown"
+msgstr "רשימת ההערות מוצגת"
+
+#: Ui/MainWindow.NotesList.cs:188
+msgid "Notes list hidden"
+msgstr "רשימת ההערות מוסתרת"
+
+#: Ui/MainWindow.NotesList.cs:209
 #, csharp-format
-msgid "The download failed: {0}"
-msgstr "ההורדה נכשלה: {0}"
+msgid "Notes list {0}%"
+msgstr "רשימת הערות {0}%"
 
-#: ..\..\Services\MarkdownDownloader.cs:137
-#, csharp-format
-msgid "The download failed: the server answered {0} {1}."
-msgstr "ההורדה נכשלה: השרת השיב {0} {1}."
+#: Ui/MainWindow.NotesList.cs:227
+msgid "No notes"
+msgstr "אין הערות"
 
-#: ..\..\Services\MarkdownDownloader.cs:170
-#, csharp-format
-msgid "The download took longer than {0} seconds and was stopped."
-msgstr "ההורדה נמשכה יותר מ-{0} שניות והופסקה."
+#: Ui/MainWindow.NotesList.cs:240 Ui/MainWindow.Page.cs:142
+#: Ui/MainWindow.Page.cs:229
+msgid "No more notes"
+msgstr "אין עוד הערות"
 
-#: ..\..\Cli\CliRunner.cs:273
-#, csharp-format
-msgid ""
-"The encoding of {0} could not be recognized, so PlanCake never changes it."
-msgstr "לא ניתן לזהות את הקידוד של {0}, ולכן PlanCake לעולם לא משנה אותו."
-
-#: ..\..\Utils\LocalizedText.cs:52
-msgid ""
-"The encoding of this file could not be recognized, so it was opened read-"
-"only and is never changed. Notes cannot be added to it."
-msgstr ""
-"לא ניתן לזהות את הקידוד של קובץ זה, ולכן הוא נפתח לקריאה בלבד ולעולם לא "
-"ישתנה. לא ניתן להוסיף לו הערות."
-
-#: ..\..\Cli\CliRunner.cs:427 ..\..\Ui\MainWindow.Opening.cs:147
-#, csharp-format
-msgid "The file {0} does not exist."
-msgstr "הקובץ {0} לא קיים."
-
-#: ..\..\Ui\MainWindow.Opening.cs:77
+#: Ui/MainWindow.Opening.cs:79
 #, csharp-format
 msgid ""
 "The file {0} is open in another PlanCake window, which does not respond."
 msgstr "הקובץ {0} פתוח בחלון אחר של PlanCake, שאינו מגיב."
 
-#: ..\..\Notes\NoteActionRunner.cs:222 ..\..\Notes\NoteActionRunner.cs:240
-msgid "The file changed, so there is nothing more to undo or redo."
-msgstr "הקובץ השתנה, ולכן אין עוד מה לבטל או לבצע שוב."
+#: Ui/MainWindow.Opening.cs:261
+msgid "A note has no closing marker, so it runs to the end of the file."
+msgstr "להערה אין סמן סגירה, ולכן היא נמשכת עד סוף הקובץ."
 
-#: ..\..\Notes\NoteActionRunner.cs:163 ..\..\Notes\NoteActionRunner.cs:184
-#: ..\..\Notes\NoteActionRunner.cs:204 ..\..\Notes\NoteActionRunner.cs:258
-#: ..\..\Ui\MainWindow.Notes.cs:201
-msgid "The file changed. Please try again."
-msgstr "הקובץ השתנה. נסו שוב."
-
-#: ..\..\Services\MarkdownDownloader.cs:337
+#: Ui/MainWindow.Page.cs:121
 #, csharp-format
-msgid "The file is larger than {0} MB, the most PlanCake downloads."
-msgstr "הקובץ גדול מ-{0} MB, הגודל המרבי ש-PlanCake מוריד."
+msgid "To open a Markdown file, press {0}."
+msgstr "כדי לפתוח קובץ Markdown, הקישו {0}."
 
-#: ..\..\Cli\CliRunner.cs:263 ..\..\Ui\MainWindow.Opening.cs:253
+#: Ui/MainWindow.Page.cs:122
 #, csharp-format
-msgid "The file was converted from {0} to UTF-8."
-msgstr "הקובץ הומר מ-{0} ל-UTF-8."
+msgid "To open one from a link, press {0}."
+msgstr "כדי לפתוח קובץ מקישור, הקישו {0}."
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:114
-msgid "The file was not reloaded. Press F5 to reload it."
-msgstr "הקובץ לא נטען מחדש. הקישו F5 כדי לטעון אותו מחדש."
+#: Ui/MainWindow.Page.cs:123
+msgid "You can also drag a Markdown file here."
+msgstr "אפשר גם לגרור לכאן קובץ Markdown."
 
-#: ..\..\Cli\CliRunner.cs:320
-msgid "The HTML file to write"
-msgstr "קובץ ה-HTML שאליו יש לכתוב"
-
-#: ..\..\Cli\CliRunner.cs:324
-msgid ""
-"The language of the document, such as en or fr (default: the document "
-"language in the settings)"
-msgstr "שפת המסמך, כגון en או fr (ברירת מחדל: שפת המסמך בהגדרות)"
-
-#: ..\..\Services\UpdateService.cs:347
-msgid "The latest version of PlanCake is one you chose to skip."
-msgstr "הגרסה האחרונה של PlanCake היא גרסה שבחרתם לדלג עליה."
-
-#: ..\..\Ui\MainWindow.Links.cs:34
+#: Ui/MainWindow.Page.cs:124
 #, csharp-format
-msgid "The link target does not exist: {0}"
-msgstr "יעד הקישור לא קיים: {0}"
+msgid "For the user manual, press {0}."
+msgstr "למדריך המשתמש, הקישו {0}."
 
-#: ..\..\Cli\CliRunner.cs:219
-msgid "The Markdown file to check for notes"
-msgstr "קובץ ה-Markdown שבו יש לבדוק הערות"
+#: Ui/MainWindow.Page.cs:158 Ui/MainWindow.Page.cs:232
+msgid "No more blocks"
+msgstr "אין עוד בלוקים"
 
-#: ..\..\Cli\CliRunner.cs:318
-msgid "The Markdown file to export"
-msgstr "קובץ ה-Markdown לייצוא"
+#: Ui/MainWindow.Settings.cs:183 Ui/MainWindow.cs:217
+msgid "Ready"
+msgstr "מוכן"
 
-#: ..\..\Cli\CliRunner.cs:183
-msgid "The Markdown file to list the notes of"
-msgstr "קובץ ה-Markdown שאת ההערות שלו יש להציג"
+#: Ui/MainWindow.Settings.cs:216
+#, csharp-format
+msgid "Document language: {0}"
+msgstr "שפת המסמך: {0}"
 
-#: ..\..\Cli\CliRunner.cs:245
-msgid "The Markdown file to remove every note from"
-msgstr "קובץ ה-Markdown שממנו יש להסיר את כל ההערות"
+#: Ui/MainWindow.Updates.cs:84
+msgid "Check for updates"
+msgstr "בדיקת עדכונים"
 
-#: ..\..\Cli\CliRunner.cs:369
-msgid "The marker a note ends with (default: the one in the settings)"
-msgstr "הסמן שבו הערה מסתיימת (ברירת מחדל: זה שבהגדרות)"
+#: Ui/MainWindow.cs:293
+#, csharp-format
+msgid "Unable to start the document view: {0}"
+msgstr "לא ניתן להפעיל את תצוגת המסמך: {0}"
 
-#: ..\..\Cli\CliRunner.cs:365
-msgid "The marker a note starts with (default: the one in the settings)"
-msgstr "הסמן שבו הערה מתחילה (ברירת מחדל: זה שבהגדרות)"
+#: Ui/MainWindow.cs:425
+#, csharp-format
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
-#: ..\..\Ui\SettingsDialog.cs:228
-msgid "The markers cannot be used"
-msgstr "לא ניתן להשתמש בסמנים אלה"
+#: Ui/NoteDialog.cs:54
+msgid "Edit note"
+msgstr "עריכת הערה"
 
-#: ..\..\Ui\NoteDialog.cs:110
+#: Ui/NoteDialog.cs:54
+msgid "Add note"
+msgstr "הוספת הערה"
+
+#: Ui/NoteDialog.cs:65
+msgid "Note on:"
+msgstr "הערה על:"
+
+#: Ui/NoteDialog.cs:71
+msgid "&Note:"
+msgstr "&הערה:"
+
+#: Ui/NoteDialog.cs:121
+msgid "Type a note first."
+msgstr "הקלידו קודם הערה."
+
+#: Ui/NoteDialog.cs:138
 msgid "The note cannot be saved"
 msgstr "לא ניתן לשמור את ההערה"
 
-#: ..\..\Notes\NoteActionRunner.cs:126
+#: Ui/OpenLinkDialog.cs:17
+msgid "Open from link"
+msgstr "פתיחה מקישור"
+
+#: Ui/OpenLinkDialog.cs:20
+msgid "&Link:"
+msgstr "&קישור:"
+
+#: Ui/OpenLinkDialog.cs:47
+msgid "Please enter a link."
+msgstr "הזינו קישור."
+
+#: Ui/OpenLinkDialog.cs:58
+msgid "Invalid link"
+msgstr "קישור לא תקין"
+
+#: Ui/OpeningDialog.cs:20
+msgid "Opening a file"
+msgstr "פתיחת קובץ"
+
+#: Ui/OpeningDialog.cs:32
 #, csharp-format
-msgid "The note cannot contain {0}, which marks the end of a note."
-msgstr "ההערה לא יכולה להכיל את {0}, שמסמן את סוף ההערה."
+msgid "Opening {0}…"
+msgstr "פותח את {0}…"
 
-#: ..\..\Notes\NoteActionRunner.cs:128
+#: Ui/SettingsDialog.cs:66
+msgid "General"
+msgstr "כללי"
+
+#: Ui/SettingsDialog.cs:68
+msgid "&Interface language:"
+msgstr "&שפת ממשק:"
+
+#: Ui/SettingsDialog.cs:72
+msgid "&Document language:"
+msgstr "שפת &מסמך:"
+
+#: Ui/SettingsDialog.cs:75
+msgid "&When the file changes on disk:"
+msgstr "&כאשר הקובץ משתנה בדיסק:"
+
+#: Ui/SettingsDialog.cs:76
+msgid "Reload it"
+msgstr "טען אותו מחדש"
+
+#: Ui/SettingsDialog.cs:77
+msgid "Ask before reloading it"
+msgstr "שאל לפני טעינה מחדש"
+
+#: Ui/SettingsDialog.cs:79
+msgid "Ask before deleting a &note"
+msgstr "שאל לפני מחיקת &הערה"
+
+#: Ui/SettingsDialog.cs:81
+msgid "Ask before checking or unchecking a &task"
+msgstr "שאל לפני &סימון משימה או ביטול הסימון שלה"
+
+#: Ui/SettingsDialog.cs:83
+msgid "Show the notes &list"
+msgstr "ה&צג את רשימת ההערות"
+
+#: Ui/SettingsDialog.cs:85
+msgid "Check for &updates on startup"
+msgstr "בדוק &עדכונים בעת ההפעלה"
+
+#: Ui/SettingsDialog.cs:88
+msgid "Check for updates in the &background:"
+msgstr "בדיקת עדכונים ב&רקע:"
+
+#: Ui/SettingsDialog.cs:92
+msgid "O&pening marker:"
+msgstr "סמן &פתיחה:"
+
+#: Ui/SettingsDialog.cs:95
+msgid ""
+"Clo&sing marker (leave empty for a single marker that runs to the end of the "
+"line):"
+msgstr "סמן ס&גירה (השאירו ריק לסמן יחיד שנמשך עד סוף השורה):"
+
+#: Ui/SettingsDialog.cs:100
+msgid "&Enter or a click on a block:"
+msgstr "Enter או &לחיצה על בלוק:"
+
+#: Ui/SettingsDialog.cs:101
+msgid "Adds a note"
+msgstr "מוסיף הערה"
+
+#: Ui/SettingsDialog.cs:102
+msgid "Opens the context menu"
+msgstr "פותח את תפריט ההקשר"
+
+#: Ui/SettingsDialog.cs:108
 #, csharp-format
-msgid "The note cannot contain {0}, which marks the start of a note."
-msgstr "ההערה לא יכולה להכיל את {0}, שמסמן את תחילת ההערה."
+msgid "Enter in the note dialo&g ({0} does the other):"
+msgstr "Enter ב&חלון ההערה ({0} עושה את ההפך):"
 
-#: ..\..\Notes\NoteActionRunner.cs:129
-msgid "The note cannot contain a line break."
-msgstr "ההערה לא יכולה להכיל מעבר שורה."
+#: Ui/SettingsDialog.cs:109
+msgid "Saves the note"
+msgstr "שומר את ההערה"
 
-#: ..\..\Notes\NoteActionRunner.cs:124
-msgid "The note is empty."
-msgstr "ההערה ריקה."
+#: Ui/SettingsDialog.cs:110
+msgid "Starts a new line"
+msgstr "מתחיל שורה חדשה"
 
-#: ..\..\Notes\NoteActionRunner.cs:109
+#: Ui/SettingsDialog.cs:114
+msgid "Advanced"
+msgstr "מתקדם"
+
+#: Ui/SettingsDialog.cs:115
+msgid "Con&vert to UTF-8 on opening"
+msgstr "המר ל-UTF-8 בע&ת הפתיחה"
+
+#: Ui/SettingsDialog.cs:212
+msgid ""
+"Windows lets only you choose which program opens Markdown files. This button "
+"opens PlanCake's page in Windows Settings, where you can choose PlanCake "
+"for .md and .markdown files."
+msgstr ""
+"ב-Windows, רק אתם יכולים לבחור איזו תוכנה פותחת קובצי Markdown. כפתור זה "
+"פותח את העמוד של PlanCake בהגדרות Windows, שבו תוכלו לבחור ב-PlanCake עבור "
+"קובצי Markdown (md, markdown)."
+
+#: Ui/SettingsDialog.cs:216
+msgid "Choose PlanCake for &Markdown files in Windows Settings..."
+msgstr "בחר ב-PlanCake עבור &קובצי Markdown בהגדרות Windows..."
+
+#: Ui/SettingsDialog.cs:238
+msgid "A marker cannot start or end with a double quote."
+msgstr "סמן לא יכול להתחיל או להסתיים במירכאות כפולות."
+
+#: Ui/SettingsDialog.cs:249
+msgid "Once a day"
+msgstr "פעם ביום"
+
+#: Ui/SettingsDialog.cs:250
+msgid "Every 3 days"
+msgstr "כל 3 ימים"
+
+#: Ui/SettingsDialog.cs:251
+msgid "Once a week"
+msgstr "פעם בשבוע"
+
+#: Ui/SettingsDialog.cs:252
+msgid "Once a month"
+msgstr "פעם בחודש"
+
+#: Ui/SettingsDialog.cs:253
+msgid "Never"
+msgstr "אף פעם"
+
+#: Ui/SettingsDialog.cs:339
+msgid "Unable to open Windows Settings."
+msgstr "לא ניתן לפתוח את הגדרות Windows."
+
+#: Ui/SettingsDialog.cs:346
+msgid "The markers cannot be used"
+msgstr "לא ניתן להשתמש בסמנים אלה"
+
+#: Ui/ShortcutsDialog.cs:22 Ui/ShortcutsDialog.cs:26 Ui/ShortcutsDialog.cs:34
+msgid "Keyboard shortcuts"
+msgstr "קיצורי מקלדת"
+
+#: Ui/ShortcutsDialog.cs:30
+msgid "Command"
+msgstr "פקודה"
+
+#: Ui/ShortcutsDialog.cs:31
+msgid "Shortcut"
+msgstr "קיצור"
+
+#: Ui/ShortcutsDialog.cs:76
+msgid "In the document: add a note after a block, or edit a note"
+msgstr "במסמך: הוספת הערה אחרי בלוק, או עריכת הערה"
+
+#: Ui/ShortcutsDialog.cs:77
+msgid "In the document: menu of a block or a note"
+msgstr "במסמך: תפריט של בלוק או של הערה"
+
+#: Ui/ShortcutsDialog.cs:79
+msgid "In the document: check or uncheck a task"
+msgstr "במסמך: סימון משימה או ביטול הסימון שלה"
+
+#: Ui/ShortcutsDialog.cs:82
+msgid "In the notes list: go to the note in the document"
+msgstr "ברשימת ההערות: מעבר להערה במסמך"
+
+#: Ui/ShortcutsDialog.cs:83
+msgid "In the notes list: delete the note"
+msgstr "ברשימת ההערות: מחיקת ההערה"
+
+#: Ui/ShortcutsDialog.cs:84
+msgid "In the notes list: menu of the note"
+msgstr "ברשימת ההערות: תפריט ההערה"
+
+#: Ui/ShortcutsDialog.cs:85
+msgid "Exit"
+msgstr "יציאה"
+
+#: Ui/UpdateAvailableDialog.cs:26
+msgid "A new version of PlanCake is available"
+msgstr "גרסה חדשה של PlanCake זמינה"
+
+#: Ui/UpdateAvailableDialog.cs:31
 #, csharp-format
 msgid ""
-"The note on line {0} has no closing marker, so it runs to the end of the "
-"file, and a note added here would become part of it. Add the closing marker "
-"in an editor first."
+"PlanCake {0} is available. You have {1}. Would you like to download and "
+"install it now?"
 msgstr ""
-"להערה בשורה {0} אין סמן סגירה, ולכן היא נמשכת עד סוף הקובץ, והערה שתתווסף "
-"כאן תהפוך לחלק ממנה. הוסיפו קודם את סמן הסגירה בעורך."
+"גרסה {0} של PlanCake זמינה. הגרסה שלכם היא {1}. האם להוריד ולהתקין אותה כעת?"
 
-#: ..\..\Notes\NoteActionRunner.cs:113
-#, csharp-format
-msgid ""
-"The note on line {0} has no closing marker, so it runs to the end of the "
-"file, and changing it would change the rest of the file too. Add the closing "
-"marker in an editor first."
-msgstr ""
-"להערה בשורה {0} אין סמן סגירה, ולכן היא נמשכת עד סוף הקובץ, ושינוי שלה ישנה "
-"גם את שאר הקובץ. הוסיפו קודם את סמן הסגירה בעורך."
+#: Ui/UpdateAvailableDialog.cs:33
+msgid "This is a critical update, so it can't be skipped."
+msgstr "זהו עדכון קריטי, ולכן לא ניתן לדלג עליו."
 
-#: ..\..\Utils\LocalizedText.cs:20
+#: Ui/UpdateAvailableDialog.cs:45
+msgid "Release &notes:"
+msgstr "ה&ערות גרסה:"
+
+#: Ui/UpdateAvailableDialog.cs:55
+msgid "&Install Update"
+msgstr "&התקן עדכון"
+
+#: Ui/UpdateAvailableDialog.cs:56
+msgid "&Skip This Version"
+msgstr "&דלג על גרסה זו"
+
+#: Ui/UpdateAvailableDialog.cs:57
+msgid "&Remind Me Later"
+msgstr "הזכר לי &מאוחר יותר"
+
+#: Utils/DialogHelper.cs:43
+msgid "&Yes"
+msgstr "&כן"
+
+#: Utils/DialogHelper.cs:43
+msgid "&No"
+msgstr "&לא"
+
+#: Utils/LocalizedText.cs:20
 msgid "The opening marker cannot be empty."
 msgstr "סמן הפתיחה לא יכול להיות ריק."
 
-#: ..\..\Cli\CliRunner.cs:203 ..\..\Cli\CliRunner.cs:347
-#, csharp-format
-msgid "The output file cannot be the file itself: {0}"
-msgstr "קובץ הפלט לא יכול להיות הקובץ עצמו: {0}"
+#: Utils/LocalizedText.cs:21
+msgid "A marker cannot start or end with a space."
+msgstr "סמן לא יכול להתחיל או להסתיים ברווח."
 
-#: ..\..\Ui\MainWindow.Settings.cs:34 ..\..\Ui\MainWindow.Settings.cs:152
-#: ..\..\Ui\MainWindow.NotesList.cs:182
-msgid "The settings could not be saved. They apply until PlanCake is closed."
-msgstr "לא ניתן לשמור את ההגדרות. הן יחולו עד לסגירת PlanCake."
+#: Utils/LocalizedText.cs:22
+msgid "A marker cannot contain a line break."
+msgstr "סמן לא יכול להכיל מעבר שורה."
 
-#: ..\..\Ui\MainWindow.NotesList.cs:103 ..\..\Ui\MainWindow.Notes.cs:317
-msgid "The start of the document"
-msgstr "תחילת המסמך"
+#: Utils/LocalizedText.cs:23
+msgid "The closing marker must differ from the opening marker."
+msgstr "סמן הסגירה חייב להיות שונה מסמן הפתיחה."
 
-#: ..\..\Ui\MainWindow.Commands.cs:364
-msgid "The user manual could not be found."
-msgstr "מדריך המשתמש לא נמצא."
-
-#: ..\..\Cli\CliRunner.cs:75
-msgid ""
-"The user manual describes every command: press F1 in the window, or open "
-"help\\<language>\\manual.html in the folder of plancake.exe."
-msgstr ""
-"מדריך המשתמש מתאר כל פקודה: הקישו F1 בחלון, או פתחו את "
-"help\\<שפה>\\manual.html בתיקייה של plancake.exe."
-
-#: ..\..\Notes\NoteActionRunner.cs:179 ..\..\Ui\MainWindow.Notes.cs:344
-msgid "There are no notes to delete."
-msgstr "אין הערות למחיקה."
-
-#: ..\..\Utils\LocalizedText.cs:38
+#: Utils/LocalizedText.cs:37
 #, csharp-format
 msgid ""
 "This file is in {0} but has an invalid byte on line {1}, so it was opened "
@@ -1216,7 +1520,7 @@ msgstr ""
 "קובץ זה בקידוד {0} אך יש בו בית לא תקין בשורה {1}, ולכן הוא נפתח לקריאה בלבד "
 "ולעולם אינו משתנה. לא ניתן להוסיף לו הערות."
 
-#: ..\..\Utils\LocalizedText.cs:45
+#: Utils/LocalizedText.cs:44
 #, csharp-format
 msgid ""
 "This file is not in UTF-8 and could not be converted, so it was opened read-"
@@ -1225,7 +1529,15 @@ msgstr ""
 "קובץ זה אינו ב-UTF-8 ולא ניתן היה להמיר אותו, ולכן הוא נפתח לקריאה בלבד "
 "כ-{0}. לא ניתן להוסיף לו הערות."
 
-#: ..\..\Utils\LocalizedText.cs:58
+#: Utils/LocalizedText.cs:51
+msgid ""
+"The encoding of this file could not be recognized, so it was opened read-"
+"only and is never changed. Notes cannot be added to it."
+msgstr ""
+"לא ניתן לזהות את הקידוד של קובץ זה, ולכן הוא נפתח לקריאה בלבד ולעולם לא "
+"ישתנה. לא ניתן להוסיף לו הערות."
+
+#: Utils/LocalizedText.cs:57
 #, csharp-format
 msgid ""
 "This file is not in UTF-8, so it was opened read-only as {0}. Notes cannot "
@@ -1236,218 +1548,15 @@ msgstr ""
 "הערות. כדי להמיר אותו ל-UTF-8, הפעילו בהגדרות את ההמרה של קבצים שאינם "
 "ב-UTF-8."
 
-#: ..\..\Ui\MainWindow.Links.cs:37
-#, csharp-format
-msgid "This link cannot be opened: {0}"
-msgstr "לא ניתן לפתוח קישור זה: {0}"
-
-#: ..\..\Services\MarkdownDownloader.cs:332
-msgid "This link leads to a web page, not a Markdown file."
-msgstr "קישור זה מוביל לדף אינטרנט, לא לקובץ Markdown."
-
-#: ..\..\Ui\MainWindow.Page.cs:121
-#, csharp-format
-msgid "To open a Markdown file, press {0}."
-msgstr "כדי לפתוח קובץ Markdown, הקישו {0}."
-
-#: ..\..\Ui\MainWindow.Page.cs:122
-#, csharp-format
-msgid "To open one from a link, press {0}."
-msgstr "כדי לפתוח קובץ מקישור, הקישו {0}."
-
-#: ..\..\Ui\NoteDialog.cs:88
-msgid "Type a note first."
-msgstr "הקלידו קודם הערה."
-
-#: ..\..\Services\UpdateService.cs:349
-msgid "Unable to check for updates. Please try again later."
-msgstr "לא ניתן לבדוק עדכונים. נסו שוב מאוחר יותר."
-
-#: ..\..\Ui\MainWindow.Notes.cs:311
-msgid "Unable to copy to the clipboard"
-msgstr "לא ניתן להעתיק ללוח הגזירים"
-
-#: ..\..\Ui\AboutDialog.cs:105
-msgid "Unable to copy to the clipboard."
-msgstr "לא ניתן להעתיק ללוח הגזירים."
-
-#: ..\..\Ui\AboutDialog.cs:63 ..\..\Ui\AboutDialog.cs:93
-#: ..\..\Ui\MainWindow.Links.cs:82
-#, csharp-format
-msgid "Unable to open {0}"
-msgstr "לא ניתן לפתוח את {0}"
-
-#: ..\..\Cli\CliRunner.cs:433 ..\..\Ui\MainWindow.Opening.cs:50
-#: ..\..\Ui\MainWindow.Opening.cs:153
-#, csharp-format
-msgid "Unable to open {0}: {1}"
-msgstr "לא ניתן לפתוח את {0}: {1}"
-
-#: ..\..\Ui\SettingsDialog.cs:215
-msgid "Unable to open Windows Settings."
-msgstr "לא ניתן לפתוח את הגדרות Windows."
-
-#: ..\..\Ui\MainWindow.Commands.cs:82
-msgid "Unable to read the clipboard"
-msgstr "לא ניתן לקרוא את לוח הגזירים"
-
-#: ..\..\Ui\MainWindow.Commands.cs:337 ..\..\Ui\MainWindow.Commands.cs:339
-#, csharp-format
-msgid "Unable to reload {0}: {1}"
-msgstr "לא ניתן לטעון מחדש את {0}: {1}"
-
-#: ..\..\Services\MarkdownDownloader.cs:199
-#, csharp-format
-msgid "Unable to save the file to {0}: {1}"
-msgstr "לא ניתן לשמור את הקובץ ב-{0}: {1}"
-
-#: ..\..\Ui\MainWindow.cs:232
-#, csharp-format
-msgid "Unable to start the document view: {0}"
-msgstr "לא ניתן להפעיל את תצוגת המסמך: {0}"
-
-#: ..\..\Cli\CliRunner.cs:304 ..\..\Ui\MainWindow.Commands.cs:287
-#: ..\..\Cli\CliRunner.cs:510
-#, csharp-format
-msgid "Unable to write {0}: {1}"
-msgstr "לא ניתן לכתוב את {0}: {1}"
-
-#: ..\..\Notes\NoteActionRunner.cs:292
-#, csharp-format
-msgid "Unable to write the file: {0}"
-msgstr "לא ניתן לכתוב את הקובץ: {0}"
-
-#: ..\..\Ui\MainWindow.Notes.cs:179
-msgid "Uncheck task"
-msgstr "ביטול סימון משימה"
-
-#: ..\..\Ui\HostCommands.cs:126
-msgid "Undo"
-msgstr "בטל"
-
-#: ..\..\Notes\NoteActionRunner.cs:304
-msgid "Undone: all notes deleted"
-msgstr "מחיקת כל ההערות בוטלה"
-
-#: ..\..\Notes\NoteActionRunner.cs:301
-msgid "Undone: note added"
-msgstr "הוספת ההערה בוטלה"
-
-#: ..\..\Notes\NoteActionRunner.cs:303
-msgid "Undone: note deleted"
-msgstr "מחיקת ההערה בוטלה"
-
-#: ..\..\Notes\NoteActionRunner.cs:302
-msgid "Undone: note edited"
-msgstr "עריכת ההערה בוטלה"
-
-#: ..\..\Notes\NoteActionRunner.cs:305
-msgid "Undone: task checked"
-msgstr "סימון המשימה בוטל"
-
-#: ..\..\Notes\NoteActionRunner.cs:306
-msgid "Undone: task unchecked"
-msgstr "הסרת הסימון של המשימה בוטלה"
-
-#: ..\..\Cli\CliRunner.cs:63
-#, csharp-format
-msgid "Unrecognized command: {0}. Did you mean {1}?"
-msgstr "פקודה לא מוכרת: {0}. האם התכוונתם ל-{1}?"
-
-#: ..\..\Cli\CliRunner.cs:59
-#, csharp-format
-msgid "Unrecognized option: {0}"
-msgstr "אפשרות לא מוכרת: {0}"
-
-#: ..\..\Ui\HostCommands.cs:167
-msgid "Up Arrow"
-msgstr "חץ למעלה"
-
-#: ..\..\Services\UpdateService.cs:348
-msgid "Update checks could not be started. The log has the details."
-msgstr "לא ניתן היה להפעיל את בדיקת העדכונים. הפרטים נמצאים ביומן."
-
-#: ..\..\Ui\HostCommands.cs:131 ..\..\Ui\MainWindow.Commands.cs:365
-msgid "User manual"
-msgstr "מדריך המשתמש"
-
-#: ..\..\Utils\LocalizedText.cs:68
+#: Utils/LocalizedText.cs:68
 msgid "User note"
 msgstr "הערת משתמש"
 
-#: ..\..\Ui\AboutDialog.cs:29
-#, csharp-format
-msgid "Version {0}"
-msgstr "גרסה {0}"
-
-#: ..\..\Cli\CliRunner.cs:440
-#, csharp-format
-msgid ""
-"Warning: {0} is in {1} but has an invalid byte on line {2}, which shows as a "
-"replacement character."
-msgstr "אזהרה: {0} בקידוד {1} אך יש בו בית לא תקין בשורה {2}, המוצג כתו חלופי."
-
-#: ..\..\Cli\CliRunner.cs:445
-#, csharp-format
-msgid ""
-"Warning: the encoding of {0} could not be recognized; what could not be "
-"decoded shows as replacement characters."
-msgstr ""
-"אזהרה: לא ניתן לזהות את הקידוד של {0}; מה שלא ניתן היה לפענח מוצג כתווים "
-"חלופיים."
-
-#: ..\..\Cli\CliRunner.cs:466
-#, csharp-format
-msgid ""
-"Warning: the note on line {0} has no closing marker, so it runs to the end "
-"of the file."
-msgstr "אזהרה: להערה בשורה {0} אין סמן סגירה, ולכן היא נמשכת עד סוף הקובץ."
-
-#: ..\..\Program.cs:211
-msgid "WebView2 Runtime not found"
-msgstr "לא נמצא WebView2 Runtime"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:379
-msgid ""
-"Windows lets only you choose which program opens Markdown files. This button "
-"opens PlanCake's page in Windows Settings, where you can choose PlanCake "
-"for .md and .markdown files."
-msgstr ""
-"ב-Windows, רק אתם יכולים לבחור איזו תוכנה פותחת קובצי Markdown. כפתור זה "
-"פותח את העמוד של PlanCake בהגדרות Windows, שבו תוכלו לבחור ב-PlanCake עבור "
-"קובצי Markdown (md, markdown)."
-
-#: ..\..\Cli\CliRunner.cs:186
-msgid "Write to this file (UTF-8 without BOM) instead of the standard output"
-msgstr "כתיבה לקובץ זה (UTF-8 ללא BOM) במקום לפלט הסטנדרטי"
-
-#: ..\..\Ui\MainWindow.Page.cs:123
-msgid "You can also drag a Markdown file here."
-msgstr "אפשר גם לגרור לכאן קובץ Markdown."
-
-#: ..\..\Program.cs:208
-#, csharp-format
-msgid "You can download it from {0}. Open the download page now?"
-msgstr "ניתן להוריד אותו מ-{0}. לפתוח את דף ההורדה עכשיו?"
-
-#: ..\..\Ui\MainWindow.Commands.cs:20
-#, csharp-format
-msgid "Zoom {0}%"
-msgstr "גודל תצוגה {0}%"
-
-#: ..\..\Ui\MainWindow.Menu.cs:72
-msgid "Zoom &out"
-msgstr "הקטן &תצוגה"
-
-#: ..\..\Ui\HostCommands.cs:128
-msgid "Zoom in"
-msgstr "הגדלת התצוגה"
-
-#: ..\..\Ui\HostCommands.cs:129
-msgid "Zoom out"
-msgstr "הקטנת התצוגה"
-
-#: ..\..\Utils\LocalizedText.cs:68
+#: Utils/LocalizedText.cs:68
 msgctxt "Task check box"
 msgid "Done"
 msgstr "בוצע"
+
+#: Utils/ReleaseNotes.cs:35
+msgid "No release notes were published with this update."
+msgstr "לא פורסמו הערות גרסה עם עדכון זה."

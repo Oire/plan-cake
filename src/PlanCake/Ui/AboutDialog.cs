@@ -2,12 +2,10 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
-using System.Runtime.InteropServices;
-using System.Windows.Forms.Automation;
-using GetText.WindowsForms;
 using Microsoft.Win32;
 using Oire.PlanCake.Utils;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 using App = Oire.PlanCake.Utils.Constants.App;
 
@@ -18,24 +16,66 @@ namespace Oire.PlanCake.Ui;
 /// "Copy info", which puts what a bug report needs on the clipboard, and "Licenses", which opens
 /// PlanCake's license and the third-party notices.
 /// </summary>
-internal sealed partial class AboutDialog: Form {
-    public AboutDialog() {
-        InitializeComponent();
-        Localizer.Localize(this, Utils.Localization.Catalog);
+internal sealed class AboutDialog: Dialog {
+    /// <summary>How long "Copied" stays.</summary>
+    private static readonly TimeSpan _statusTime = TimeSpan.FromSeconds(2);
+
+    private readonly StaticText copyInfoStatusLabel;
+    private readonly Timer _copyInfoStatusTimer = new();
+    private readonly LiveRegion _liveRegion;
+
+    /// <param name="parent">The window the dialog opens over.</param>
+    public AboutDialog(Window? parent) : base(parent, _("About PlanCake")) {
         TextDirection.Apply(this);
-        Text = _("About PlanCake");
 
-        appNameLabel.Text = App.Name;
-        versionLabel.Text = _("Version {0}", Application.ProductVersion);
-        copyrightLabel.Text = TextDirection.Embed(Copyright);
-        copyInfoStatusLabel.MinimumSize = new Size(0, copyInfoStatusLabel.Font.Height + copyInfoStatusLabel.Padding.Vertical);
+        var appNameLabel = new StaticText(this, App.Name) { Name = "appNameLabel" };
 
-        repoLink.LinkClicked += OnRepoLinkClicked;
+        using (var font = new Font(14, FontFamily.Default, FontStyle.Normal, FontWeight.Bold)) {
+            appNameLabel.Font = font;
+        }
+
+        var descriptionLabel = new StaticText(
+            this, _("Read Markdown files comfortably and leave notes right where they belong")
+        ) { Name = "descriptionLabel" };
+        var versionLabel = new StaticText(this, _("Version {0}", ProductVersion)) { Name = "versionLabel" };
+        var copyrightLabel = new StaticText(this, TextDirection.Embed(Copyright)) { Name = "copyrightLabel" };
+        var repoLink = new HyperlinkCtrl(this, _("PlanCake on GitHub"), App.RepoUrl) { Name = "repoLink" };
+        var copyInfoButton = new Button(this, _("&Copy info")) { Name = "copyInfoButton" };
+        var licensesButton = new Button(this, _("&Licenses")) { Name = "licensesButton" };
+        copyInfoStatusLabel = new StaticText(this, String.Empty) { Name = "copyInfoStatusLabel" };
+        var okButton = new Button(this, _("&OK"), StandardId.Ok) { Name = "okButton" };
+        okButton.SetDefault();
+        EscapeId = StandardId.Ok;
+        _liveRegion = new LiveRegion(this);
+
+        var infoButtons = new BoxSizer(Orientation.Horizontal);
+        infoButtons.Add(copyInfoButton, SizerFlags.Default.Border(Direction.Right, FromDip(6)));
+        infoButtons.Add(licensesButton);
+
+        var layout = new BoxSizer(Orientation.Vertical);
+        layout.Add(appNameLabel, SizerFlags.Default.Border(Direction.Bottom, FromDip(8)));
+        layout.Add(descriptionLabel, SizerFlags.Default.Border(Direction.Bottom, FromDip(8)));
+        layout.Add(versionLabel, SizerFlags.Default.Border(Direction.Bottom, FromDip(4)));
+        layout.Add(copyrightLabel, SizerFlags.Default.Border(Direction.Bottom, FromDip(8)));
+        layout.Add(repoLink, SizerFlags.Default.Border(Direction.Bottom, FromDip(8)));
+        layout.Add(infoButtons);
+        layout.Add(copyInfoStatusLabel, SizerFlags.Default.Expand().Border(Direction.Top, FromDip(8)));
+        DialogButtons.LayOut(this, layout, okButton);
+        Fit();
+        CenterOnParent();
+
+        repoLink.Click += OnRepoLinkClick;
         copyInfoButton.Click += OnCopyInfoClick;
         licensesButton.Click += OnLicensesClick;
-        copyInfoStatusTimer.Tick += OnCopyInfoStatusTimerTick;
-        ActiveControl = okButton;
+        _copyInfoStatusTimer.Tick += (_, _) => copyInfoStatusLabel.Label = String.Empty;
+        Destroying += (_, _) => _copyInfoStatusTimer.Dispose();
+        okButton.SetFocus();
     }
+
+    /// <summary>The version GitVersion gives the build.</summary>
+    internal static string ProductVersion =>
+        typeof(AboutDialog).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+        ?? String.Empty;
 
     /// <summary>
     /// The copyright line of the executable (<c>Copyright</c> in the project file), the same one
@@ -55,12 +95,12 @@ internal sealed partial class AboutDialog: Form {
         $"Portable: {(App.IsPortable ? "yes" : "no")}"
     );
 
-    private void OnRepoLinkClicked(object? sender, LinkLabelLinkClickedEventArgs e) {
+    private void OnRepoLinkClick(object? sender, HyperlinkEventArgs e) {
         try {
             Process.Start(new ProcessStartInfo(App.RepoUrl) { UseShellExecute = true })?.Dispose();
         } catch (Exception ex) when (ex is Win32Exception or InvalidOperationException) {
             Log.Error(ex, "Unable to open {Url}", App.RepoUrl);
-            DialogHelper.Show(_("Unable to open {0}", App.RepoUrl), _("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+            DialogHelper.Show(_("Unable to open {0}", App.RepoUrl), _("Error"), MessageIcon.Error);
         }
     }
 
@@ -78,7 +118,7 @@ internal sealed partial class AboutDialog: Form {
     /// Opens the license files in Notepad. They are the application's own plain-text files, so
     /// no file association is involved.
     /// </summary>
-    private void OnLicensesClick(object? sender, EventArgs e) {
+    private void OnLicensesClick(object? sender, CommandEventArgs e) {
         var notepad = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "notepad.exe");
 
         foreach (var path in LicenseFiles(AppContext.BaseDirectory)) {
@@ -90,34 +130,23 @@ internal sealed partial class AboutDialog: Form {
                 Process.Start(new ProcessStartInfo(notepad) { ArgumentList = { path }, UseShellExecute = false })?.Dispose();
             } catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or FileNotFoundException) {
                 Log.Error(ex, "Unable to open {Path}", path);
-                DialogHelper.Show(_("Unable to open {0}", path), _("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                DialogHelper.Show(_("Unable to open {0}", path), _("Error"), MessageIcon.Error);
                 return;
             }
         }
     }
 
-    private void OnCopyInfoClick(object? sender, EventArgs e) {
-        try {
-            Clipboard.SetText(Info(Application.ProductVersion, FriendlyOsVersion()));
-            copyInfoStatusLabel.Text = _("Copied");
-        } catch (ExternalException ex) {
-            Log.Error(ex, "Unable to copy the program information to the clipboard");
-            copyInfoStatusLabel.Text = _("Unable to copy to the clipboard.");
+    private void OnCopyInfoClick(object? sender, CommandEventArgs e) {
+        if (Clipboard.SetText(Info(ProductVersion, FriendlyOsVersion()))) {
+            copyInfoStatusLabel.Label = _("Copied");
+        } else {
+            Log.Error("Unable to copy the program information to the clipboard");
+            copyInfoStatusLabel.Label = _("Unable to copy to the clipboard.");
         }
 
-        // A label that changes is silent; the notification is what a screen reader speaks.
-        copyInfoButton.AccessibilityObject.RaiseAutomationNotification(
-            AutomationNotificationKind.ActionCompleted,
-            AutomationNotificationProcessing.ImportantMostRecent,
-            copyInfoStatusLabel.Text
-        );
-        copyInfoStatusTimer.Stop();
-        copyInfoStatusTimer.Start();
-    }
-
-    private void OnCopyInfoStatusTimerTick(object? sender, EventArgs e) {
-        copyInfoStatusTimer.Stop();
-        copyInfoStatusLabel.Text = String.Empty;
+        // A label that changes is silent; the live region is what a screen reader speaks.
+        _liveRegion.Announce(copyInfoStatusLabel.Label);
+        _copyInfoStatusTimer.Start(_statusTime, oneShot: true);
     }
 
     /// <summary>
@@ -147,14 +176,5 @@ internal sealed partial class AboutDialog: Form {
         }
 
         return Environment.OSVersion.ToString();
-    }
-
-    protected override void OnFormClosed(FormClosedEventArgs e) {
-        repoLink.LinkClicked -= OnRepoLinkClicked;
-        copyInfoButton.Click -= OnCopyInfoClick;
-        licensesButton.Click -= OnLicensesClick;
-        copyInfoStatusTimer.Tick -= OnCopyInfoStatusTimerTick;
-        copyInfoStatusTimer.Stop();
-        base.OnFormClosed(e);
     }
 }

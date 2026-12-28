@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Oire.PlanCake.Notes;
 using Serilog;
+using WxKit;
 
 namespace Oire.PlanCake.Utils;
 
@@ -39,10 +40,13 @@ internal interface IDebounceTimer: IDisposable {
     void Stop();
 }
 
-/// <summary>A <see cref="IDebounceTimer"/> on the WinForms timer: the callback runs on the UI thread.</summary>
+/// <summary>A <see cref="IDebounceTimer"/> on WxKit's timer: the callback runs on the UI thread.</summary>
 internal sealed class UiDebounceTimer: IDebounceTimer {
-    private readonly System.Windows.Forms.Timer _timer = new();
+    private readonly Timer _timer = new();
     private Action? _callback;
+
+    /// <summary>A timer cannot run at once.</summary>
+    private static readonly TimeSpan _shortest = TimeSpan.FromMilliseconds(1);
 
     public UiDebounceTimer() => _timer.Tick += OnTick;
 
@@ -50,8 +54,7 @@ internal sealed class UiDebounceTimer: IDebounceTimer {
         ArgumentNullException.ThrowIfNull(callback);
         _timer.Stop();
         _callback = callback;
-        _timer.Interval = Math.Max(1, (int)delay.TotalMilliseconds);
-        _timer.Start();
+        _timer.Start(delay < _shortest ? _shortest : delay, oneShot: true);
     }
 
     public void Stop() {
@@ -60,17 +63,36 @@ internal sealed class UiDebounceTimer: IDebounceTimer {
     }
 
     public void Dispose() {
-        _timer.Tick -= OnTick;
         _timer.Dispose();
         _callback = null;
     }
 
-    private void OnTick(object? sender, EventArgs e) {
-        _timer.Stop();
+    private void OnTick(object? sender, TimerEventArgs e) {
         var callback = _callback;
         _callback = null;
         callback?.Invoke();
     }
+}
+
+/// <summary>
+/// Brings the events of a <see cref="FileSystemWatcher"/>, which come on threads of their own, to
+/// the UI thread. An event that comes once the application has ended is dropped.
+/// </summary>
+internal sealed class UiThreadInvoker: ISynchronizeInvoke {
+    public bool InvokeRequired => !Application.IsGuiThread;
+
+    public IAsyncResult BeginInvoke(Delegate method, object?[]? args) {
+        ArgumentNullException.ThrowIfNull(method);
+        Application.TryPost(() => method.DynamicInvoke(args));
+
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Not supported: <see cref="FileSystemWatcher"/> never asks for a result.</summary>
+    public object? EndInvoke(IAsyncResult result) => throw new NotSupportedException();
+
+    /// <inheritdoc cref="EndInvoke"/>
+    public object? Invoke(Delegate method, object?[]? args) => throw new NotSupportedException();
 }
 
 /// <summary>
@@ -183,7 +205,8 @@ internal sealed class FileWatcher: IDisposable {
     /// <summary>
     /// Starts watching the file's folder, and the folder of the file a symbolic link leads to
     /// when that is another one. The file system's events are marshaled through
-    /// <paramref name="synchronizingObject"/> (the window), so everything runs on the UI thread.
+    /// <paramref name="synchronizingObject"/> (<see cref="UiThreadInvoker"/>), so everything runs on
+    /// the UI thread.
     /// When <see cref="Polling"/>, polling starts as well, whether or not the folder can be watched.
     /// </summary>
     /// <returns>

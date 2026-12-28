@@ -114,18 +114,22 @@ Name: "de"; MessagesFile: "compiler:Languages\German.isl,Languages\Custom.de.isl
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
+[InstallDelete]
+; Versions up to 1.2 kept the compiled translations in a folder; plancake.exe carries them now.
+Type: filesandordirs; Name: "{app}\locale"
+
 [Files]
 ; The same set Build-Installer.ps1 puts in the portable zip ($ShippedItems there). The single-file
-; publish leaves these beside the exe: WebView2Loader.dll (the native loader, which a single-file
-; bundle cannot hold), the page WebView2 shows, the user manual, the compiled catalogs, and
+; publish leaves these beside the exe: wxkitnative.dll (wxWidgets) and WebView2Loader.dll (the
+; WebView2 loader), native libraries both, the page WebView2 shows, the user manual, and
 ; PlanCake's license and the third-party notices (Help > About > Licenses opens them).
 Source: "{#SourcePath}\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourcePath}\wxkitnative.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}\WebView2Loader.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourcePath}\web\*"; DestDir: "{app}\web"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#SourcePath}\help\*"; DestDir: "{app}\help"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#SourcePath}\locale\*.mo"; DestDir: "{app}\locale"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Comment: "{cm:AppDescription}"
@@ -250,8 +254,8 @@ begin
   // Force x64 dependencies since PlanCake is 64-bit only
   Dependency_ForceX86 := False;
 
-  // The .NET 10 Desktop Runtime, and the WebView2 Runtime that shows the documents
-  Dependency_AddDotNet100Desktop;
+  // The .NET 10 Runtime, and the WebView2 Runtime that shows the documents
+  Dependency_AddDotNet100;
   Dependency_AddWebView2;
 
   Result := True;

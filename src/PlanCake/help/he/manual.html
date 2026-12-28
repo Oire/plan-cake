@@ -363,7 +363,7 @@ footer {
 <p>PlanCake מגיע בשתי צורות: תוכנת התקנה, שמסדרת הכול בשבילכם, וגרסה ניידת, שרצה מכל תיקייה, כולל דיסק USB. שתיהן פועלות באותו אופן ברגע שהן רצות; הן נבדלות רק במקום שבו PlanCake שומר את ההגדרות שלו. הורידו את אחת מהן מ<a href="https://plan-cake.oire.dev">אתר PlanCake</a>.</p>
 
 <h3 id="installer">באמצעות תוכנת ההתקנה</h3>
-<p>הריצו את תוכנת ההתקנה ועקבו אחר השלבים שלה. מלבד PlanCake עצמו, היא דואגת גם למה ש-PlanCake זקוק לו כדי לפעול: היא מתקינה את .NET 10 Desktop Runtime ואת Microsoft Edge WebView2 Runtime אם המחשב שלכם עדיין לא כולל אותם. היא גם מוסיפה את PlanCake ל-PATH שלכם, כך שהפקודה <code dir="ltr">plancake</code> פועלת בכל חלון PowerShell או שורת הפקודה חדש.</p>
+<p>הריצו את תוכנת ההתקנה ועקבו אחר השלבים שלה. מלבד PlanCake עצמו, היא דואגת גם למה ש-PlanCake זקוק לו כדי לפעול: היא מתקינה את .NET 10 Runtime ואת Microsoft Edge WebView2 Runtime אם המחשב שלכם עדיין לא כולל אותם. היא גם מוסיפה את PlanCake ל-PATH שלכם, כך שהפקודה <code dir="ltr">plancake</code> פועלת בכל חלון PowerShell או שורת הפקודה חדש.</p>
 <p>ההגדרות שלכם נשמרות ב-<code dir="ltr">%APPDATA%\Oire\PlanCake</code>.</p>
 <p>תוכנת ההתקנה מוסיפה את PlanCake לתפריט התחל, יחד עם קיצור דרך למדריך הזה בשפה שבחרתם לתוכנת ההתקנה.</p>
 <p>תוכנת ההתקנה גם הופכת את PlanCake לאחת התוכנות שיכולות לפתוח קובצי Markdown (<code dir="ltr">.md</code> ו-<code dir="ltr">.markdown</code>), כך שהוא מופיע ב<strong>פתח באמצעות</strong> בסייר הקבצים ובעמוד <strong>אפליקציות ברירת מחדל</strong> בהגדרות Windows. היא אינה משנה את התוכנה שפותחת אותם: Windows משאיר את הבחירה הזו בידיכם. כדי ש-PlanCake יפתח קובצי Markdown בלחיצה כפולה, בחרו בו בעמוד הזה, או השתמשו בכפתור שבלשונית <strong>מתקדם</strong> ב<a href="#settings-advanced">הגדרות</a>.</p>
@@ -371,7 +371,7 @@ footer {
 
 <h3 id="portable">הגרסה הניידת</h3>
 <p>חלצו את קובץ ה-zip לכל תיקייה שתרצו והריצו משם את <code dir="ltr">plancake.exe</code>. קובץ ה-zip כולל תיקייה ריקה בשם <code dir="ltr">userdata</code> לצד <code dir="ltr">plancake.exe</code>; כל עוד תיקייה זו קיימת, PlanCake שומר את ההגדרות שלו בתוכה ואינו כותב דבר לפרופיל המשתמש שלכם. מחקו או שנו את שם התיקייה <code dir="ltr">userdata</code>, ו-PlanCake יחזור להשתמש ב-<code dir="ltr">%APPDATA%\Oire\PlanCake</code>.</p>
-<p>הגרסה הניידת אינה מתקינה דבר, כך שהמחשב שלכם צריך כבר להכיל את <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 Desktop Runtime</a> ואת <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 Runtime</a>. Windows 11 מגיע עם WebView2 מובנה; אם הוא חסר, PlanCake יגיד לכם זאת עם ההפעלה ויציע לפתוח את עמוד ההורדה.</p>
+<p>הגרסה הניידת אינה מתקינה דבר, כך שהמחשב שלכם צריך כבר להכיל את <a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10 Runtime</a> ואת <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 Runtime</a>. Windows 11 מגיע עם WebView2 מובנה; אם הוא חסר, PlanCake יגיד לכם זאת עם ההפעלה ויציע לפתוח את עמוד ההורדה.</p>
 <p>כדי להשתמש בפקודה <code dir="ltr">plancake</code> עם הגרסה הניידת, הקלידו את הנתיב המלא שלה או הוסיפו את התיקייה שלה ל-PATH בעצמכם.</p>
 <p>הגרסה הניידת אינה רושמת דבר ב-Windows, ולכן היא אינה מופיעה ב<strong>פתח באמצעות</strong>: כדי לפתוח בה קובץ Markdown מסייר הקבצים, בחרו <strong>פתח באמצעות</strong>, אחר כך <strong>בחר אפליקציה אחרת</strong>, וחפשו את <code dir="ltr">plancake.exe</code> בתיקייה שלה.</p>
 

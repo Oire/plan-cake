@@ -4,79 +4,71 @@ PlanCake reads Markdown files (above all long implementation plans) as rendered 
 WebView2 and writes the user's notes on them straight into the `.md` file. It runs as a window,
 or headless with a subcommand (`list`, `check`, `clear`, `export`). .NET 10, Windows x64 only.
 
-The repository was created from Oire's `winforms-template`; the conventions below come from it
-and stay binding. The implementation plan is `docs/plans/completed/001-plan-cake-v1.md`.
+The repository was created from Oire's `winforms-template`, and its conventions below stay binding;
+the interface has since moved from Windows Forms to
+[WxKit](https://github.com/trypsynth/wxkit), .NET bindings to wxWidgets. The completed plan and
+`docs/jaws-spike.md` describe the Windows Forms version. The implementation plan is `docs/plans/completed/001-plan-cake-v1.md`.
 
 ## Accessibility is load-bearing
 
 The primary maintainer is blind and uses JAWS. This is not a "nice to have" — it drives UI
 decisions.
 
-- **Layouts:** use `TableLayoutPanel` for form structure, not absolute positioning or
-  `FlowLayoutPanel`.
-- **Labels:** use real `Label` controls with their `Text` property. **Do not** rely on
-  `AccessibleDescription` / `AccessibleName` as a substitute — screen readers associate a
-  label with a control best through a visible `Label` next to it. The one exception is
-  `NativeListView`: screen readers do not read a preceding label for a list view, so it is
-  named through its own `AccessibleName` (the library's documented way; set it through a
-  `NativeListView`-typed reference, and again after anything that walks `Controls`). Keep the
-  visible label as well. The system proxy of a list view ignores the window text that
-  property sets, so PlanCake also names the list window through MSAA annotation
-  (`Utils/WindowAccessibleName.cs`); without it JAWS announces no name.
+- **Layouts:** use sizers (`BoxSizer`, `GridBagSizer`), not absolute positioning, with every length
+  through `FromDip`. A dialog's button row comes from `DialogButtons.LayOut`.
+- **Labels:** use a real `StaticText`, made right before the control it names: the order controls
+  are made in is both the tab order and what a screen reader goes by to associate a label. The one
+  exception is `ListCtrl`: screen readers do not read a preceding label for a list view, so it is
+  also named with `SetAccessibleName`. Keep the visible label as well.
+- **User text in a label** goes through `LabelText`, not the constructor or `Label`, which take `&`
+  for a mnemonic.
 - **Keyboard alternatives:** every mouse interaction (drag, hover, context menu) must have a
   keyboard equivalent. No exceptions.
-- **Confirmations close with Escape, meaning No.** A Yes/No `MessageBox` has no cancel, so
+- **Confirmations close with Escape, meaning No.** A Yes/No message dialog has no cancel, so
   Escape and the close button do nothing there: ask every yes-or-no question through
-  `DialogHelper.Confirm` (a task dialog with Yes, No and `AllowCancel`), never
-  `MessageBoxButtons.YesNo`.
-- **Native controls:** prefer `Oire.WinForms.NativeControls` over the stock WinForms
-  owner-drawn equivalents where it offers one — the native peers are what screen readers
-  actually understand.
+  `DialogHelper.Confirm` (an OK and Cancel dialog whose buttons say Yes and No), never
+  `MessageDialogStyle.YesNo`.
+- **Native controls:** use WxKit's wrappers of native Windows controls, not its generic,
+  self-drawn ones: the native peers are what screen readers actually understand.
 - **Test with a screen reader** before declaring any UI task done.
 
-## Localization — GetText.NET, not .resx
+## Localization — gettext, not .resx
 
-`.po` / `.mo` catalogs live in `src/PlanCake/locale/`. **`.resx` files are forbidden**
-— if the WinForms designer generates one, delete it.
+`.po` catalogs live in `src/PlanCake/locale/`. **`.resx` files are forbidden.**
 
-- **`Localizer.Localize(this, Localization.Catalog)`** in a form's constructor — walks the
-  control tree and translates designer-set text.
-- **`_("literal")`** for strings built at run time. Import via
+- **`_("literal")`** around every user-visible string. Import via
   `using static Oire.PlanCake.Utils.Localization;`. Plurals `_n`, context `_p`,
   both `_pn`.
-- **`.mo` files are build output and are gitignored.** CI compiles them from the `.po`
-  sources with `Compile-Translations.ps1 -Strict` before `dotnet build`. Skip that and the
-  `locale\**\*.mo` copy glob has nothing to copy, and the app silently falls back to English.
-- **No fuzzy entries** — `-Strict` fails the build on them, because `msgfmt` leaves a fuzzy
-  entry out of the `.mo` and the app then shows English while looking translated.
+- **The build compiles the catalogs** (the `WxKitCatalog` items of the `.csproj`) with gettext's
+  `msgfmt`, which must be on the `PATH`, and embeds them in the assembly, with wxWidgets' own
+  catalogs for its stock texts. `Localization` loads them from there.
+- **`Localization.SetLanguage` runs on the UI thread**, or before there is one: WxKit throws on any
+  other. Looking a string up is safe on every thread.
+- **No fuzzy entries** — a test fails on them, because `msgfmt` leaves a fuzzy entry out of the
+  compiled catalog and the app then shows English while looking translated.
 - **Menu mnemonics must be unique per menu level in every catalog.** A duplicate `&` letter
-  within one menu throws at startup, on that locale only.
+  makes the key cycle between two items instead of acting, on that locale only.
 - **Two languages, never derived from each other.** The *interface language* (menus, dialogs,
   the page's chrome and announcements) and the *document language* (the `lang` of the rendered
   plan, which picks the screen reader's voice, and a hint for legacy encodings) are separate
   settings with separate View menus. An English plan is read with the English voice whatever
   the interface language is.
 - **Adding a language** touches more than the catalog, and each piece is easy to forget:
-  `locale/<code>/PlanCake.po` (the interface list is built from the `locale\<code>\` folders
-  holding a `.mo`, so the settings picker and View → Interface language follow by themselves);
-  `<SatelliteResourceLanguages>` in the `.csproj`; `LanguageList.SupportedCodes` (the document
+  `locale/<code>/PlanCake.po` and its `WxKitCatalog` item in the `.csproj` (the interface list is
+  built from the embedded catalogs, so the settings picker and View → Interface language follow
+  by themselves); `<SatelliteResourceLanguages>` in the `.csproj`; `LanguageList.SupportedCodes` (the document
   languages and the menu order) and `LegacyEncoding.CodePageOf` (its legacy code page); the
   manual, `help/<code>/manual.html`, with a glossary in `help/glossaries/`; and the installer,
   `installer/Languages/Custom.<code>.isl` plus a `[Languages]` line in `plancake.iss`. The new
   `.isl` needs every key of `Custom.en.isl` and a UTF-8 BOM, which `InstallerTests` checks.
 
-- **A new dialog:** set its title in the constructor right after `Localizer.Localize`
-  (`Text = _("…");`), because the extractor misses a designer `Text =` on the form itself; call
-  `TextDirection.Apply(this)`; send every message box through `DialogHelper`; and add the form
-  to the lists in `MnemonicTests` and `TextDirectionTests` (both fail until you do: each checks
-  that its list covers every `Form` type).
+- **A new dialog:** a `Dialog` whose constructor takes the parent, passes `_("…")` for the title to
+  the base, calls `TextDirection.Apply(this)` first (what is made in a window takes its direction
+  then), and lays itself out with `DialogButtons.LayOut`. Send every message box through
+  `DialogHelper`, and add the dialog to `AllWindows` in the tests (`MnemonicTests` and
+  `TextDirectionTests` fail until you do: each checks that the list covers every window type).
 - **Ukrainian says «папка», never «тека»**, as Ukrainian Windows does, in the catalog, the manual
   and the installer alike (`help/glossaries/uk.json` has the term).
-- **A label that wraps is a `Ui/WrappingLabel`.** With the system code page set to UTF-8 (the
-  "Beta: Use Unicode UTF-8 for worldwide language support" option), Windows text drawing takes
-  every letter outside ASCII for a double-byte character and breaks a line between any two of
-  them, so a stock `Label` splits Russian, Ukrainian and Hebrew words in the middle.
-  `WrappingLabel` measures and draws with `TextFormatFlags.NoFullWidthCharacterBreak`.
 - **Text from the document in a right-to-left interface** (an excerpt, a note) goes through
   `TextDirection.Embed`: text that starts left to right is wrapped in LEFT-TO-RIGHT EMBEDDING and
   POP DIRECTIONAL FORMATTING (U+202A … U+202C), so its punctuation stays where it was written.
@@ -91,11 +83,10 @@ decisions.
   hand. A change to a command, a key, a menu item or a setting updates all six manuals in the
   same change.
 
-- The catalog is `PlanCake.po` / `.mo`, named after `App.Name`; the executable is `plancake.exe`
-  (`AssemblyName`). The gettext scripts read `App.Name` from `Utils/Constants/App.cs`, not the
-  `AssemblyName`.
+- The catalog is `PlanCake.po`, named after `App.Name` (`WxKitTranslationDomain` in the `.csproj`);
+  the executable is `plancake.exe` (`AssemblyName`).
 
-See `src/PlanCake/locale/README.md` for the script workflow.
+See `src/PlanCake/locale/README.md` for extracting and merging strings.
 
 ## Versioning
 
@@ -139,13 +130,13 @@ src/PlanCake/          -- namespace Oire.PlanCake, builds plancake.exe
 ├── Rendering/   -- Markdig to HTML with source line ranges, notes placed after their blocks
 ├── Ui/          -- MainWindow, DocumentView (WebView2), the host command table, dialogs
 ├── Cli/         -- the headless subcommands and the console they write to
-├── Services/    -- update checks (NetSparkle), downloading a Markdown file from a link
+├── Services/    -- update checks (NetSparkle) and their windows, downloading a Markdown file from a link
 ├── Utils/       -- Config, Localization, single instance, file watching, status announcer
 │   ├── Constants/  -- App, Logging, ExitCode
 │   └── Enums/      -- setting values
 ├── web/         -- the page WebView2 shows: index.html, app.js, morph.js, blocks.js, app.css
 ├── help/        -- the user manual, help/<code>/manual.html, and its translation glossaries
-└── locale/      -- .po catalogs and gettext scripts
+└── locale/      -- .po catalogs and their template
 tests/PlanCake.Tests/  -- namespace Oire.PlanCake.Tests
 installer/       -- Inno Setup script, Build-Installer.ps1
 changelogs/      -- release notes per version, for the appcast
@@ -156,9 +147,8 @@ PlanCake.slnx
 Do not split into more projects for organization's sake. Something genuinely shared across
 applications belongs in a NuGet package instead.
 
-`Utils/Constants/App.cs` is named `App`, not `Application`, on purpose: with implicit usings
-and `UseWindowsForms`, an `Application` class in that namespace shadows
-`System.Windows.Forms.Application` in every file that imports it.
+`Utils/Constants/App.cs` is named `App`, not `Application`, on purpose: an `Application` class in
+that namespace would shadow `WxKit.Application` in every file that imports it.
 
 ## Architecture
 
@@ -185,8 +175,9 @@ map.
   `PositionRestorer` picks the block to return to after a re-render.
 - **Ui/** holds `MainWindow` (the menu, the notes list, every note action; a partial class split
   by subject into `MainWindow.Menu.cs`, `.Keys.cs`, `.Page.cs`, `.Notes.cs`, `.NotesList.cs` and
-  so on), `DocumentView` (the WebView2 control and its lockdown; the navigation rule is
-  `NavigationGate`), `HostCommands` (the one table of commands and keys that the menu, both key
+  so on), `DocumentView` (a panel that hosts a `CoreWebView2Controller`, and its lockdown; the
+  navigation rule is `NavigationGate`), `MenuSpec` (a menu as data, which the tests read without a
+  window), `Keys` and `KeyData` (a key and its modifiers as one value), `HostCommands` (the one table of commands and keys that the menu, both key
   paths and the Keyboard shortcuts dialog all read), `PageMessages` (the page protocol's
   message shapes) and `PageMessageRouter` (what the window does about a page message: UI-free
   and tested, while `MainWindow` does the dialogs and menus).
@@ -250,23 +241,27 @@ acting on a block carries focus; the rest leave the reader where they are.
   Links in a plan go to the host (`openLink`, `LinkResolver`), so raw HTML in a plan can neither
   take the view away nor run script. Browser context menus, accelerator keys and the status bar
   are off; dev tools are on in Debug only.
+- **Its own controller, not a control.** PlanCake creates the `CoreWebView2Controller` itself in a
+  WxKit panel, and not WxKit's `WebView`, which does not report the browser's accelerator keys.
+  `DocumentView` therefore also sizes the browser with the panel, tells it when the window moves,
+  gives it the focus, and passes on Tab leaving the page (`TabbedOut`).
 - **Accelerator keys.** Keys pressed while the page has focus never pass through the host's
-  message loop, so the native menu bar's accelerators never see them. The WinForms control does
-  not call `ProcessCmdKey` either: it raises its own `KeyDown` (and `KeyUp`) from the browser's
-  `AcceleratorKeyPressed`, which `DocumentView.AcceleratorKeyDown` and `AcceleratorKeyUp` pass
-  on. `MainWindow` sends that path and `ProcessCmdKey` through `HostCommands`; a new shortcut
+  message loop, so neither the menu's shortcuts nor the window's `CharHook` see them. The browser
+  reports them (`AcceleratorKeyPressed`), which `DocumentView.AcceleratorKeyDown` and
+  `AcceleratorKeyUp` pass on. `MainWindow` sends that path and `CharHook` through `HostCommands`;
+  a new shortcut
   goes into that table, never into a key handler. For the same reason Windows never sees the
   keys that enter the menu bar from the page: what is not a host command goes through
   `MenuKeys` (pure, tested), and Alt+letter, Alt pressed and released alone, and F10 post
   `WM_SYSCOMMAND` / `SC_KEYMENU` to the form (the mnemonic's character on the focused window's
   keyboard layout, or 0). So a host command must never be Alt+letter, or it hides a menu
   (`MenuKeysTests` checks).
-- **`BeginInvoke` before any dialog, message box or menu** started from a WebView2 event
+- **`Defer` (or `Application.Post`) before any dialog, message box or menu** started from a WebView2 event
   (`WebMessageReceived`, `NavigationStarting`, …) or from a key WebView2 forwarded. A nested
   message loop inside those handlers re-enters WebView2.
 - **Two different things named WebView2.** `WebView2Loader.dll` is a small native DLL from the
-  NuGet package: the single-file publish leaves it next to the exe, and the installer and the
-  portable zip ship it. The WebView2 *Runtime* (the Edge engine) is never presumed present: the
+  NuGet package: the single-file publish leaves it next to the exe, as it does `wxkitnative.dll`
+  (wxWidgets), and the installer and the portable zip ship both. The WebView2 *Runtime* (the Edge engine) is never presumed present: the
   installer installs it when missing, and `Program` checks for it at startup and offers the
   download page (`ExitCode.Error` without it).
 
@@ -380,7 +375,8 @@ says why; Help → Check for updates says so too. Every window is a process: onl
 still open does the startup and background checks (the named `Local\` mutex
 `UpdateService.BackgroundChecksName`), so five open plans do not offer one update five times.
 Help → Check for updates works in every window. The service returns an `UpdateCheckOutcome`
-and `MainWindow` announces it; the service itself shows nothing but NetSparkle's update window.
+and `MainWindow` announces it; the service itself shows nothing but the update windows, which
+`Services/UpdateWindows.cs` gives NetSparkle (`UpdateAvailableDialog`, `DownloadProgressDialog`).
 
 The key pair lives in `keys/` at the repository root, which is gitignored: **never commit
 `keys/NetSparkle_Ed25519.priv`**. To make it (once, or when forking):
@@ -395,8 +391,7 @@ then paste the contents of `keys/NetSparkle_Ed25519.pub` into `App.UpdatePublicK
 ## Installer and releases
 
 `installer/Build-Installer.ps1` (or `build-installer.bat`, which also opens the output folder)
-compiles the translations with `-Strict`, publishes to `src/PlanCake/bin/x64/Release/publish`,
-compiles `installer/plancake.iss` with Inno Setup 6, and writes to `installer/Output/`
+publishes to `src/PlanCake/bin/x64/Release/publish`, compiles `installer/plancake.iss` with Inno Setup 6, and writes to `installer/Output/`
 (gitignored) the installer `plancake-v<VERSION>-setup.exe` and the portable
 `plancake-v<VERSION>-portable.zip`, where `<VERSION>` is the four-part file version.
 `-Appcast` adds `appcast.xml` and its signature, signed with the key in `keys/` (it needs
@@ -411,8 +406,8 @@ The script refuses a working tree with uncommitted or untracked files (`git stat
 `-AllowDirty` overrides that for a trial build that is never released. With `-Appcast` or
 `-Deploy` it warns when HEAD does not carry the tag `v<VERSION>` of the build.
 
-What ships is the same in both: `plancake.exe`, `WebView2Loader.dll`, `web\`, `help\`,
-`locale\**\*.mo`, `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt` (the last two copied next to the exe
+What ships is the same in both: `plancake.exe`, `wxkitnative.dll`, `WebView2Loader.dll`, `web\`,
+`help\`, `LICENSE.txt` and `THIRD-PARTY-NOTICES.txt` (the last two copied next to the exe
 by the `.csproj`, which ships the repository's `LICENSE` as `LICENSE.txt`; Help → About →
 Licenses opens them in Notepad). The publish folder holds more (the `.pdb`, WebView2's XML docs,
 a second `WebView2Loader.dll` under `runtimes\`), so a new file beside the exe must be added to
@@ -421,7 +416,7 @@ puts `{app}` on the machine `PATH` and takes it off on uninstall, adds a Start m
 (`help\{language}\manual.html`), skips the Ready to Install page (`DisableReadyPage`; the
 Select Additional Tasks page, always shown for the desktop icon task, is the last one, and
 `CurPageChanged` makes its button say Install), and installs the .NET 10
-Desktop Runtime and the WebView2 Runtime when missing (`CodeDependencies.iss`, from
+Runtime and the WebView2 Runtime when missing (`CodeDependencies.iss`, from
 InnoDependencyInstaller). The `AppId` in `plancake.iss` is permanent: Windows and winget know
 PlanCake by it. The `.iss` and `.isl` files are UTF-8 with a BOM, which Inno Setup needs to
 read them as UTF-8.
@@ -498,7 +493,7 @@ user's folders stay. Inno Setup cannot reach the original user at uninstall time
 manuals' Uninstalling section.
 
 `THIRD-PARTY-NOTICES.txt` (repository root) holds the license of every package bundled into
-`plancake.exe` and `WebView2Loader.dll`, with the full text where the license asks for it (the
+`plancake.exe`, `wxkitnative.dll` (wxWidgets and the libraries it builds in) and `WebView2Loader.dll`, with the full text where the license asks for it (the
 MPL 1.1 of UTF.Unknown with its source-availability notice, the BSD texts, Apache 2.0 once at
 the end). `ThirdPartyNoticesTests` walks `plancake.deps.json` and fails when a runtime package
 is not named in it. When a package is added, add its section by hand: the license file in
@@ -536,7 +531,7 @@ update carries it over too.
 From start to finish, by hand on the maintainer's machine (CI never builds a release):
 
 1. On `master`, with every change for the release merged: run
-   `src/PlanCake/locale/scripts/Extract-Strings.ps1` and `Update-Translations.ps1`, translate
+   `dotnet build src/PlanCake/PlanCake.csproj -t:WxKitUpdateCatalogs`, translate
    anything new in all five catalogs (no fuzzy entries), and check that the six manuals match
    the UI. Write `changelogs/<X.Y.Z>.md` (the update window's notes) and move the
    `[Unreleased]` entries of `CHANGELOG.md` under the version. Commit: the tree must be clean.
@@ -561,10 +556,9 @@ From start to finish, by hand on the maintainer's machine (CI never builds a rel
 
 `Program.Main` returns an `ExitCode` and installs handlers for `AppDomain.UnhandledException`
 and `TaskScheduler.UnobservedTaskException` — without them, an exception on a background
-thread kills the process with nothing in the log. For the window it also subscribes
-`Application.ThreadException` (with `UnhandledExceptionMode.CatchException`): WinForms catches
-an exception from the message loop itself (an `async void` handler, a `BeginInvoke` callback),
-and without a handler shows its own dialog and logs nothing. The handler logs it and asks
+thread kills the process with nothing in the log. For the window it also handles
+`Application.UnhandledException`, WxKit's event for an exception from an event handler, an
+`async void` one included, or from a posted action. The handler logs it and asks
 whether to keep PlanCake open.
 
 Utility classes log and degrade; they do not show dialogs and do not call `Application.Exit`.
@@ -579,22 +573,24 @@ touch `Config` or `Localization` must not run in parallel across classes.
 
 - A test class that changes `Config` or the interface language, or asserts on text from `_()`,
   goes in `[Collection(LocalizationCollection.Name)]`, which runs alone.
-- A test that builds a form or control wraps it in `Sta.Run(...)`; forms are built and
-  disposed, never shown.
+- A test that makes a window wraps it in `Gui.Run(...)`, which runs a wxWidgets application on the
+  one GUI thread for as long as the test code takes; windows are made and destroyed, never shown.
+  The test host has no manifest, so `VisualStyles` gives that thread the one of `plancake.exe`;
+  without it wxWidgets shows a warning box at every start.
 - `web/morph.js` and `web/blocks.js` expose pure functions that `MorphPlanTests` and
   `BlockPickTests` run in Jint, so the page needs no JS toolchain.
-- `DocumentViewLockdownTests` (trait `Category=WebView2`) runs a real WebView2 in a form that is
+- `DocumentViewLockdownTests` (trait `Category=WebView2`) runs a real WebView2 in a window that is
   never shown and checks that a plan's raw HTML posts nothing and navigates nowhere. It is
   skipped without the WebView2 Runtime; `--filter "Category!=WebView2"` leaves it out.
 - Coverage is local and on demand, never run in CI: `dotnet test --collect:"XPlat Code Coverage"`
   writes a Cobertura report under `TestResults\`. Coverlet needs the app's Debug PDB to stay `portable` and the test project's
-  `PreserveCompilationContext`, without which it cannot resolve the WinForms and WebView2
+  `PreserveCompilationContext`, without which it cannot resolve the WxKit and WebView2
   references and instruments nothing.
 - `ManualParityTests` keeps the six manuals in step (see Localization), and
   `ThirdPartyNoticesTests` keeps `THIRD-PARTY-NOTICES.txt` in step with the packages (see
   Installer and releases).
-- CI (`.github/workflows/dotnet.yml`) compiles the translations, checks the format, builds and
-  tests, with a 20-minute limit.
+- CI (`.github/workflows/dotnet.yml`) checks the format, builds (which compiles the translations)
+  and tests, with a 20-minute limit.
 - While a PlanCake window is open, `bin\Debug\plancake.exe` is locked: build and test with
   `dotnet build --artifacts-path <temp dir>` (and the same for `dotnet test`) rather than
   closing the user's window.

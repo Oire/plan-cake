@@ -1,36 +1,35 @@
+using WxKit;
+
 namespace Oire.PlanCake.Utils;
 
 /// <summary>
-/// Right-to-left support for the UI. Hebrew needs the whole window mirrored, and WinForms
-/// never derives that from the culture on its own — every form asks for it explicitly.
+/// Right-to-left support for the UI. Hebrew needs the whole window mirrored, which a window takes
+/// from its layout direction; what is made inside it follows.
 /// </summary>
 internal static class TextDirection {
     /// <summary>True when the active UI language is written right to left.</summary>
     public static bool IsRightToLeft => Localization.GetCurrentCulture().TextInfo.IsRightToLeft;
 
     /// <summary>
-    /// Mirrors <paramref name="form"/> to match the active language, and un-mirrors it when the
-    /// user switches back to a left-to-right one. Call it right after <c>Localizer.Localize</c>.
-    /// <see cref="Control.RightToLeft"/> is ambient and reaches every child on its own, but
-    /// <c>RightToLeftLayout</c> is not inherited, so the controls that carry their own copy of it
-    /// are walked here.
+    /// Mirrors <paramref name="window"/> to match the active language, or leaves it left to right.
+    /// Call it first thing in a window's constructor: its contents take their direction from it as
+    /// they are made.
     /// </summary>
-    public static void Apply(Form form) {
-        var rightToLeft = IsRightToLeft;
-        form.RightToLeft = rightToLeft ? RightToLeft.Yes : RightToLeft.No;
-        ApplyLayout(form, rightToLeft);
+    public static void Apply(TopLevelWindow window) {
+        ArgumentNullException.ThrowIfNull(window);
+        window.LayoutDirection = IsRightToLeft ? LayoutDirection.RightToLeft : LayoutDirection.LeftToRight;
     }
 
     /// <summary>
     /// Keeps <paramref name="controls"/> left to right in a mirrored window. For boxes that hold
     /// code or a link (the note markers, a URL): read right to left, <c>[/usernote]</c> showed as
-    /// <c>[usernote/]</c>. Call it after <see cref="Apply"/>.
+    /// <c>[usernote/]</c>.
     /// </summary>
     public static void KeepLeftToRight(params Control[] controls) {
         ArgumentNullException.ThrowIfNull(controls);
 
         foreach (var control in controls) {
-            control.RightToLeft = RightToLeft.No;
+            control.LayoutDirection = LayoutDirection.LeftToRight;
         }
     }
 
@@ -75,25 +74,4 @@ internal static class TextDirection {
     /// <summary>A letter of Hebrew, Arabic, Syriac, Thaana, N'Ko and the other right-to-left blocks.</summary>
     private static bool IsRightToLeftLetter(char letter) =>
         letter is (>= '\u0590' and <= '\u08FF') or (>= '\uFB1D' and <= '\uFDFF') or (>= '\uFE70' and <= '\uFEFF');
-
-    private static void ApplyLayout(Control control, bool rightToLeft) {
-        switch (control) {
-            case Form form:
-                form.RightToLeftLayout = rightToLeft;
-                break;
-            case ListView listView:
-                listView.RightToLeftLayout = rightToLeft;
-                break;
-            case TabControl tabControl:
-                tabControl.RightToLeftLayout = rightToLeft;
-                break;
-            case ProgressBar progressBar:
-                progressBar.RightToLeftLayout = rightToLeft;
-                break;
-        }
-
-        foreach (Control child in control.Controls) {
-            ApplyLayout(child, rightToLeft);
-        }
-    }
 }

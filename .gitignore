@@ -424,7 +424,7 @@ FodyWeavers.xsd
 .claude/exec-plan/progress/
 .claude/exec-plan/codex-prompt.txt
 
-# Compiled gettext catalogs are build output: CI compiles them from the .po sources.
+# Compiled gettext catalogs are build output: the build compiles them from the .po sources.
 *.mo
 
 # msgmerge backups

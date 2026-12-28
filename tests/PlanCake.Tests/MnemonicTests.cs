@@ -1,17 +1,15 @@
 using AwesomeAssertions;
 using Oire.PlanCake.Ui;
 using Oire.PlanCake.Utils;
-using Oire.PlanCake.Utils.Enums;
-using Oire.WinForms.NativeControls;
+using WxKit;
 using Xunit;
 
 namespace Oire.PlanCake.Tests;
 
 /// <summary>
 /// Mnemonics are unique on every menu level (submenus and context menus included) and in every
-/// dialog, in English and in every shipped catalog. A duplicate in a menu throws when the menu is
-/// built, on that language only; one in a dialog makes Alt+letter cycle between two controls
-/// instead of acting. These tests stand in for running the application once in each language.
+/// dialog, in English and in every shipped catalog. A duplicate makes the letter cycle between two
+/// items or controls instead of acting, on that language only. These tests stand in for running the application once in each language.
 /// </summary>
 [Collection(LocalizationCollection.Name)]
 public class MnemonicTests: IDisposable {
@@ -29,13 +27,12 @@ public class MnemonicTests: IDisposable {
     public void MenuBar_HasUniqueMnemonicsOnEveryLevel(string language) {
         UseLanguage(language);
 
-        Sta.Run(() => {
-            using var window = new MainWindow();
-            var spec = window.BuildMenuSpec();
+        Gui.Run(() => Gui.ForEach([new MainWindow()], window => {
+            var spec = ((MainWindow)window).BuildMenuSpec();
 
-            FluentActions.Invoking(() => MenuSpecValidator.Validate(spec)).Should().NotThrow();
+            Mnemonics.Clashes(spec).Should().BeEmpty();
             ItemsWithoutMnemonic(spec.Items).Should().BeEmpty("every menu and command is reached by a letter");
-        });
+        }));
     }
 
     [Theory]
@@ -49,7 +46,7 @@ public class MnemonicTests: IDisposable {
         block.Items.Should().HaveCount(4);
 
         foreach (var spec in new[] { block, list }) {
-            FluentActions.Invoking(() => MenuSpecValidator.Validate(spec)).Should().NotThrow();
+            Mnemonics.Clashes(spec).Should().BeEmpty();
             ItemsWithoutMnemonic(spec.Items).Should().BeEmpty();
         }
     }
@@ -59,21 +56,10 @@ public class MnemonicTests: IDisposable {
     public void Forms_HaveUniqueMnemonics(string language) {
         UseLanguage(language);
 
-        Sta.Run(() => {
-            foreach (var dialog in Forms()) {
-                using (dialog) {
-                    var duplicates = AllControls(dialog)
-                        .Where(TakesMnemonic)
-                        .Select(control => (control.Text, Mnemonic: MenuTextFormatter.ExtractMnemonic(control.Text)))
-                        .Where(entry => entry.Mnemonic is not null)
-                        .GroupBy(entry => entry.Mnemonic)
-                        .Where(group => group.Count() > 1)
-                        .Select(group => String.Join(" / ", group.Select(entry => entry.Text)));
-
-                    duplicates.Should().BeEmpty("{0} in {1} needs a letter of its own for each control", dialog.GetType().Name, language);
-                }
-            }
-        });
+        Gui.Run(() => Gui.ForEach(AllWindows.Create(), dialog =>
+            Mnemonics.Clashes(Gui.Descendants(dialog).OfType<Control>().Where(TakesMnemonic).Select(control => control.Label))
+                .Should().BeEmpty("{0} in {1} needs a letter of its own for each control", dialog.GetType().Name, language)
+        ));
     }
 
     [Theory]
@@ -81,36 +67,22 @@ public class MnemonicTests: IDisposable {
     public void Forms_GiveEveryButtonAndCheckBoxAMnemonic(string language) {
         UseLanguage(language);
 
-        Sta.Run(() => {
-            foreach (var dialog in Forms()) {
-                using (dialog) {
-                    AllControls(dialog)
-                        .OfType<ButtonBase>()
-                        .Where(button => !button.UseMnemonic || MenuTextFormatter.ExtractMnemonic(button.Text) is null)
-                        .Select(button => button.Text)
-                        .Should().BeEmpty("every button of {0} in {1} is reached by Alt and a letter", dialog.GetType().Name, language);
-                }
-            }
-        });
+        Gui.Run(() => Gui.ForEach(AllWindows.Create(), dialog =>
+            Gui.Descendants(dialog)
+                .Where(control => control is Button or CheckBox)
+                .Select(button => button.Label)
+                .Where(label => Mnemonics.Of(label) is null)
+                .Should().BeEmpty("every button of {0} in {1} is reached by Alt and a letter", dialog.GetType().Name, language)
+        ));
     }
 
     [Fact]
-    public void Forms_CoverEveryFormOfTheApplication() {
+    public void Forms_CoverEveryFormOfTheApplication() => Gui.Run(() => {
         var built = new List<Type>();
+        Gui.ForEach(AllWindows.Create(), window => built.Add(window.GetType()));
 
-        Sta.Run(() => {
-            foreach (var form in Forms()) {
-                using (form) {
-                    built.Add(form.GetType());
-                }
-            }
-        });
-
-        var forms = typeof(MainWindow).Assembly.GetTypes()
-            .Where(type => type.IsSubclassOf(typeof(Form)) && !type.IsAbstract);
-
-        built.Should().BeEquivalentTo(forms, "a new form must have its mnemonics checked in every catalog too");
-    }
+        built.Should().BeEquivalentTo(AllWindows.Types, "a new form must have its mnemonics checked in every catalog too");
+    });
 
     private static void Nothing() { }
 
@@ -118,40 +90,18 @@ public class MnemonicTests: IDisposable {
     private static void UseLanguage(string language) {
         Localization.SetLanguage(language);
         Localization.GetCurrentCulture().TwoLetterISOLanguageName.Should()
-            .Be(language, "the {0} catalog must be compiled into the output (Compile-Translations.ps1)", language);
+            .Be(language, "the {0} catalog must be embedded in the application", language);
     }
 
     /// <summary>
     /// Items a user cannot reach by a letter: every item but a separator and a language choice
     /// (language names carry no mnemonics, being written each in its own language).
     /// </summary>
-    private static IEnumerable<string> ItemsWithoutMnemonic(IReadOnlyList<NativeMenuItemSpec> items) =>
-        items.Where(item => !item.IsSeparator && item.RadioGroup is null && MenuTextFormatter.ExtractMnemonic(item.Text) is null)
-            .Select(item => item.Text)
-            .Concat(items.Where(item => item.Children is not null).SelectMany(item => ItemsWithoutMnemonic(item.Children!)));
-
-    /// <summary>
-    /// Every form PlanCake shows; <see cref="Forms_CoverEveryFormOfTheApplication"/> keeps the list
-    /// whole.
-    /// </summary>
-    private static List<Form> Forms() => [
-        new MainWindow(),
-        new NoteDialog(NoteDialogMode.Add, "Excerpt", String.Empty, _ => null, NoteEnterAction.Save),
-        new OpenLinkDialog(),
-        new OpeningDialog("plan.md", Task.CompletedTask),
-        new SettingsDialog(),
-        new AboutDialog(),
-        new ShortcutsDialog(ShortcutsDialog.BuildRows()),
-    ];
-
-    private static IEnumerable<Control> AllControls(Control parent) =>
-        parent.Controls.Cast<Control>().SelectMany(child => AllControls(child).Prepend(child));
+    private static IEnumerable<string> ItemsWithoutMnemonic(IReadOnlyList<MenuItemSpec> items) => items
+        .Where(item => item.Kind is MenuItemKind.Normal or MenuItemKind.Check && Mnemonics.Of(item.Text) is null)
+        .Select(item => item.Text)
+        .Concat(items.Where(item => item.Submenu is not null).SelectMany(item => ItemsWithoutMnemonic(item.Submenu!.Items)));
 
     /// <summary>Controls whose text is a caption with a mnemonic, not content the user typed.</summary>
-    private static bool TakesMnemonic(Control control) => control switch {
-        Label label => label.UseMnemonic,
-        ButtonBase button => button.UseMnemonic,
-        GroupBox => true,
-        _ => false,
-    };
+    private static bool TakesMnemonic(Control control) => control is StaticText or Button or CheckBox;
 }

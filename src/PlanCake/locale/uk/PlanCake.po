@@ -14,40 +14,122 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: GetText.NET Extractor\n"
 
-#: ..\..\Cli\CliRunner.cs:392
-msgid "--single-token and --close-marker cannot be used together."
-msgstr "--single-token і --close-marker не можна використовувати разом."
-
-#: ..\..\Ui\MainWindow.cs:339
+#: Cli/CliRunner.cs:59
 #, csharp-format
-msgid "{0} - {1}"
-msgstr "{0} - {1}"
+msgid "Unrecognized option: {0}"
+msgstr "Невідомий параметр: {0}"
 
-#: ..\..\Cli\CliRunner.cs:414 ..\..\Ui\MainWindow.Opening.cs:57
+#: Cli/CliRunner.cs:63
 #, csharp-format
-msgid "{0} is a folder, not a file."
-msgstr "{0} — це папка, а не файл."
+msgid "Unrecognized command: {0}. Did you mean {1}?"
+msgstr "Невідома команда: {0}. Можливо, ви мали на увазі {1}?"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:71
+#: Cli/CliRunner.cs:71
+msgid ""
+"PlanCake: read Markdown files comfortably and leave notes right where they "
+"belong. Without a command, \"plancake [file]\" opens the window, with the "
+"file if one is given."
+msgstr ""
+"PlanCake: зручне читання файлів Markdown і нотатки саме там, де вони "
+"потрібні. Без команди \"plancake [file]\" відкриває вікно — з файлом, якщо "
+"його вказано."
+
+#: Cli/CliRunner.cs:74
+msgid ""
+"Exit codes: 0 when the command succeeds, 1 on an error, 3 when \"check\" "
+"finds notes."
+msgstr ""
+"Коди виходу: 0, якщо команду виконано, 1 у разі помилки, 3, якщо «check» "
+"знаходить нотатки."
+
+#: Cli/CliRunner.cs:75
+msgid ""
+"The user manual describes every command: press F1 in the window, or open "
+"help\\<language>\\manual.html in the folder of plancake.exe."
+msgstr ""
+"Усі команди описано в посібнику користувача: натисніть F1 у вікні або "
+"відкрийте help\\<мова>\\manual.html у папці plancake.exe."
+
+#: Cli/CliRunner.cs:170 Program.cs:219 Ui/SettingsDialog.cs:278
 #, csharp-format
-msgid "{0} is back and was reloaded."
-msgstr "Файл {0} знову доступний і перезавантажений."
+msgid "Error: {0}"
+msgstr "Помилка: {0}"
 
-#: ..\..\Ui\MainWindow.Notes.cs:191
+#: Cli/CliRunner.cs:183
+msgid "The Markdown file to list the notes of"
+msgstr "Файл Markdown, нотатки якого треба вивести"
+
+#: Cli/CliRunner.cs:184
+msgid "Print the notes as JSON"
+msgstr "Вивести нотатки у форматі JSON"
+
+#: Cli/CliRunner.cs:186
+msgid "Write to this file (UTF-8 without BOM) instead of the standard output"
+msgstr "Записати в цей файл (UTF-8 без BOM) замість стандартного виводу"
+
+#: Cli/CliRunner.cs:189
+msgid "List the notes of a file with the blocks they follow"
+msgstr "Вивести нотатки файлу разом із блоками, після яких вони стоять"
+
+#: Cli/CliRunner.cs:203 Cli/CliRunner.cs:347
+#, csharp-format
+msgid "The output file cannot be the file itself: {0}"
+msgstr "Вихідний файл не може збігатися з початковим: {0}"
+
+#: Cli/CliRunner.cs:219
+msgid "The Markdown file to check for notes"
+msgstr "Файл Markdown, у якому треба перевірити нотатки"
+
+#: Cli/CliRunner.cs:221
+msgid "Print how many notes a file has; exit code 3 when it has any"
+msgstr "Вивести кількість нотаток у файлі; код виходу 3, якщо вони є"
+
+#: Cli/CliRunner.cs:236
+#, csharp-format
+msgid "{0} note"
+msgid_plural "{0} notes"
+msgstr[0] "{0} нотатка"
+msgstr[1] "{0} нотатки"
+msgstr[2] "{0} нотаток"
+
+#: Cli/CliRunner.cs:245
+msgid "The Markdown file to remove every note from"
+msgstr "Файл Markdown, з якого треба видалити всі нотатки"
+
+#: Cli/CliRunner.cs:247
+msgid ""
+"Convert a file that is not UTF-8 to UTF-8 (without BOM), whatever the "
+"settings say"
+msgstr ""
+"Перетворити файл не в UTF-8 на UTF-8 (без BOM), хоч би що було вказано в "
+"налаштуваннях"
+
+#: Cli/CliRunner.cs:250
+msgid "Remove every note from a file"
+msgstr "Видалити всі нотатки з файлу"
+
+#: Cli/CliRunner.cs:263 Ui/MainWindow.Opening.cs:255
+#, csharp-format
+msgid "The file was converted from {0} to UTF-8."
+msgstr "Файл перетворено з {0} на UTF-8."
+
+#: Cli/CliRunner.cs:272
 #, csharp-format
 msgid ""
-"{0} is no longer there: it was deleted, renamed or moved. Notes cannot be "
-"changed until it is back."
+"The encoding of {0} could not be recognized, so PlanCake never changes it."
 msgstr ""
-"Файлу {0} більше немає: його видалено, перейменовано або переміщено. "
-"Змінювати нотатки не можна, доки він не повернеться."
+"Не вдалося розпізнати кодування файлу {0}, тому PlanCake ніколи його не "
+"змінює."
 
-#: ..\..\Cli\CliRunner.cs:336
-#, csharp-format
-msgid "{0} is not a language code."
-msgstr "{0} — не код мови."
+#: Cli/CliRunner.cs:280
+msgid ""
+"Nothing was removed: a note without a closing marker would take the rest of "
+"the file with it. Add the closing marker first."
+msgstr ""
+"Нічого не видалено: нотатка без закривального маркера забрала б із собою "
+"решту файлу. Спершу додайте закривальний маркер."
 
-#: ..\..\Cli\CliRunner.cs:287
+#: Cli/CliRunner.cs:286
 #, csharp-format
 msgid ""
 "{0} is not in UTF-8 but in {1}, and it could not be converted, so PlanCake "
@@ -56,7 +138,7 @@ msgstr ""
 "Файл {0} записано не в UTF-8, а в кодуванні {1}, і його не вдалося "
 "перетворити, тому PlanCake його не змінює."
 
-#: ..\..\Cli\CliRunner.cs:294
+#: Cli/CliRunner.cs:293
 #, csharp-format
 msgid ""
 "{0} is not in UTF-8 but in {1}, so PlanCake does not change it. To convert "
@@ -68,20 +150,166 @@ msgstr ""
 "convert або увімкніть у налаштуваннях PlanCake перетворення файлів, "
 "записаних не в UTF-8."
 
-#: ..\..\Ui\MainWindow.Commands.cs:35
+#: Cli/CliRunner.cs:304 Cli/CliRunner.cs:510 Ui/MainWindow.Commands.cs:278
 #, csharp-format
-msgid "{0} no longer exists and was removed from the history."
-msgstr "Файлу {0} більше немає, і його вилучено з історії."
+msgid "Unable to write {0}: {1}"
+msgstr "Не вдалося записати {0}: {1}"
 
-#: ..\..\Cli\CliRunner.cs:236
+#: Cli/CliRunner.cs:309
 #, csharp-format
-msgid "{0} note"
-msgid_plural "{0} notes"
-msgstr[0] "{0} нотатка"
-msgstr[1] "{0} нотатки"
-msgstr[2] "{0} нотаток"
+msgid "Removed {0} note"
+msgid_plural "Removed {0} notes"
+msgstr[0] "Видалено {0} нотатку"
+msgstr[1] "Видалено {0} нотатки"
+msgstr[2] "Видалено {0} нотаток"
 
-#: ..\..\Notes\NoteActionRunner.cs:182
+#: Cli/CliRunner.cs:318
+msgid "The Markdown file to export"
+msgstr "Файл Markdown для експорту"
+
+#: Cli/CliRunner.cs:320
+msgid "The HTML file to write"
+msgstr "HTML-файл, до якого треба записати результат"
+
+#: Cli/CliRunner.cs:324
+msgid ""
+"The language of the document, such as en or fr (default: the document "
+"language in the settings)"
+msgstr ""
+"Мова документа, наприклад en або fr (за замовчуванням — мова документа з "
+"налаштувань)"
+
+#: Cli/CliRunner.cs:327
+msgid "Export a file as standalone HTML with its notes"
+msgstr "Експортувати файл в окремий HTML-файл разом із нотатками"
+
+#: Cli/CliRunner.cs:336
+#, csharp-format
+msgid "{0} is not a language code."
+msgstr "{0} — не код мови."
+
+#: Cli/CliRunner.cs:365
+msgid "The marker a note starts with (default: the one in the settings)"
+msgstr "Маркер, яким починається нотатка (за замовчуванням — з налаштувань)"
+
+#: Cli/CliRunner.cs:369
+msgid "The marker a note ends with (default: the one in the settings)"
+msgstr "Маркер, яким закінчується нотатка (за замовчуванням — з налаштувань)"
+
+#: Cli/CliRunner.cs:373
+msgid "A note has no closing marker and ends with its line"
+msgstr "Нотатка не має закривального маркера й закінчується разом із рядком"
+
+#: Cli/CliRunner.cs:392
+msgid "--single-token and --close-marker cannot be used together."
+msgstr "--single-token і --close-marker не можна використовувати разом."
+
+#: Cli/CliRunner.cs:414 Ui/MainWindow.Opening.cs:59
+#, csharp-format
+msgid "{0} is a folder, not a file."
+msgstr "{0} — це папка, а не файл."
+
+#: Cli/CliRunner.cs:427 Ui/MainWindow.Opening.cs:149
+#, csharp-format
+msgid "The file {0} does not exist."
+msgstr "Файл {0} не існує."
+
+#: Cli/CliRunner.cs:433 Ui/MainWindow.Opening.cs:52
+#: Ui/MainWindow.Opening.cs:155
+#, csharp-format
+msgid "Unable to open {0}: {1}"
+msgstr "Не вдалося відкрити {0}: {1}"
+
+#: Cli/CliRunner.cs:439
+#, csharp-format
+msgid ""
+"Warning: {0} is in {1} but has an invalid byte on line {2}, which shows as a "
+"replacement character."
+msgstr ""
+"Попередження: файл {0} у кодуванні {1}, але в рядку {2} є недопустимий байт, "
+"його показано символом заміни."
+
+#: Cli/CliRunner.cs:444
+#, csharp-format
+msgid ""
+"Warning: the encoding of {0} could not be recognized; what could not be "
+"decoded shows as replacement characters."
+msgstr ""
+"Попередження: не вдалося розпізнати кодування {0}; те, що не вдалося "
+"декодувати, показано символами заміни."
+
+#: Cli/CliRunner.cs:465
+#, csharp-format
+msgid ""
+"Warning: the note on line {0} has no closing marker, so it runs to the end "
+"of the file."
+msgstr ""
+"Попередження: нотатка в рядку {0} не має закривального маркера, тому триває "
+"до кінця файлу."
+
+#: Notes/NoteActionRunner.cs:109
+#, csharp-format
+msgid ""
+"The note on line {0} has no closing marker, so it runs to the end of the "
+"file, and a note added here would become part of it. Add the closing marker "
+"in an editor first."
+msgstr ""
+"Нотатка в рядку {0} не має закривального маркера, тому триває до кінця "
+"файлу, і додана тут нотатка стала б її частиною. Спершу додайте закривальний "
+"маркер у редакторі."
+
+#: Notes/NoteActionRunner.cs:113
+#, csharp-format
+msgid ""
+"The note on line {0} has no closing marker, so it runs to the end of the "
+"file, and changing it would change the rest of the file too. Add the closing "
+"marker in an editor first."
+msgstr ""
+"Нотатка в рядку {0} не має закривального маркера, тому триває до кінця "
+"файлу, і її зміна змінила б і решту файлу. Спершу додайте закривальний "
+"маркер у редакторі."
+
+#: Notes/NoteActionRunner.cs:124
+msgid "The note is empty."
+msgstr "Нотатка порожня."
+
+#: Notes/NoteActionRunner.cs:126
+#, csharp-format
+msgid "The note cannot contain {0}, which marks the end of a note."
+msgstr "Нотатка не може містити {0}: це маркер кінця нотатки."
+
+#: Notes/NoteActionRunner.cs:128
+#, csharp-format
+msgid "The note cannot contain {0}, which marks the start of a note."
+msgstr "Нотатка не може містити {0}: це маркер початку нотатки."
+
+#: Notes/NoteActionRunner.cs:129
+msgid "The note cannot contain a line break."
+msgstr "Нотатка не може містити розрив рядка."
+
+#: Notes/NoteActionRunner.cs:146
+msgid "Note added"
+msgstr "Нотатку додано"
+
+#: Notes/NoteActionRunner.cs:153
+msgid "Note edited"
+msgstr "Нотатку змінено"
+
+#: Notes/NoteActionRunner.cs:162
+msgid "Note deleted"
+msgstr "Нотатку видалено"
+
+#: Notes/NoteActionRunner.cs:163 Notes/NoteActionRunner.cs:184
+#: Notes/NoteActionRunner.cs:204 Notes/NoteActionRunner.cs:258
+#: Ui/MainWindow.Notes.cs:203
+msgid "The file changed. Please try again."
+msgstr "Файл змінився. Спробуйте ще раз."
+
+#: Notes/NoteActionRunner.cs:179 Ui/MainWindow.Notes.cs:347
+msgid "There are no notes to delete."
+msgstr "Немає нотаток для видалення."
+
+#: Notes/NoteActionRunner.cs:182
 #, csharp-format
 msgid "{0} note deleted"
 msgid_plural "All {0} notes deleted"
@@ -89,194 +317,27 @@ msgstr[0] "Видалено {0} нотатку"
 msgstr[1] "Видалено всі {0} нотатки"
 msgstr[2] "Видалено всі {0} нотаток"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:103
-#, csharp-format
-msgid "{0} was changed outside PlanCake. Reload it?"
-msgstr "Файл {0} змінено поза PlanCake. Перезавантажити його?"
+#: Notes/NoteActionRunner.cs:201
+msgid "Task checked"
+msgstr "Завдання позначено"
 
-#: ..\..\Ui\MainWindow.Menu.cs:96
-msgid "&About PlanCake"
-msgstr "&Про PlanCake"
+#: Notes/NoteActionRunner.cs:201
+msgid "Task unchecked"
+msgstr "Позначку із завдання знято"
 
-#: ..\..\Ui\MainWindow.Notes.cs:256
-msgid "&Add note..."
-msgstr "&Додати нотатку..."
+#: Notes/NoteActionRunner.cs:211 Ui/MainWindow.Notes.cs:215
+msgid "Nothing to undo"
+msgstr "Нічого скасовувати"
 
-#: ..\..\Ui\MainWindow.Menu.cs:75
-msgid "&Back"
-msgstr "&Назад"
+#: Notes/NoteActionRunner.cs:222 Notes/NoteActionRunner.cs:240
+msgid "The file changed, so there is nothing more to undo or redo."
+msgstr "Файл змінився, тому більше нічого скасовувати чи повторювати."
 
-#: ..\..\Ui\NoteDialog.Designer.cs:98 ..\..\Ui\OpeningDialog.Designer.cs:66
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:70
-#: ..\..\Ui\SettingsDialog.Designer.cs:404
-msgid "&Cancel"
-msgstr "С&касувати"
+#: Notes/NoteActionRunner.cs:229 Ui/MainWindow.Notes.cs:215
+msgid "Nothing to redo"
+msgstr "Нічого повторювати"
 
-#: ..\..\Ui\MainWindow.Menu.cs:95
-msgid "&Check for updates"
-msgstr "Перевірити &оновлення"
-
-#: ..\..\Ui\ShortcutsDialog.Designer.cs:63
-msgid "&Close"
-msgstr "&Закрити"
-
-#: ..\..\Ui\MainWindow.Notes.cs:268
-msgid "&Copy block text"
-msgstr "&Копіювати текст блоку"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:135
-msgid "&Copy info"
-msgstr "&Копіювати інформацію"
-
-#: ..\..\Ui\MainWindow.Menu.cs:37
-msgid "&Delete all notes"
-msgstr "&Видалити всі нотатки"
-
-#: ..\..\Ui\MainWindow.Menu.cs:82 ..\..\Ui\MainWindow.NotesList.cs:82
-#: ..\..\Ui\MainWindow.Notes.cs:264
-msgid "&Delete note"
-msgstr "&Видалити нотатку"
-
-#: ..\..\Ui\MainWindow.Menu.cs:60
-msgid "&Document language"
-msgstr "Мова &документа"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:154
-msgid "&Document language:"
-msgstr "Мова &документа:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:33
-msgid "&Edit"
-msgstr "&Редагування"
-
-#: ..\..\Ui\MainWindow.Menu.cs:81 ..\..\Ui\MainWindow.NotesList.cs:81
-#: ..\..\Ui\MainWindow.Notes.cs:260
-msgid "&Edit note..."
-msgstr "&Редагувати нотатку..."
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:314
-msgid "&Enter or a click on a block:"
-msgstr "Enter або клацання на &блоці:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:20
-msgid "&File"
-msgstr "&Файл"
-
-#: ..\..\Ui\MainWindow.Menu.cs:76
-msgid "&Forward"
-msgstr "&Уперед"
-
-#: ..\..\Ui\MainWindow.Menu.cs:91
-msgid "&Help"
-msgstr "&Довідка"
-
-#: ..\..\Ui\MainWindow.Menu.cs:48
-msgid "&Interface language"
-msgstr "Мова &інтерфейсу"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:138
-msgid "&Interface language:"
-msgstr "Мова &інтерфейсу:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:93
-msgid "&Keyboard shortcuts"
-msgstr "&Комбінації клавіш"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:143
-msgid "&Licenses"
-msgstr "&Ліцензії"
-
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:48
-msgid "&Link:"
-msgstr "&Посилання:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:84
-msgid "&Next note"
-msgstr "&Наступна нотатка"
-
-#: ..\..\Ui\NoteDialog.Designer.cs:72
-msgid "&Note:"
-msgstr "&Нотатка:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:80
-msgid "&Notes"
-msgstr "&Нотатки"
-
-#: ..\..\Ui\MainWindow.Menu.cs:41
-msgid "&Notes list"
-msgstr "&Список нотаток"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:163 ..\..\Ui\NoteDialog.Designer.cs:92
-#: ..\..\Ui\OpenLinkDialog.Designer.cs:64
-#: ..\..\Ui\SettingsDialog.Designer.cs:398
-msgid "&OK"
-msgstr "&ОК"
-
-#: ..\..\Ui\MainWindow.Menu.cs:21
-msgid "&Open..."
-msgstr "&Відкрити..."
-
-#: ..\..\Ui\MainWindow.Menu.cs:85
-msgid "&Previous note"
-msgstr "&Попередня нотатка"
-
-#: ..\..\Ui\MainWindow.Menu.cs:35
-msgid "&Redo"
-msgstr "&Повторити"
-
-#: ..\..\Ui\MainWindow.Menu.cs:77
-msgid "&Reload"
-msgstr "Перезавантаж&ити"
-
-#: ..\..\Ui\MainWindow.Menu.cs:28
-msgid "&Settings..."
-msgstr "&Налаштування..."
-
-#: ..\..\Ui\MainWindow.Menu.cs:42
-msgid "&Switch pane"
-msgstr "&Перемкнути панель"
-
-#: ..\..\Ui\MainWindow.Menu.cs:34
-msgid "&Undo"
-msgstr "&Скасувати"
-
-#: ..\..\Ui\MainWindow.Menu.cs:92
-msgid "&User manual"
-msgstr "По&сібник користувача"
-
-#: ..\..\Ui\MainWindow.Menu.cs:40
-msgid "&View"
-msgstr "&Вигляд"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:170
-msgid "&When the file changes on disk:"
-msgstr "Ко&ли файл змінюється на диску:"
-
-#: ..\..\Ui\MainWindow.Menu.cs:43
-msgid "&Wider notes list"
-msgstr "&Розширити список нотаток"
-
-#: ..\..\Ui\MainWindow.Menu.cs:71
-msgid "&Zoom in"
-msgstr "&Збільшити масштаб"
-
-#: ..\..\Ui\MainWindow.Commands.cs:118 ..\..\Ui\MainWindow.Commands.cs:148
-msgid "A download is already in progress."
-msgstr "Завантаження вже триває."
-
-#: ..\..\Utils\LocalizedText.cs:22
-msgid "A marker cannot contain a line break."
-msgstr "Маркер не може містити розрив рядка."
-
-#: ..\..\Ui\SettingsDialog.cs:83
-msgid "A marker cannot start or end with a double quote."
-msgstr "Маркер не може починатися або закінчуватися подвійними лапками."
-
-#: ..\..\Utils\LocalizedText.cs:21
-msgid "A marker cannot start or end with a space."
-msgstr "Маркер не може починатися або закінчуватися пробілом."
-
-#: ..\..\Notes\NoteActionRunner.cs:287
+#: Notes/NoteActionRunner.cs:286
 msgid ""
 "A note added here would be inside a code block that is never closed, so it "
 "would not count as a note. Close the code block in an editor first."
@@ -284,234 +345,503 @@ msgstr ""
 "Нотатка, додана тут, опинилася б усередині незакритого блоку коду й не "
 "вважалася б нотаткою. Спершу закрийте блок коду в редакторі."
 
-#: ..\..\Cli\CliRunner.cs:373
-msgid "A note has no closing marker and ends with its line"
-msgstr "Нотатка не має закривального маркера й закінчується разом із рядком"
+#: Notes/NoteActionRunner.cs:292
+#, csharp-format
+msgid "Unable to write the file: {0}"
+msgstr "Не вдалося записати файл: {0}"
 
-#: ..\..\Ui\MainWindow.Opening.cs:259
-msgid "A note has no closing marker, so it runs to the end of the file."
-msgstr "Нотатка не має закривального маркера, тому триває до кінця файлу."
+#: Notes/NoteActionRunner.cs:301
+msgid "Undone: note added"
+msgstr "Додавання нотатки скасовано"
 
-#: ..\..\Ui\AboutDialog.cs:26 ..\..\Ui\HostCommands.cs:132
+#: Notes/NoteActionRunner.cs:302
+msgid "Undone: note edited"
+msgstr "Зміну нотатки скасовано"
+
+#: Notes/NoteActionRunner.cs:303
+msgid "Undone: note deleted"
+msgstr "Видалення нотатки скасовано"
+
+#: Notes/NoteActionRunner.cs:304
+msgid "Undone: all notes deleted"
+msgstr "Видалення всіх нотаток скасовано"
+
+#: Notes/NoteActionRunner.cs:305
+msgid "Undone: task checked"
+msgstr "Позначення завдання скасовано"
+
+#: Notes/NoteActionRunner.cs:306
+msgid "Undone: task unchecked"
+msgstr "Зняття позначки із завдання скасовано"
+
+#: Notes/NoteActionRunner.cs:311
+msgid "Redone: note added"
+msgstr "Додавання нотатки повторено"
+
+#: Notes/NoteActionRunner.cs:312
+msgid "Redone: note edited"
+msgstr "Зміну нотатки повторено"
+
+#: Notes/NoteActionRunner.cs:313
+msgid "Redone: note deleted"
+msgstr "Видалення нотатки повторено"
+
+#: Notes/NoteActionRunner.cs:314
+msgid "Redone: all notes deleted"
+msgstr "Видалення всіх нотаток повторено"
+
+#: Notes/NoteActionRunner.cs:315
+msgid "Redone: task checked"
+msgstr "Позначення завдання повторено"
+
+#: Notes/NoteActionRunner.cs:316
+msgid "Redone: task unchecked"
+msgstr "Зняття позначки із завдання повторено"
+
+#: Program.cs:143
+#, csharp-format
+msgid "Something went wrong: {0}"
+msgstr "Щось пішло не так: {0}"
+
+#: Program.cs:145
+msgid "The details are in the log. Keep PlanCake open?"
+msgstr "Подробиці записано в журнал. Залишити PlanCake відкритим?"
+
+#: Program.cs:146 Program.cs:176 Ui/AboutDialog.cs:103 Ui/AboutDialog.cs:133
+#: Ui/MainWindow.cs:294 Ui/MainWindow.cs:405 Ui/SettingsDialog.cs:339
+msgid "Error"
+msgstr "Помилка"
+
+#: Program.cs:164
+#, csharp-format
+msgid "PlanCake could not start: {0}"
+msgstr "Не вдалося запустити PlanCake: {0}"
+
+#: Program.cs:166
+#, csharp-format
+msgid "The details are in the logs in {0}. Please report the problem at {1}."
+msgstr ""
+"Подробиці записано в журнали в папці {0}. Будь ласка, повідомте про проблему "
+"за адресою {1}."
+
+#: Program.cs:175
+msgid "Open the log folder now?"
+msgstr "Відкрити папку журналів зараз?"
+
+#: Program.cs:242
+msgid ""
+"PlanCake needs the Microsoft Edge WebView2 Runtime, which is not installed "
+"on this computer."
+msgstr ""
+"Для роботи PlanCake потрібне середовище виконання Microsoft Edge WebView2, а "
+"його не встановлено на цьому комп'ютері."
+
+#: Program.cs:244
+#, csharp-format
+msgid "You can download it from {0}. Open the download page now?"
+msgstr "Його можна завантажити з {0}. Відкрити сторінку завантаження зараз?"
+
+#: Program.cs:247
+msgid "WebView2 Runtime not found"
+msgstr "Середовище виконання WebView2 не знайдено"
+
+#: Services/MarkdownDownloader.cs:113 Ui/OpenLinkDialog.cs:52
+msgid "Please enter a valid link starting with http:// or https://."
+msgstr "Введіть допустиме посилання, що починається з http:// або https://."
+
+#: Services/MarkdownDownloader.cs:137
+#, csharp-format
+msgid "The download failed: the server answered {0} {1}."
+msgstr "Не вдалося завантажити файл: сервер відповів {0} {1}."
+
+#: Services/MarkdownDownloader.cs:170
+#, csharp-format
+msgid "The download took longer than {0} seconds and was stopped."
+msgstr "Завантаження тривало понад {0} секунд, тому його зупинено."
+
+#: Services/MarkdownDownloader.cs:177 Ui/MainWindow.Commands.cs:166
+#, csharp-format
+msgid "The download failed: {0}"
+msgstr "Не вдалося завантажити файл: {0}"
+
+#: Services/MarkdownDownloader.cs:199
+#, csharp-format
+msgid "Unable to save the file to {0}: {1}"
+msgstr "Не вдалося зберегти файл у {0}: {1}"
+
+#: Services/MarkdownDownloader.cs:332
+msgid "This link leads to a web page, not a Markdown file."
+msgstr "Це посилання веде на вебсторінку, а не на файл Markdown."
+
+#: Services/MarkdownDownloader.cs:337
+#, csharp-format
+msgid "The file is larger than {0} MB, the most PlanCake downloads."
+msgstr ""
+"Файл більший за {0} МБ, а це найбільший розмір, який завантажує PlanCake."
+
+#: Services/UpdateService.cs:354
+msgid "PlanCake is up to date."
+msgstr "У вас остання версія PlanCake."
+
+#: Services/UpdateService.cs:355
+msgid "The latest version of PlanCake is one you chose to skip."
+msgstr "Остання версія PlanCake — та, яку ви вирішили пропустити."
+
+#: Services/UpdateService.cs:356
+msgid "Update checks could not be started. The log has the details."
+msgstr "Не вдалося запустити перевірку оновлень. Подробиці записано в журнал."
+
+#: Services/UpdateService.cs:357 Services/UpdateWindows.cs:49
+msgid "Unable to check for updates. Please try again later."
+msgstr "Неможливо перевірити оновлення. Спробуйте пізніше."
+
+#: Services/UpdateWindows.cs:42
+#, csharp-format
+msgid ""
+"The update was downloaded to \"{0}\", but PlanCake doesn't know how to run "
+"it. Please run it yourself."
+msgstr ""
+"Оновлення завантажено до «{0}», але PlanCake не може його запустити. "
+"Запустіть його самостійно."
+
+#: Services/UpdateWindows.cs:45
+msgid "Your current version is up to date."
+msgstr "Ваша поточна версія є актуальною."
+
+#: Services/UpdateWindows.cs:47
+msgid "The latest available update was previously skipped."
+msgstr "Останнє доступне оновлення було раніше пропущено."
+
+#: Services/UpdateWindows.cs:57
+#, csharp-format
+msgid ""
+"The update could not be downloaded:\n"
+"{0}"
+msgstr ""
+"Не вдалося завантажити оновлення:\n"
+"{0}"
+
+#: Services/UpdateWindows.cs:71 Ui/DownloadProgressDialog.cs:33
+#: Ui/UpdateAvailableDialog.cs:21
+msgid "Software Update"
+msgstr "Оновлення програмного забезпечення"
+
+#: Ui/AboutDialog.cs:28 Ui/HostCommands.cs:131
 msgid "About PlanCake"
 msgstr "Про PlanCake"
 
-#: ..\..\Ui\NoteDialog.cs:54
-msgid "Add note"
-msgstr "Додати нотатку"
+#: Ui/AboutDialog.cs:38
+msgid "Read Markdown files comfortably and leave notes right where they belong"
+msgstr "Зручне читання файлів Markdown і нотатки саме там, де вони потрібні"
 
-#: ..\..\Ui\SettingsDialog.cs:102
-msgid "Adds a note"
-msgstr "Додає нотатку"
+#: Ui/AboutDialog.cs:40
+#, csharp-format
+msgid "Version {0}"
+msgstr "Версія {0}"
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:343
-msgid "Advanced"
-msgstr "Додатково"
+#: Ui/AboutDialog.cs:42
+msgid "PlanCake on GitHub"
+msgstr "PlanCake на GitHub"
 
-#: ..\..\Ui\MainWindow.Commands.cs:55 ..\..\Ui\MainWindow.Commands.cs:265
-msgid "All files"
-msgstr "Усі файли"
+#: Ui/AboutDialog.cs:43
+msgid "&Copy info"
+msgstr "&Копіювати інформацію"
 
-#: ..\..\Ui\HostCommands.cs:149
-msgid "Alt"
-msgstr "Alt"
+#: Ui/AboutDialog.cs:44
+msgid "&Licenses"
+msgstr "&Ліцензії"
 
-#: ..\..\Ui\HostCommands.cs:174
-msgid "Applications"
-msgstr "Клавіша програм"
+#: Ui/AboutDialog.cs:46 Ui/NoteDialog.cs:73 Ui/OpenLinkDialog.cs:23
+#: Ui/SettingsDialog.cs:122
+msgid "&OK"
+msgstr "&ОК"
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:195
-msgid "Ask before checking or unchecking a &task"
-msgstr "Запитувати, перш ніж позначити &завдання або зняти з нього позначку"
+#: Ui/AboutDialog.cs:103 Ui/AboutDialog.cs:133 Ui/MainWindow.Links.cs:83
+#, csharp-format
+msgid "Unable to open {0}"
+msgstr "Не вдалося відкрити {0}"
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:186
-msgid "Ask before deleting a &note"
-msgstr "Запитувати перед &видаленням нотатки"
-
-#: ..\..\Ui\SettingsDialog.cs:98
-msgid "Ask before reloading it"
-msgstr "Запитувати, чи перезавантажити його"
-
-#: ..\..\Ui\HostCommands.cs:119
-msgid "Back to the previous file"
-msgstr "Назад до попереднього файлу"
-
-#: ..\..\Ui\HostCommands.cs:169
-msgid "Backspace"
-msgstr "Backspace"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:48
-msgid "Block"
-msgstr "Блок"
-
-#: ..\..\Ui\MainWindow.Notes.cs:308
-msgid "Block text copied"
-msgstr "Текст блоку скопійовано"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:213
-msgid "Check for &updates on startup"
-msgstr "Перевіряти о&новлення під час запуску"
-
-#: ..\..\Ui\MainWindow.Updates.cs:88
-msgid "Check for updates"
-msgstr "Перевірка оновлень"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:222
-msgid "Check for updates in the &background:"
-msgstr "Перевіряти оновлення у &фоні:"
-
-#: ..\..\Ui\MainWindow.Notes.cs:179
-msgid "Check task"
-msgstr "Позначити завдання"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:388
-msgid "Choose PlanCake for &Markdown files in Windows Settings..."
-msgstr "Вибрати PlanCake для фа&йлів Markdown у Параметрах Windows..."
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:289
-msgid ""
-"Clo&sing marker (leave empty for a single marker that runs to the end of the "
-"line):"
-msgstr ""
-"Зак&ривальний маркер (залиште порожнім, щоб використовувати один маркер, "
-"який діє до кінця рядка):"
-
-#: ..\..\Ui\HostCommands.cs:175
-msgid "Comma"
-msgstr "Кома"
-
-#: ..\..\Ui\ShortcutsDialog.cs:29
-msgid "Command"
-msgstr "Команда"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:369
-msgid "Con&vert to UTF-8 on opening"
-msgstr "&Перетворювати на UTF-8 під час відкриття"
-
-#: ..\..\Cli\CliRunner.cs:247
-msgid ""
-"Convert a file that is not UTF-8 to UTF-8 (without BOM), whatever the "
-"settings say"
-msgstr ""
-"Перетворити файл не в UTF-8 на UTF-8 (без BOM), хоч би що було вказано в "
-"налаштуваннях"
-
-#: ..\..\Ui\AboutDialog.cs:102
+#: Ui/AboutDialog.cs:141
 msgid "Copied"
 msgstr "Скопійовано"
 
-#: ..\..\Ui\HostCommands.cs:145
+#: Ui/AboutDialog.cs:144
+msgid "Unable to copy to the clipboard."
+msgstr "Не вдалося скопіювати в буфер обміну."
+
+#: Ui/DownloadProgressDialog.cs:35
+#, csharp-format
+msgid "Downloading PlanCake {0}..."
+msgstr "Завантаження PlanCake {0}..."
+
+#: Ui/DownloadProgressDialog.cs:38
+msgid "&Install"
+msgstr "&Встановити"
+
+#: Ui/DownloadProgressDialog.cs:39 Ui/NoteDialog.cs:74 Ui/OpenLinkDialog.cs:24
+#: Ui/OpeningDialog.cs:36 Ui/SettingsDialog.cs:123
+msgid "&Cancel"
+msgstr "С&касувати"
+
+#: Ui/DownloadProgressDialog.cs:71
+#, csharp-format
+msgid "{0} of {1}"
+msgstr "{0} з {1}"
+
+#: Ui/DownloadProgressDialog.cs:82
+msgid "The download is complete."
+msgstr "Завантаження завершено."
+
+#: Ui/DownloadProgressDialog.cs:83
+msgid "Choose Install to close PlanCake and install the update."
+msgstr "Виберіть «Встановити», щоб закрити PlanCake і встановити оновлення."
+
+#: Ui/DownloadProgressDialog.cs:89
+msgid "The download could not be verified, so it won't be installed."
+msgstr ""
+"Не вдалося перевірити завантажений файл, тому його не буде встановлено."
+
+#: Ui/DownloadProgressDialog.cs:90
+msgid "Please try again later, or download PlanCake from its website."
+msgstr "Спробуйте пізніше або завантажте PlanCake з сайту програми."
+
+#: Ui/DownloadProgressDialog.cs:91 Ui/DownloadProgressDialog.cs:111
+#: Ui/ShortcutsDialog.cs:41
+msgid "&Close"
+msgstr "&Закрити"
+
+#: Ui/DownloadProgressDialog.cs:109
+msgid "The update can't be installed."
+msgstr "Не вдається встановити оновлення."
+
+#: Ui/DownloadProgressDialog.cs:129
+#, csharp-format
+msgid "{0:0.0} MB"
+msgstr "{0:0.0} МБ"
+
+#: Ui/DownloadProgressDialog.cs:130
+#, csharp-format
+msgid "{0:0} KB"
+msgstr "{0:0} КБ"
+
+#: Ui/HostCommands.cs:112
+msgid "Open a file"
+msgstr "Відкрити файл"
+
+#: Ui/HostCommands.cs:113
+msgid "Open from the clipboard"
+msgstr "Відкрити з буфера обміну"
+
+#: Ui/HostCommands.cs:114
+msgid "Open from a link"
+msgstr "Відкрити за посиланням"
+
+#: Ui/HostCommands.cs:115
+msgid "Open in the editor"
+msgstr "Відкрити в редакторі"
+
+#: Ui/HostCommands.cs:116 Ui/SettingsDialog.cs:61
+msgid "Settings"
+msgstr "Налаштування"
+
+#: Ui/HostCommands.cs:117
+msgid "Reload the file"
+msgstr "Перезавантажити файл"
+
+#: Ui/HostCommands.cs:118
+msgid "Back to the previous file"
+msgstr "Назад до попереднього файлу"
+
+#: Ui/HostCommands.cs:119
+msgid "Forward to the next file"
+msgstr "Уперед до наступного файлу"
+
+#: Ui/HostCommands.cs:120
+msgid "Switch between the document and the notes list"
+msgstr "Перемкнутися між документом і списком нотаток"
+
+#: Ui/HostCommands.cs:121
+msgid "Next note"
+msgstr "Наступна нотатка"
+
+#: Ui/HostCommands.cs:122
+msgid "Previous note"
+msgstr "Попередня нотатка"
+
+#: Ui/HostCommands.cs:123
+msgid "Next block"
+msgstr "Наступний блок"
+
+#: Ui/HostCommands.cs:124
+msgid "Previous block"
+msgstr "Попередній блок"
+
+#: Ui/HostCommands.cs:125
+msgid "Undo"
+msgstr "Скасувати"
+
+#: Ui/HostCommands.cs:126
+msgid "Redo"
+msgstr "Повторити"
+
+#: Ui/HostCommands.cs:127
+msgid "Zoom in"
+msgstr "Збільшити масштаб"
+
+#: Ui/HostCommands.cs:128
+msgid "Zoom out"
+msgstr "Зменшити масштаб"
+
+#: Ui/HostCommands.cs:129
+msgid "Reset zoom"
+msgstr "Скинути масштаб"
+
+#: Ui/HostCommands.cs:130 Ui/MainWindow.Commands.cs:356
+msgid "User manual"
+msgstr "Посібник користувача"
+
+#: Ui/HostCommands.cs:144
 msgid "Ctrl"
 msgstr "Ctrl"
 
-#: ..\..\Ui\HostCommands.cs:170
-msgid "Delete"
-msgstr "Delete"
+#: Ui/HostCommands.cs:148
+msgid "Alt"
+msgstr "Alt"
 
-#: ..\..\Ui\MainWindow.Notes.cs:362
-msgid "Delete all notes"
-msgstr "Видалення всіх нотаток"
+#: Ui/HostCommands.cs:152
+msgid "Shift"
+msgstr "Shift"
 
-#: ..\..\Ui\MainWindow.Notes.cs:112
-msgid "Delete note"
-msgstr "Видалення нотатки"
+#: Ui/HostCommands.cs:164
+msgid "Left Arrow"
+msgstr "Стрілка вліво"
 
-#: ..\..\Ui\MainWindow.Notes.cs:361
-#, csharp-format
-msgid "Delete the note in this file?"
-msgid_plural "Delete all {0} notes in this file?"
-msgstr[0] "Видалити {0} нотатку в цьому файлі?"
-msgstr[1] "Видалити всі {0} нотатки в цьому файлі?"
-msgstr[2] "Видалити всі {0} нотаток у цьому файлі?"
+#: Ui/HostCommands.cs:165
+msgid "Right Arrow"
+msgstr "Стрілка вправо"
 
-#: ..\..\Ui\MainWindow.Notes.cs:112
-#, csharp-format
-msgid ""
-"Delete this note?\n"
-"\n"
-"{0}"
-msgstr ""
-"Видалити цю нотатку?\n"
-"\n"
-"{0}"
+#: Ui/HostCommands.cs:166
+msgid "Up Arrow"
+msgstr "Стрілка вгору"
 
-#: ..\..\Ui\MainWindow.Settings.cs:202
-#, csharp-format
-msgid "Document language: {0}"
-msgstr "Мова документа: {0}"
-
-#: ..\..\Ui\HostCommands.cs:168
+#: Ui/HostCommands.cs:167
 msgid "Down Arrow"
 msgstr "Стрілка вниз"
 
-#: ..\..\Ui\MainWindow.Commands.cs:191
-#, csharp-format
-msgid "Downloaded and saved to {0}"
-msgstr "Завантажено й збережено в {0}"
+#: Ui/HostCommands.cs:168
+msgid "Backspace"
+msgstr "Backspace"
 
-#: ..\..\Ui\MainWindow.Commands.cs:160
+#: Ui/HostCommands.cs:169
+msgid "Delete"
+msgstr "Delete"
+
+#: Ui/HostCommands.cs:170
+msgid "Enter"
+msgstr "Enter"
+
+#: Ui/HostCommands.cs:171
+msgid "Space"
+msgstr "Пробіл"
+
+#: Ui/HostCommands.cs:172
+msgid "Tab"
+msgstr "Tab"
+
+#: Ui/HostCommands.cs:173
+msgid "Applications"
+msgstr "Клавіша програм"
+
+#: Ui/HostCommands.cs:174
+msgid "Comma"
+msgstr "Кома"
+
+#: Ui/HostCommands.cs:175
+msgid "Plus"
+msgstr "Плюс"
+
+#: Ui/HostCommands.cs:176
+msgid "Minus"
+msgstr "Мінус"
+
+#: Ui/HostCommands.cs:177
+msgid "Numpad Plus"
+msgstr "Плюс на цифровій клавіатурі"
+
+#: Ui/HostCommands.cs:178
+msgid "Numpad Minus"
+msgstr "Мінус на цифровій клавіатурі"
+
+#: Ui/MainWindow.Commands.cs:21
+#, csharp-format
+msgid "Zoom {0}%"
+msgstr "Масштаб {0}%"
+
+#: Ui/MainWindow.Commands.cs:36
+#, csharp-format
+msgid "{0} no longer exists and was removed from the history."
+msgstr "Файлу {0} більше немає, і його вилучено з історії."
+
+#: Ui/MainWindow.Commands.cs:40
+msgid "No previous file"
+msgstr "Попереднього файлу немає"
+
+#: Ui/MainWindow.Commands.cs:40
+msgid "No next file"
+msgstr "Наступного файлу немає"
+
+#: Ui/MainWindow.Commands.cs:56
+msgid "Open"
+msgstr "Відкрити"
+
+#: Ui/MainWindow.Commands.cs:58
+msgid "Markdown files"
+msgstr "Файли Markdown"
+
+#: Ui/MainWindow.Commands.cs:58 Ui/MainWindow.Commands.cs:261
+msgid "All files"
+msgstr "Усі файли"
+
+#: Ui/MainWindow.Commands.cs:83
+msgid "Unable to read the clipboard"
+msgstr "Не вдалося прочитати буфер обміну"
+
+#: Ui/MainWindow.Commands.cs:98
+msgid "None of the copied files is a Markdown file (.md, .markdown)."
+msgstr "Жоден зі скопійованих файлів не є файлом Markdown (.md, .markdown)."
+
+#: Ui/MainWindow.Commands.cs:101
+msgid "The clipboard holds no Markdown file or link."
+msgstr "У буфері обміну немає файлу Markdown чи посилання."
+
+#: Ui/MainWindow.Commands.cs:111 Ui/MainWindow.Commands.cs:141
+msgid "A download is already in progress."
+msgstr "Завантаження вже триває."
+
+#: Ui/MainWindow.Commands.cs:153
 #, csharp-format
 msgid "Downloading from {0}..."
 msgstr "Завантаження з {0}..."
 
-#: ..\..\Ui\MainWindow.Menu.cs:30
-msgid "E&xit"
-msgstr "В&ихід"
-
-#: ..\..\Ui\NoteDialog.cs:54
-msgid "Edit note"
-msgstr "Редагувати нотатку"
-
-#: ..\..\Ui\HostCommands.cs:171
-msgid "Enter"
-msgstr "Enter"
-
-#: ..\..\Ui\SettingsDialog.cs:108
+#: Ui/MainWindow.Commands.cs:184
 #, csharp-format
-msgid "Enter in the note dialo&g ({0} does the other):"
-msgstr "Enter у діалозі но&татки ({0} — навпаки):"
+msgid "Downloaded and saved to {0}"
+msgstr "Завантажено й збережено в {0}"
 
-#: ..\..\Ui\MainWindow.cs:233 ..\..\Program.cs:107 ..\..\Program.cs:144
-#: ..\..\Program.cs:150 ..\..\Ui\AboutDialog.cs:63 ..\..\Ui\MainWindow.cs:319
-#: ..\..\Ui\AboutDialog.cs:93 ..\..\Ui\SettingsDialog.cs:215
-msgid "Error"
-msgstr "Помилка"
+#: Ui/MainWindow.Commands.cs:207 Ui/MainWindow.Commands.cs:252
+#: Ui/MainWindow.Commands.cs:296 Ui/MainWindow.Page.cs:119
+msgid "No file is open."
+msgstr "Жоден файл не відкрито."
 
-#: ..\..\Program.cs:183 ..\..\Cli\CliRunner.cs:170
-#: ..\..\Ui\SettingsDialog.cs:162
-#, csharp-format
-msgid "Error: {0}"
-msgstr "Помилка: {0}"
-
-#: ..\..\Ui\SettingsDialog.cs:125
-msgid "Every 3 days"
-msgstr "Раз на 3 дні"
-
-#: ..\..\Ui\ShortcutsDialog.cs:67
-msgid "Exit"
-msgstr "Вихід"
-
-#: ..\..\Cli\CliRunner.cs:74
-msgid ""
-"Exit codes: 0 when the command succeeds, 1 on an error, 3 when \"check\" "
-"finds notes."
-msgstr ""
-"Коди виходу: 0, якщо команду виконано, 1 у разі помилки, 3, якщо «check» "
-"знаходить нотатки."
-
-#: ..\..\Ui\MainWindow.Menu.cs:26
-msgid "Export &notes..."
-msgstr "&Експортувати нотатки..."
-
-#: ..\..\Cli\CliRunner.cs:327
-msgid "Export a file as standalone HTML with its notes"
-msgstr "Експортувати файл в окремий HTML-файл разом із нотатками"
-
-#: ..\..\Ui\MainWindow.Commands.cs:264
+#: Ui/MainWindow.Commands.cs:258
 msgid "Export notes"
 msgstr "Експорт нотаток"
 
-#: ..\..\Ui\MainWindow.Commands.cs:295
+#: Ui/MainWindow.Commands.cs:261
+msgid "JSON files"
+msgstr "Файли JSON"
+
+#: Ui/MainWindow.Commands.cs:285
 #, csharp-format
 msgid "Exported {0} note to {1}"
 msgid_plural "Exported {0} notes to {1}"
@@ -519,306 +849,49 @@ msgstr[0] "Експортовано {0} нотатку до {1}"
 msgstr[1] "Експортовано {0} нотатки до {1}"
 msgstr[2] "Експортовано {0} нотаток до {1}"
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:104
-msgid "File changed"
-msgstr "Файл змінено"
-
-#: ..\..\Ui\MainWindow.FileFollowing.cs:81
-#: ..\..\Ui\MainWindow.FileFollowing.cs:110 ..\..\Ui\MainWindow.Commands.cs:316
+#: Ui/MainWindow.Commands.cs:307 Ui/MainWindow.FileFollowing.cs:69
+#: Ui/MainWindow.FileFollowing.cs:98
 msgid "File reloaded"
 msgstr "Файл перезавантажено"
 
-#: ..\..\Ui\MainWindow.Page.cs:124
+#: Ui/MainWindow.Commands.cs:328 Ui/MainWindow.Commands.cs:330
 #, csharp-format
-msgid "For the user manual, press {0}."
-msgstr "Щоб відкрити посібник користувача, натисніть {0}."
+msgid "Unable to reload {0}: {1}"
+msgstr "Не вдалося перезавантажити {0}: {1}"
 
-#: ..\..\Ui\HostCommands.cs:120
-msgid "Forward to the next file"
-msgstr "Уперед до наступного файлу"
+#: Ui/MainWindow.Commands.cs:355
+msgid "The user manual could not be found."
+msgstr "Посібник користувача не знайдено."
 
-#: ..\..\Ui\SettingsDialog.Designer.cs:93
-msgid "General"
-msgstr "Загальні"
-
-#: ..\..\Ui\ShortcutsDialog.cs:58
-msgid "In the document: add a note after a block, or edit a note"
-msgstr "У документі: додати нотатку після блоку або редагувати нотатку"
-
-#: ..\..\Ui\ShortcutsDialog.cs:61
-msgid "In the document: check or uncheck a task"
-msgstr "У документі: позначити завдання або зняти позначку"
-
-#: ..\..\Ui\ShortcutsDialog.cs:59
-msgid "In the document: menu of a block or a note"
-msgstr "У документі: меню блоку або нотатки"
-
-#: ..\..\Ui\ShortcutsDialog.cs:65
-msgid "In the notes list: delete the note"
-msgstr "У списку нотаток: видалити нотатку"
-
-#: ..\..\Ui\ShortcutsDialog.cs:64
-msgid "In the notes list: go to the note in the document"
-msgstr "У списку нотаток: перейти до нотатки в документі"
-
-#: ..\..\Ui\ShortcutsDialog.cs:66
-msgid "In the notes list: menu of the note"
-msgstr "У списку нотаток: меню нотатки"
-
-#: ..\..\Ui\OpenLinkDialog.cs:49
-msgid "Invalid link"
-msgstr "Недопустиме посилання"
-
-#: ..\..\Ui\MainWindow.Commands.cs:265
-msgid "JSON files"
-msgstr "Файли JSON"
-
-#: ..\..\Ui\ShortcutsDialog.Designer.cs:46 ..\..\Ui\ShortcutsDialog.cs:27
-#: ..\..\Ui\ShortcutsDialog.cs:33
-msgid "Keyboard shortcuts"
-msgstr "Комбінації клавіш"
-
-#: ..\..\Ui\HostCommands.cs:165
-msgid "Left Arrow"
-msgstr "Стрілка вліво"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:47
-msgid "Lines"
-msgstr "Рядки"
-
-#: ..\..\Cli\CliRunner.cs:189
-msgid "List the notes of a file with the blocks they follow"
-msgstr "Вивести нотатки файлу разом із блоками, після яких вони стоять"
-
-#: ..\..\Ui\MainWindow.Notes.cs:174
+#: Ui/MainWindow.FileFollowing.cs:59
 #, csharp-format
-msgid ""
-"Mark this task as done? The file on disk will be changed.\n"
-"\n"
-"{0}"
-msgstr ""
-"Позначити це завдання як виконане? Файл на диску буде змінено.\n"
-"\n"
-"{0}"
+msgid "{0} is back and was reloaded."
+msgstr "Файл {0} знову доступний і перезавантажений."
 
-#: ..\..\Ui\MainWindow.Notes.cs:175
+#: Ui/MainWindow.FileFollowing.cs:91
 #, csharp-format
-msgid ""
-"Mark this task as not done? The file on disk will be changed.\n"
-"\n"
-"{0}"
-msgstr ""
-"Позначити це завдання як невиконане? Файл на диску буде змінено.\n"
-"\n"
-"{0}"
+msgid "{0} was changed outside PlanCake. Reload it?"
+msgstr "Файл {0} змінено поза PlanCake. Перезавантажити його?"
 
-#: ..\..\Ui\MainWindow.Commands.cs:55
-msgid "Markdown files"
-msgstr "Файли Markdown"
+#: Ui/MainWindow.FileFollowing.cs:92
+msgid "File changed"
+msgstr "Файл змінено"
 
-#: ..\..\Ui\HostCommands.cs:177
-msgid "Minus"
-msgstr "Мінус"
+#: Ui/MainWindow.FileFollowing.cs:102
+msgid "The file was not reloaded. Press F5 to reload it."
+msgstr "Файл не перезавантажено. Натисніть F5, щоб перезавантажити його."
 
-#: ..\..\Ui\MainWindow.Menu.cs:44
-msgid "N&arrower notes list"
-msgstr "З&вузити список нотаток"
-
-#: ..\..\Ui\SettingsDialog.cs:128
-msgid "Never"
-msgstr "Ніколи"
-
-#: ..\..\Ui\MainWindow.Menu.cs:87
-msgid "Next &block"
-msgstr "Наступний &блок"
-
-#: ..\..\Ui\HostCommands.cs:124
-msgid "Next block"
-msgstr "Наступний блок"
-
-#: ..\..\Ui\HostCommands.cs:122
-msgid "Next note"
-msgstr "Наступна нотатка"
-
-#: ..\..\Ui\MainWindow.Commands.cs:214 ..\..\Ui\MainWindow.Commands.cs:259
-#: ..\..\Ui\MainWindow.Commands.cs:305 ..\..\Ui\MainWindow.Page.cs:119
-msgid "No file is open."
-msgstr "Жоден файл не відкрито."
-
-#: ..\..\Ui\MainWindow.Page.cs:158 ..\..\Ui\MainWindow.Page.cs:232
-msgid "No more blocks"
-msgstr "Більше блоків немає"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:254 ..\..\Ui\MainWindow.Page.cs:142
-#: ..\..\Ui\MainWindow.Page.cs:229
-msgid "No more notes"
-msgstr "Більше нотаток немає"
-
-#: ..\..\Ui\MainWindow.Commands.cs:39
-msgid "No next file"
-msgstr "Наступного файлу немає"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:241
-msgid "No notes"
-msgstr "Нотаток немає"
-
-#: ..\..\Ui\MainWindow.Commands.cs:39
-msgid "No previous file"
-msgstr "Попереднього файлу немає"
-
-#: ..\..\Ui\MainWindow.Commands.cs:97
-msgid "None of the copied files is a Markdown file (.md, .markdown)."
-msgstr "Жоден зі скопійованих файлів не є файлом Markdown (.md, .markdown)."
-
-#: ..\..\Ui\MainWindow.NotesList.cs:46
-msgid "Note"
-msgstr "Нотатка"
-
-#: ..\..\Notes\NoteActionRunner.cs:146
-msgid "Note added"
-msgstr "Нотатку додано"
-
-#: ..\..\Notes\NoteActionRunner.cs:162
-msgid "Note deleted"
-msgstr "Нотатку видалено"
-
-#: ..\..\Notes\NoteActionRunner.cs:153
-msgid "Note edited"
-msgstr "Нотатку змінено"
-
-#: ..\..\Ui\NoteDialog.Designer.cs:56
-msgid "Note on:"
-msgstr "Нотатка до:"
-
-#: ..\..\Ui\MainWindow.Designer.cs:101 ..\..\Ui\MainWindow.NotesList.cs:49
-#: ..\..\Ui\SettingsDialog.Designer.cs:236
-msgid "Notes"
-msgstr "Нотатки"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:223
+#: Ui/MainWindow.Links.cs:35
 #, csharp-format
-msgid "Notes list {0}%"
-msgstr "Список нотаток {0}%"
+msgid "The link target does not exist: {0}"
+msgstr "Ціль посилання не існує: {0}"
 
-#: ..\..\Ui\MainWindow.NotesList.cs:201
-msgid "Notes list hidden"
-msgstr "Список нотаток приховано"
-
-#: ..\..\Ui\MainWindow.NotesList.cs:201
-msgid "Notes list shown"
-msgstr "Список нотаток показано"
-
-#: ..\..\Notes\NoteActionRunner.cs:229 ..\..\Ui\MainWindow.Notes.cs:213
-msgid "Nothing to redo"
-msgstr "Нічого повторювати"
-
-#: ..\..\Notes\NoteActionRunner.cs:211 ..\..\Ui\MainWindow.Notes.cs:213
-msgid "Nothing to undo"
-msgstr "Нічого скасовувати"
-
-#: ..\..\Cli\CliRunner.cs:281
-msgid ""
-"Nothing was removed: a note without a closing marker would take the rest of "
-"the file with it. Add the closing marker first."
-msgstr ""
-"Нічого не видалено: нотатка без закривального маркера забрала б із собою "
-"решту файлу. Спершу додайте закривальний маркер."
-
-#: ..\..\Ui\HostCommands.cs:179
-msgid "Numpad Minus"
-msgstr "Мінус на цифровій клавіатурі"
-
-#: ..\..\Ui\HostCommands.cs:178
-msgid "Numpad Plus"
-msgstr "Плюс на цифровій клавіатурі"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:274
-msgid "O&pening marker:"
-msgstr "Відкривальний &маркер:"
-
-#: ..\..\Ui\SettingsDialog.cs:124
-msgid "Once a day"
-msgstr "Раз на день"
-
-#: ..\..\Ui\SettingsDialog.cs:127
-msgid "Once a month"
-msgstr "Раз на місяць"
-
-#: ..\..\Ui\SettingsDialog.cs:126
-msgid "Once a week"
-msgstr "Раз на тиждень"
-
-#: ..\..\Ui\MainWindow.Links.cs:91
-msgid "Only Markdown files (.md, .markdown) can be opened."
-msgstr "Відкривати можна лише файли Markdown (.md, .markdown)."
-
-#: ..\..\Ui\MainWindow.Commands.cs:54
-msgid "Open"
-msgstr "Відкрити"
-
-#: ..\..\Ui\HostCommands.cs:113
-msgid "Open a file"
-msgstr "Відкрити файл"
-
-#: ..\..\Ui\MainWindow.Menu.cs:22
-msgid "Open from &clipboard"
-msgstr "Відкрити з &буфера обміну"
-
-#: ..\..\Ui\MainWindow.Menu.cs:23
-msgid "Open from &link..."
-msgstr "Відкрити за &посиланням..."
-
-#: ..\..\Ui\HostCommands.cs:115
-msgid "Open from a link"
-msgstr "Відкрити за посиланням"
-
-#: ..\..\Ui\OpenLinkDialog.cs:19
-msgid "Open from link"
-msgstr "Відкрити за посиланням"
-
-#: ..\..\Ui\HostCommands.cs:114
-msgid "Open from the clipboard"
-msgstr "Відкрити з буфера обміну"
-
-#: ..\..\Ui\MainWindow.Menu.cs:25
-msgid "Open in &editor"
-msgstr "Відкрити в &редакторі"
-
-#: ..\..\Ui\HostCommands.cs:116
-msgid "Open in the editor"
-msgstr "Відкрити в редакторі"
-
-#: ..\..\Ui\MainWindow.Links.cs:52
-msgid "Open link"
-msgstr "Перехід за посиланням"
-
-#: ..\..\Program.cs:143
-msgid "Open the log folder now?"
-msgstr "Відкрити папку журналів зараз?"
-
-#: ..\..\Ui\OpeningDialog.cs:28
+#: Ui/MainWindow.Links.cs:38
 #, csharp-format
-msgid "Opening {0}…"
-msgstr "Відкривається {0}…"
+msgid "This link cannot be opened: {0}"
+msgstr "Не вдається відкрити це посилання: {0}"
 
-#: ..\..\Ui\OpeningDialog.cs:25
-msgid "Opening a file"
-msgstr "Відкриття файлу"
-
-#: ..\..\Ui\SettingsDialog.cs:103
-msgid "Opens the context menu"
-msgstr "Відкриває контекстне меню"
-
-#: ..\..\Ui\AboutDialog.Designer.cs:71
-msgid "PlanCake"
-msgstr "PlanCake"
-
-#: ..\..\Program.cs:125
-#, csharp-format
-msgid "PlanCake could not start: {0}"
-msgstr "Не вдалося запустити PlanCake: {0}"
-
-#: ..\..\Ui\MainWindow.Links.cs:51
+#: Ui/MainWindow.Links.cs:52
 #, csharp-format
 msgid ""
 "PlanCake does not open this file from a link, since opening it could run a "
@@ -835,403 +908,640 @@ msgstr ""
 "\n"
 "Показати його у Провіднику файлів?"
 
-#: ..\..\Services\UpdateService.cs:346
-msgid "PlanCake is up to date."
-msgstr "У вас остання версія PlanCake."
+#: Ui/MainWindow.Links.cs:53
+msgid "Open link"
+msgstr "Перехід за посиланням"
 
-#: ..\..\Program.cs:206
-msgid ""
-"PlanCake needs the Microsoft Edge WebView2 Runtime, which is not installed "
-"on this computer."
-msgstr ""
-"Для роботи PlanCake потрібне середовище виконання Microsoft Edge WebView2, а "
-"його не встановлено на цьому комп'ютері."
+#: Ui/MainWindow.Links.cs:92
+msgid "Only Markdown files (.md, .markdown) can be opened."
+msgstr "Відкривати можна лише файли Markdown (.md, .markdown)."
 
-#: ..\..\Ui\AboutDialog.Designer.cs:111
-msgid "PlanCake on GitHub"
-msgstr "PlanCake на GitHub"
+#: Ui/MainWindow.Menu.cs:19
+msgid "&File"
+msgstr "&Файл"
 
-#: ..\..\Cli\CliRunner.cs:72
-msgid ""
-"PlanCake: read Markdown files comfortably and leave notes right where they "
-"belong. Without a command, \"plancake [file]\" opens the window, with the "
-"file if one is given."
-msgstr ""
-"PlanCake: зручне читання файлів Markdown і нотатки саме там, де вони "
-"потрібні. Без команди \"plancake [file]\" відкриває вікно — з файлом, якщо "
-"його вказано."
+#: Ui/MainWindow.Menu.cs:20
+msgid "&Open..."
+msgstr "&Відкрити..."
 
-#: ..\..\Ui\OpenLinkDialog.cs:32
-msgid "Please enter a link."
-msgstr "Будь ласка, введіть посилання."
+#: Ui/MainWindow.Menu.cs:21
+msgid "Open from &clipboard"
+msgstr "Відкрити з &буфера обміну"
 
-#: ..\..\Services\MarkdownDownloader.cs:113 ..\..\Ui\OpenLinkDialog.cs:37
-msgid "Please enter a valid link starting with http:// or https://."
-msgstr "Введіть допустиме посилання, що починається з http:// або https://."
+#: Ui/MainWindow.Menu.cs:22
+msgid "Open from &link..."
+msgstr "Відкрити за &посиланням..."
 
-#: ..\..\Ui\HostCommands.cs:176
-msgid "Plus"
-msgstr "Плюс"
+#: Ui/MainWindow.Menu.cs:24
+msgid "Open in &editor"
+msgstr "Відкрити в &редакторі"
 
-#: ..\..\Ui\MainWindow.Menu.cs:88
-msgid "Previous b&lock"
-msgstr "Попередній б&лок"
+#: Ui/MainWindow.Menu.cs:25
+msgid "Export &notes..."
+msgstr "&Експортувати нотатки..."
 
-#: ..\..\Ui\HostCommands.cs:125
-msgid "Previous block"
-msgstr "Попередній блок"
+#: Ui/MainWindow.Menu.cs:27
+msgid "&Settings..."
+msgstr "&Налаштування..."
 
-#: ..\..\Ui\HostCommands.cs:123
-msgid "Previous note"
-msgstr "Попередня нотатка"
+#: Ui/MainWindow.Menu.cs:29
+msgid "E&xit"
+msgstr "В&ихід"
 
-#: ..\..\Cli\CliRunner.cs:221
-msgid "Print how many notes a file has; exit code 3 when it has any"
-msgstr "Вивести кількість нотаток у файлі; код виходу 3, якщо вони є"
+#: Ui/MainWindow.Menu.cs:32
+msgid "&Edit"
+msgstr "&Редагування"
 
-#: ..\..\Cli\CliRunner.cs:184
-msgid "Print the notes as JSON"
-msgstr "Вивести нотатки у форматі JSON"
+#: Ui/MainWindow.Menu.cs:33
+msgid "&Undo"
+msgstr "&Скасувати"
 
-#: ..\..\Ui\MainWindow.Menu.cs:73
-msgid "R&eset zoom"
-msgstr "Скину&ти масштаб"
+#: Ui/MainWindow.Menu.cs:34
+msgid "&Redo"
+msgstr "&Повторити"
 
-#: ..\..\Ui\AboutDialog.Designer.cs:81
-msgid "Read Markdown files comfortably and leave notes right where they belong"
-msgstr "Зручне читання файлів Markdown і нотатки саме там, де вони потрібні"
+#: Ui/MainWindow.Menu.cs:36
+msgid "&Delete all notes"
+msgstr "&Видалити всі нотатки"
 
-#: ..\..\Ui\MainWindow.Designer.cs:122
-msgid "Ready"
-msgstr "Готово"
+#: Ui/MainWindow.Menu.cs:39
+msgid "&View"
+msgstr "&Вигляд"
 
-#: ..\..\Ui\HostCommands.cs:127
-msgid "Redo"
-msgstr "Повторити"
+#: Ui/MainWindow.Menu.cs:40
+msgid "&Notes list"
+msgstr "&Список нотаток"
 
-#: ..\..\Notes\NoteActionRunner.cs:314
-msgid "Redone: all notes deleted"
-msgstr "Видалення всіх нотаток повторено"
+#: Ui/MainWindow.Menu.cs:41
+msgid "&Switch pane"
+msgstr "&Перемкнути панель"
 
-#: ..\..\Notes\NoteActionRunner.cs:311
-msgid "Redone: note added"
-msgstr "Додавання нотатки повторено"
+#: Ui/MainWindow.Menu.cs:42
+msgid "&Wider notes list"
+msgstr "&Розширити список нотаток"
 
-#: ..\..\Notes\NoteActionRunner.cs:313
-msgid "Redone: note deleted"
-msgstr "Видалення нотатки повторено"
+#: Ui/MainWindow.Menu.cs:43
+msgid "N&arrower notes list"
+msgstr "З&вузити список нотаток"
 
-#: ..\..\Notes\NoteActionRunner.cs:312
-msgid "Redone: note edited"
-msgstr "Зміну нотатки повторено"
+#: Ui/MainWindow.Menu.cs:47
+msgid "&Interface language"
+msgstr "Мова &інтерфейсу"
 
-#: ..\..\Notes\NoteActionRunner.cs:315
-msgid "Redone: task checked"
-msgstr "Позначення завдання повторено"
-
-#: ..\..\Notes\NoteActionRunner.cs:316
-msgid "Redone: task unchecked"
-msgstr "Зняття позначки із завдання повторено"
-
-#: ..\..\Ui\SettingsDialog.cs:97
-msgid "Reload it"
-msgstr "Перезавантажувати його"
-
-#: ..\..\Ui\HostCommands.cs:118
-msgid "Reload the file"
-msgstr "Перезавантажити файл"
-
-#: ..\..\Cli\CliRunner.cs:250
-msgid "Remove every note from a file"
-msgstr "Видалити всі нотатки з файлу"
-
-#: ..\..\Cli\CliRunner.cs:309
-#, csharp-format
-msgid "Removed {0} note"
-msgid_plural "Removed {0} notes"
-msgstr[0] "Видалено {0} нотатку"
-msgstr[1] "Видалено {0} нотатки"
-msgstr[2] "Видалено {0} нотаток"
-
-#: ..\..\Ui\HostCommands.cs:130
-msgid "Reset zoom"
-msgstr "Скинути масштаб"
-
-#: ..\..\Ui\HostCommands.cs:166
-msgid "Right Arrow"
-msgstr "Стрілка вправо"
-
-#: ..\..\Ui\SettingsDialog.cs:110
-msgid "Saves the note"
-msgstr "Зберігає нотатку"
-
-#: ..\..\Ui\HostCommands.cs:117 ..\..\Ui\SettingsDialog.cs:39
-msgid "Settings"
-msgstr "Налаштування"
-
-#: ..\..\Ui\HostCommands.cs:153
-msgid "Shift"
-msgstr "Shift"
-
-#: ..\..\Ui\ShortcutsDialog.cs:30
-msgid "Shortcut"
-msgstr "Комбінація клавіш"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:204
-msgid "Show the notes &list"
-msgstr "Показувати &список нотаток"
-
-#: ..\..\Program.cs:104
-#, csharp-format
-msgid "Something went wrong: {0}"
-msgstr "Щось пішло не так: {0}"
-
-#: ..\..\Ui\HostCommands.cs:172
-msgid "Space"
-msgstr "Пробіл"
-
-#: ..\..\Ui\SettingsDialog.cs:111
-msgid "Starts a new line"
-msgstr "Починає новий рядок"
-
-#: ..\..\Ui\HostCommands.cs:121
-msgid "Switch between the document and the notes list"
-msgstr "Перемкнутися між документом і списком нотаток"
-
-#: ..\..\Ui\MainWindow.Menu.cs:49 ..\..\Ui\SettingsDialog.cs:90
+#: Ui/MainWindow.Menu.cs:48 Ui/SettingsDialog.cs:69
 msgid "System default"
 msgstr "Мова системи"
 
-#: ..\..\Ui\HostCommands.cs:173
-msgid "Tab"
-msgstr "Tab"
+#: Ui/MainWindow.Menu.cs:59
+msgid "&Document language"
+msgstr "Мова &документа"
 
-#: ..\..\Notes\NoteActionRunner.cs:201
-msgid "Task checked"
-msgstr "Завдання позначено"
+#: Ui/MainWindow.Menu.cs:70
+msgid "&Zoom in"
+msgstr "&Збільшити масштаб"
 
-#: ..\..\Notes\NoteActionRunner.cs:201
-msgid "Task unchecked"
-msgstr "Позначку із завдання знято"
+#: Ui/MainWindow.Menu.cs:71
+msgid "Zoom &out"
+msgstr "З&меншити масштаб"
 
-#: ..\..\Ui\MainWindow.Notes.cs:302
+#: Ui/MainWindow.Menu.cs:72
+msgid "R&eset zoom"
+msgstr "Скину&ти масштаб"
+
+#: Ui/MainWindow.Menu.cs:74
+msgid "&Back"
+msgstr "&Назад"
+
+#: Ui/MainWindow.Menu.cs:75
+msgid "&Forward"
+msgstr "&Уперед"
+
+#: Ui/MainWindow.Menu.cs:76
+msgid "&Reload"
+msgstr "Перезавантаж&ити"
+
+#: Ui/MainWindow.Menu.cs:79
+msgid "&Notes"
+msgstr "&Нотатки"
+
+#: Ui/MainWindow.Menu.cs:80 Ui/MainWindow.Notes.cs:262
+#: Ui/MainWindow.NotesList.cs:87
+msgid "&Edit note..."
+msgstr "&Редагувати нотатку..."
+
+#: Ui/MainWindow.Menu.cs:81 Ui/MainWindow.Notes.cs:266
+#: Ui/MainWindow.NotesList.cs:88
+msgid "&Delete note"
+msgstr "&Видалити нотатку"
+
+#: Ui/MainWindow.Menu.cs:83
+msgid "&Next note"
+msgstr "&Наступна нотатка"
+
+#: Ui/MainWindow.Menu.cs:84
+msgid "&Previous note"
+msgstr "&Попередня нотатка"
+
+#: Ui/MainWindow.Menu.cs:86
+msgid "Next &block"
+msgstr "Наступний &блок"
+
+#: Ui/MainWindow.Menu.cs:87
+msgid "Previous b&lock"
+msgstr "Попередній б&лок"
+
+#: Ui/MainWindow.Menu.cs:90
+msgid "&Help"
+msgstr "&Довідка"
+
+#: Ui/MainWindow.Menu.cs:91
+msgid "&User manual"
+msgstr "По&сібник користувача"
+
+#: Ui/MainWindow.Menu.cs:92
+msgid "&Keyboard shortcuts"
+msgstr "&Комбінації клавіш"
+
+#: Ui/MainWindow.Menu.cs:94
+msgid "&Check for updates"
+msgstr "Перевірити &оновлення"
+
+#: Ui/MainWindow.Menu.cs:95
+msgid "&About PlanCake"
+msgstr "&Про PlanCake"
+
+#: Ui/MainWindow.Notes.cs:114
+#, csharp-format
+msgid ""
+"Delete this note?\n"
+"\n"
+"{0}"
+msgstr ""
+"Видалити цю нотатку?\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:114
+msgid "Delete note"
+msgstr "Видалення нотатки"
+
+#: Ui/MainWindow.Notes.cs:176
+#, csharp-format
+msgid ""
+"Mark this task as done? The file on disk will be changed.\n"
+"\n"
+"{0}"
+msgstr ""
+"Позначити це завдання як виконане? Файл на диску буде змінено.\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:177
+#, csharp-format
+msgid ""
+"Mark this task as not done? The file on disk will be changed.\n"
+"\n"
+"{0}"
+msgstr ""
+"Позначити це завдання як невиконане? Файл на диску буде змінено.\n"
+"\n"
+"{0}"
+
+#: Ui/MainWindow.Notes.cs:181
+msgid "Check task"
+msgstr "Позначити завдання"
+
+#: Ui/MainWindow.Notes.cs:181
+msgid "Uncheck task"
+msgstr "Зняти позначку із завдання"
+
+#: Ui/MainWindow.Notes.cs:192
+#, csharp-format
+msgid ""
+"{0} is no longer there: it was deleted, renamed or moved. Notes cannot be "
+"changed until it is back."
+msgstr ""
+"Файлу {0} більше немає: його видалено, перейменовано або переміщено. "
+"Змінювати нотатки не можна, доки він не повернеться."
+
+#: Ui/MainWindow.Notes.cs:258
+msgid "&Add note..."
+msgstr "&Додати нотатку..."
+
+#: Ui/MainWindow.Notes.cs:270
+msgid "&Copy block text"
+msgstr "&Копіювати текст блоку"
+
+#: Ui/MainWindow.Notes.cs:306
 msgid "The block has no text to copy."
 msgstr "У блоці немає тексту для копіювання."
 
-#: ..\..\Ui\MainWindow.Commands.cs:100
-msgid "The clipboard holds no Markdown file or link."
-msgstr "У буфері обміну немає файлу Markdown чи посилання."
+#: Ui/MainWindow.Notes.cs:311
+msgid "Block text copied"
+msgstr "Текст блоку скопійовано"
 
-#: ..\..\Utils\LocalizedText.cs:23
-msgid "The closing marker must differ from the opening marker."
-msgstr "Закривальний маркер має відрізнятися від відкривального."
+#: Ui/MainWindow.Notes.cs:314
+msgid "Unable to copy to the clipboard"
+msgstr "Не вдалося скопіювати в буфер обміну"
 
-#: ..\..\Program.cs:106
-msgid "The details are in the log. Keep PlanCake open?"
-msgstr "Подробиці записано в журнал. Залишити PlanCake відкритим?"
+#: Ui/MainWindow.Notes.cs:320 Ui/MainWindow.NotesList.cs:125
+msgid "The start of the document"
+msgstr "Початок документа"
 
-#: ..\..\Program.cs:128
+#: Ui/MainWindow.Notes.cs:364
 #, csharp-format
-msgid "The details are in the logs in {0}. Please report the problem at {1}."
-msgstr ""
-"Подробиці записано в журнали в папці {0}. Будь ласка, повідомте про проблему "
-"за адресою {1}."
+msgid "Delete the note in this file?"
+msgid_plural "Delete all {0} notes in this file?"
+msgstr[0] "Видалити {0} нотатку в цьому файлі?"
+msgstr[1] "Видалити всі {0} нотатки в цьому файлі?"
+msgstr[2] "Видалити всі {0} нотаток у цьому файлі?"
 
-#: ..\..\Services\MarkdownDownloader.cs:177 ..\..\Ui\MainWindow.Commands.cs:173
+#: Ui/MainWindow.Notes.cs:365
+msgid "Delete all notes"
+msgstr "Видалення всіх нотаток"
+
+#: Ui/MainWindow.NotesList.cs:76 Ui/MainWindow.NotesList.cs:78
+#: Ui/SettingsDialog.cs:91
+msgid "Notes"
+msgstr "Нотатки"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Note"
+msgstr "Нотатка"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Lines"
+msgstr "Рядки"
+
+#: Ui/MainWindow.NotesList.cs:77
+msgid "Block"
+msgstr "Блок"
+
+#: Ui/MainWindow.NotesList.cs:169 Ui/MainWindow.Settings.cs:34
+#: Ui/MainWindow.Settings.cs:156
+msgid "The settings could not be saved. They apply until PlanCake is closed."
+msgstr "Не вдалося зберегти налаштування. Вони діятимуть до закриття PlanCake."
+
+#: Ui/MainWindow.NotesList.cs:188
+msgid "Notes list shown"
+msgstr "Список нотаток показано"
+
+#: Ui/MainWindow.NotesList.cs:188
+msgid "Notes list hidden"
+msgstr "Список нотаток приховано"
+
+#: Ui/MainWindow.NotesList.cs:209
 #, csharp-format
-msgid "The download failed: {0}"
-msgstr "Не вдалося завантажити файл: {0}"
+msgid "Notes list {0}%"
+msgstr "Список нотаток {0}%"
 
-#: ..\..\Services\MarkdownDownloader.cs:137
-#, csharp-format
-msgid "The download failed: the server answered {0} {1}."
-msgstr "Не вдалося завантажити файл: сервер відповів {0} {1}."
+#: Ui/MainWindow.NotesList.cs:227
+msgid "No notes"
+msgstr "Нотаток немає"
 
-#: ..\..\Services\MarkdownDownloader.cs:170
-#, csharp-format
-msgid "The download took longer than {0} seconds and was stopped."
-msgstr "Завантаження тривало понад {0} секунд, тому його зупинено."
+#: Ui/MainWindow.NotesList.cs:240 Ui/MainWindow.Page.cs:142
+#: Ui/MainWindow.Page.cs:229
+msgid "No more notes"
+msgstr "Більше нотаток немає"
 
-#: ..\..\Cli\CliRunner.cs:273
-#, csharp-format
-msgid ""
-"The encoding of {0} could not be recognized, so PlanCake never changes it."
-msgstr ""
-"Не вдалося розпізнати кодування файлу {0}, тому PlanCake ніколи його не "
-"змінює."
-
-#: ..\..\Utils\LocalizedText.cs:52
-msgid ""
-"The encoding of this file could not be recognized, so it was opened read-"
-"only and is never changed. Notes cannot be added to it."
-msgstr ""
-"Не вдалося розпізнати кодування цього файлу, тому його відкрито лише для "
-"читання, і він ніколи не змінюється. Додавати до нього нотатки не можна."
-
-#: ..\..\Cli\CliRunner.cs:427 ..\..\Ui\MainWindow.Opening.cs:147
-#, csharp-format
-msgid "The file {0} does not exist."
-msgstr "Файл {0} не існує."
-
-#: ..\..\Ui\MainWindow.Opening.cs:77
+#: Ui/MainWindow.Opening.cs:79
 #, csharp-format
 msgid ""
 "The file {0} is open in another PlanCake window, which does not respond."
 msgstr "Файл {0} відкрито в іншому вікні PlanCake, яке не відповідає."
 
-#: ..\..\Notes\NoteActionRunner.cs:222 ..\..\Notes\NoteActionRunner.cs:240
-msgid "The file changed, so there is nothing more to undo or redo."
-msgstr "Файл змінився, тому більше нічого скасовувати чи повторювати."
+#: Ui/MainWindow.Opening.cs:261
+msgid "A note has no closing marker, so it runs to the end of the file."
+msgstr "Нотатка не має закривального маркера, тому триває до кінця файлу."
 
-#: ..\..\Notes\NoteActionRunner.cs:163 ..\..\Notes\NoteActionRunner.cs:184
-#: ..\..\Notes\NoteActionRunner.cs:204 ..\..\Notes\NoteActionRunner.cs:258
-#: ..\..\Ui\MainWindow.Notes.cs:201
-msgid "The file changed. Please try again."
-msgstr "Файл змінився. Спробуйте ще раз."
-
-#: ..\..\Services\MarkdownDownloader.cs:337
+#: Ui/MainWindow.Page.cs:121
 #, csharp-format
-msgid "The file is larger than {0} MB, the most PlanCake downloads."
-msgstr ""
-"Файл більший за {0} МБ, а це найбільший розмір, який завантажує PlanCake."
+msgid "To open a Markdown file, press {0}."
+msgstr "Щоб відкрити файл Markdown, натисніть {0}."
 
-#: ..\..\Cli\CliRunner.cs:263 ..\..\Ui\MainWindow.Opening.cs:253
+#: Ui/MainWindow.Page.cs:122
 #, csharp-format
-msgid "The file was converted from {0} to UTF-8."
-msgstr "Файл перетворено з {0} на UTF-8."
+msgid "To open one from a link, press {0}."
+msgstr "Щоб відкрити файл за посиланням, натисніть {0}."
 
-#: ..\..\Ui\MainWindow.FileFollowing.cs:114
-msgid "The file was not reloaded. Press F5 to reload it."
-msgstr "Файл не перезавантажено. Натисніть F5, щоб перезавантажити його."
+#: Ui/MainWindow.Page.cs:123
+msgid "You can also drag a Markdown file here."
+msgstr "Також можна перетягнути сюди файл Markdown."
 
-#: ..\..\Cli\CliRunner.cs:320
-msgid "The HTML file to write"
-msgstr "HTML-файл, до якого треба записати результат"
-
-#: ..\..\Cli\CliRunner.cs:324
-msgid ""
-"The language of the document, such as en or fr (default: the document "
-"language in the settings)"
-msgstr ""
-"Мова документа, наприклад en або fr (за замовчуванням — мова документа з "
-"налаштувань)"
-
-#: ..\..\Services\UpdateService.cs:347
-msgid "The latest version of PlanCake is one you chose to skip."
-msgstr "Остання версія PlanCake — та, яку ви вирішили пропустити."
-
-#: ..\..\Ui\MainWindow.Links.cs:34
+#: Ui/MainWindow.Page.cs:124
 #, csharp-format
-msgid "The link target does not exist: {0}"
-msgstr "Ціль посилання не існує: {0}"
+msgid "For the user manual, press {0}."
+msgstr "Щоб відкрити посібник користувача, натисніть {0}."
 
-#: ..\..\Cli\CliRunner.cs:219
-msgid "The Markdown file to check for notes"
-msgstr "Файл Markdown, у якому треба перевірити нотатки"
+#: Ui/MainWindow.Page.cs:158 Ui/MainWindow.Page.cs:232
+msgid "No more blocks"
+msgstr "Більше блоків немає"
 
-#: ..\..\Cli\CliRunner.cs:318
-msgid "The Markdown file to export"
-msgstr "Файл Markdown для експорту"
+#: Ui/MainWindow.Settings.cs:183 Ui/MainWindow.cs:217
+msgid "Ready"
+msgstr "Готово"
 
-#: ..\..\Cli\CliRunner.cs:183
-msgid "The Markdown file to list the notes of"
-msgstr "Файл Markdown, нотатки якого треба вивести"
+#: Ui/MainWindow.Settings.cs:216
+#, csharp-format
+msgid "Document language: {0}"
+msgstr "Мова документа: {0}"
 
-#: ..\..\Cli\CliRunner.cs:245
-msgid "The Markdown file to remove every note from"
-msgstr "Файл Markdown, з якого треба видалити всі нотатки"
+#: Ui/MainWindow.Updates.cs:84
+msgid "Check for updates"
+msgstr "Перевірка оновлень"
 
-#: ..\..\Cli\CliRunner.cs:369
-msgid "The marker a note ends with (default: the one in the settings)"
-msgstr "Маркер, яким закінчується нотатка (за замовчуванням — з налаштувань)"
+#: Ui/MainWindow.cs:293
+#, csharp-format
+msgid "Unable to start the document view: {0}"
+msgstr "Не вдалося запустити перегляд документа: {0}"
 
-#: ..\..\Cli\CliRunner.cs:365
-msgid "The marker a note starts with (default: the one in the settings)"
-msgstr "Маркер, яким починається нотатка (за замовчуванням — з налаштувань)"
+#: Ui/MainWindow.cs:425
+#, csharp-format
+msgid "{0} - {1}"
+msgstr "{0} - {1}"
 
-#: ..\..\Ui\SettingsDialog.cs:228
-msgid "The markers cannot be used"
-msgstr "Ці маркери не можна використовувати"
+#: Ui/NoteDialog.cs:54
+msgid "Edit note"
+msgstr "Редагувати нотатку"
 
-#: ..\..\Ui\NoteDialog.cs:110
+#: Ui/NoteDialog.cs:54
+msgid "Add note"
+msgstr "Додати нотатку"
+
+#: Ui/NoteDialog.cs:65
+msgid "Note on:"
+msgstr "Нотатка до:"
+
+#: Ui/NoteDialog.cs:71
+msgid "&Note:"
+msgstr "&Нотатка:"
+
+#: Ui/NoteDialog.cs:121
+msgid "Type a note first."
+msgstr "Спершу введіть нотатку."
+
+#: Ui/NoteDialog.cs:138
 msgid "The note cannot be saved"
 msgstr "Не вдалося зберегти нотатку"
 
-#: ..\..\Notes\NoteActionRunner.cs:126
+#: Ui/OpenLinkDialog.cs:17
+msgid "Open from link"
+msgstr "Відкрити за посиланням"
+
+#: Ui/OpenLinkDialog.cs:20
+msgid "&Link:"
+msgstr "&Посилання:"
+
+#: Ui/OpenLinkDialog.cs:47
+msgid "Please enter a link."
+msgstr "Будь ласка, введіть посилання."
+
+#: Ui/OpenLinkDialog.cs:58
+msgid "Invalid link"
+msgstr "Недопустиме посилання"
+
+#: Ui/OpeningDialog.cs:20
+msgid "Opening a file"
+msgstr "Відкриття файлу"
+
+#: Ui/OpeningDialog.cs:32
 #, csharp-format
-msgid "The note cannot contain {0}, which marks the end of a note."
-msgstr "Нотатка не може містити {0}: це маркер кінця нотатки."
+msgid "Opening {0}…"
+msgstr "Відкривається {0}…"
 
-#: ..\..\Notes\NoteActionRunner.cs:128
+#: Ui/SettingsDialog.cs:66
+msgid "General"
+msgstr "Загальні"
+
+#: Ui/SettingsDialog.cs:68
+msgid "&Interface language:"
+msgstr "Мова &інтерфейсу:"
+
+#: Ui/SettingsDialog.cs:72
+msgid "&Document language:"
+msgstr "Мова &документа:"
+
+#: Ui/SettingsDialog.cs:75
+msgid "&When the file changes on disk:"
+msgstr "Ко&ли файл змінюється на диску:"
+
+#: Ui/SettingsDialog.cs:76
+msgid "Reload it"
+msgstr "Перезавантажувати його"
+
+#: Ui/SettingsDialog.cs:77
+msgid "Ask before reloading it"
+msgstr "Запитувати, чи перезавантажити його"
+
+#: Ui/SettingsDialog.cs:79
+msgid "Ask before deleting a &note"
+msgstr "Запитувати перед &видаленням нотатки"
+
+#: Ui/SettingsDialog.cs:81
+msgid "Ask before checking or unchecking a &task"
+msgstr "Запитувати, перш ніж позначити &завдання або зняти з нього позначку"
+
+#: Ui/SettingsDialog.cs:83
+msgid "Show the notes &list"
+msgstr "Показувати &список нотаток"
+
+#: Ui/SettingsDialog.cs:85
+msgid "Check for &updates on startup"
+msgstr "Перевіряти о&новлення під час запуску"
+
+#: Ui/SettingsDialog.cs:88
+msgid "Check for updates in the &background:"
+msgstr "Перевіряти оновлення у &фоні:"
+
+#: Ui/SettingsDialog.cs:92
+msgid "O&pening marker:"
+msgstr "Відкривальний &маркер:"
+
+#: Ui/SettingsDialog.cs:95
+msgid ""
+"Clo&sing marker (leave empty for a single marker that runs to the end of the "
+"line):"
+msgstr ""
+"Зак&ривальний маркер (залиште порожнім, щоб використовувати один маркер, "
+"який діє до кінця рядка):"
+
+#: Ui/SettingsDialog.cs:100
+msgid "&Enter or a click on a block:"
+msgstr "Enter або клацання на &блоці:"
+
+#: Ui/SettingsDialog.cs:101
+msgid "Adds a note"
+msgstr "Додає нотатку"
+
+#: Ui/SettingsDialog.cs:102
+msgid "Opens the context menu"
+msgstr "Відкриває контекстне меню"
+
+#: Ui/SettingsDialog.cs:108
 #, csharp-format
-msgid "The note cannot contain {0}, which marks the start of a note."
-msgstr "Нотатка не може містити {0}: це маркер початку нотатки."
+msgid "Enter in the note dialo&g ({0} does the other):"
+msgstr "Enter у діалозі но&татки ({0} — навпаки):"
 
-#: ..\..\Notes\NoteActionRunner.cs:129
-msgid "The note cannot contain a line break."
-msgstr "Нотатка не може містити розрив рядка."
+#: Ui/SettingsDialog.cs:109
+msgid "Saves the note"
+msgstr "Зберігає нотатку"
 
-#: ..\..\Notes\NoteActionRunner.cs:124
-msgid "The note is empty."
-msgstr "Нотатка порожня."
+#: Ui/SettingsDialog.cs:110
+msgid "Starts a new line"
+msgstr "Починає новий рядок"
 
-#: ..\..\Notes\NoteActionRunner.cs:109
+#: Ui/SettingsDialog.cs:114
+msgid "Advanced"
+msgstr "Додатково"
+
+#: Ui/SettingsDialog.cs:115
+msgid "Con&vert to UTF-8 on opening"
+msgstr "&Перетворювати на UTF-8 під час відкриття"
+
+#: Ui/SettingsDialog.cs:212
+msgid ""
+"Windows lets only you choose which program opens Markdown files. This button "
+"opens PlanCake's page in Windows Settings, where you can choose PlanCake "
+"for .md and .markdown files."
+msgstr ""
+"Windows дозволяє лише вам вибрати, яка програма відкриває файли Markdown. Ця "
+"кнопка відкриває сторінку PlanCake у Параметрах Windows, де можна вибрати "
+"PlanCake для файлів .md і .markdown."
+
+#: Ui/SettingsDialog.cs:216
+msgid "Choose PlanCake for &Markdown files in Windows Settings..."
+msgstr "Вибрати PlanCake для фа&йлів Markdown у Параметрах Windows..."
+
+#: Ui/SettingsDialog.cs:238
+msgid "A marker cannot start or end with a double quote."
+msgstr "Маркер не може починатися або закінчуватися подвійними лапками."
+
+#: Ui/SettingsDialog.cs:249
+msgid "Once a day"
+msgstr "Раз на день"
+
+#: Ui/SettingsDialog.cs:250
+msgid "Every 3 days"
+msgstr "Раз на 3 дні"
+
+#: Ui/SettingsDialog.cs:251
+msgid "Once a week"
+msgstr "Раз на тиждень"
+
+#: Ui/SettingsDialog.cs:252
+msgid "Once a month"
+msgstr "Раз на місяць"
+
+#: Ui/SettingsDialog.cs:253
+msgid "Never"
+msgstr "Ніколи"
+
+#: Ui/SettingsDialog.cs:339
+msgid "Unable to open Windows Settings."
+msgstr "Не вдалося відкрити Параметри Windows."
+
+#: Ui/SettingsDialog.cs:346
+msgid "The markers cannot be used"
+msgstr "Ці маркери не можна використовувати"
+
+#: Ui/ShortcutsDialog.cs:22 Ui/ShortcutsDialog.cs:26 Ui/ShortcutsDialog.cs:34
+msgid "Keyboard shortcuts"
+msgstr "Комбінації клавіш"
+
+#: Ui/ShortcutsDialog.cs:30
+msgid "Command"
+msgstr "Команда"
+
+#: Ui/ShortcutsDialog.cs:31
+msgid "Shortcut"
+msgstr "Комбінація клавіш"
+
+#: Ui/ShortcutsDialog.cs:76
+msgid "In the document: add a note after a block, or edit a note"
+msgstr "У документі: додати нотатку після блоку або редагувати нотатку"
+
+#: Ui/ShortcutsDialog.cs:77
+msgid "In the document: menu of a block or a note"
+msgstr "У документі: меню блоку або нотатки"
+
+#: Ui/ShortcutsDialog.cs:79
+msgid "In the document: check or uncheck a task"
+msgstr "У документі: позначити завдання або зняти позначку"
+
+#: Ui/ShortcutsDialog.cs:82
+msgid "In the notes list: go to the note in the document"
+msgstr "У списку нотаток: перейти до нотатки в документі"
+
+#: Ui/ShortcutsDialog.cs:83
+msgid "In the notes list: delete the note"
+msgstr "У списку нотаток: видалити нотатку"
+
+#: Ui/ShortcutsDialog.cs:84
+msgid "In the notes list: menu of the note"
+msgstr "У списку нотаток: меню нотатки"
+
+#: Ui/ShortcutsDialog.cs:85
+msgid "Exit"
+msgstr "Вихід"
+
+#: Ui/UpdateAvailableDialog.cs:26
+msgid "A new version of PlanCake is available"
+msgstr "Доступна нова версія PlanCake"
+
+#: Ui/UpdateAvailableDialog.cs:31
 #, csharp-format
 msgid ""
-"The note on line {0} has no closing marker, so it runs to the end of the "
-"file, and a note added here would become part of it. Add the closing marker "
-"in an editor first."
+"PlanCake {0} is available. You have {1}. Would you like to download and "
+"install it now?"
 msgstr ""
-"Нотатка в рядку {0} не має закривального маркера, тому триває до кінця "
-"файлу, і додана тут нотатка стала б її частиною. Спершу додайте закривальний "
-"маркер у редакторі."
+"Доступна версія PlanCake {0}. У вас встановлено {1}. Завантажити й "
+"встановити її зараз?"
 
-#: ..\..\Notes\NoteActionRunner.cs:113
-#, csharp-format
-msgid ""
-"The note on line {0} has no closing marker, so it runs to the end of the "
-"file, and changing it would change the rest of the file too. Add the closing "
-"marker in an editor first."
-msgstr ""
-"Нотатка в рядку {0} не має закривального маркера, тому триває до кінця "
-"файлу, і її зміна змінила б і решту файлу. Спершу додайте закривальний "
-"маркер у редакторі."
+#: Ui/UpdateAvailableDialog.cs:33
+msgid "This is a critical update, so it can't be skipped."
+msgstr "Це критичне оновлення, тому його не можна пропустити."
 
-#: ..\..\Utils\LocalizedText.cs:20
+#: Ui/UpdateAvailableDialog.cs:45
+msgid "Release &notes:"
+msgstr "Примітки до в&ипуску:"
+
+#: Ui/UpdateAvailableDialog.cs:55
+msgid "&Install Update"
+msgstr "&Встановити оновлення"
+
+#: Ui/UpdateAvailableDialog.cs:56
+msgid "&Skip This Version"
+msgstr "&Пропустити цю версію"
+
+#: Ui/UpdateAvailableDialog.cs:57
+msgid "&Remind Me Later"
+msgstr "&Нагадати пізніше"
+
+#: Utils/DialogHelper.cs:43
+msgid "&Yes"
+msgstr "&Так"
+
+#: Utils/DialogHelper.cs:43
+msgid "&No"
+msgstr "&Ні"
+
+#: Utils/LocalizedText.cs:20
 msgid "The opening marker cannot be empty."
 msgstr "Відкривальний маркер не може бути порожнім."
 
-#: ..\..\Cli\CliRunner.cs:203 ..\..\Cli\CliRunner.cs:347
-#, csharp-format
-msgid "The output file cannot be the file itself: {0}"
-msgstr "Вихідний файл не може збігатися з початковим: {0}"
+#: Utils/LocalizedText.cs:21
+msgid "A marker cannot start or end with a space."
+msgstr "Маркер не може починатися або закінчуватися пробілом."
 
-#: ..\..\Ui\MainWindow.Settings.cs:34 ..\..\Ui\MainWindow.Settings.cs:152
-#: ..\..\Ui\MainWindow.NotesList.cs:182
-msgid "The settings could not be saved. They apply until PlanCake is closed."
-msgstr "Не вдалося зберегти налаштування. Вони діятимуть до закриття PlanCake."
+#: Utils/LocalizedText.cs:22
+msgid "A marker cannot contain a line break."
+msgstr "Маркер не може містити розрив рядка."
 
-#: ..\..\Ui\MainWindow.NotesList.cs:103 ..\..\Ui\MainWindow.Notes.cs:317
-msgid "The start of the document"
-msgstr "Початок документа"
+#: Utils/LocalizedText.cs:23
+msgid "The closing marker must differ from the opening marker."
+msgstr "Закривальний маркер має відрізнятися від відкривального."
 
-#: ..\..\Ui\MainWindow.Commands.cs:364
-msgid "The user manual could not be found."
-msgstr "Посібник користувача не знайдено."
-
-#: ..\..\Cli\CliRunner.cs:75
-msgid ""
-"The user manual describes every command: press F1 in the window, or open "
-"help\\<language>\\manual.html in the folder of plancake.exe."
-msgstr ""
-"Усі команди описано в посібнику користувача: натисніть F1 у вікні або "
-"відкрийте help\\<мова>\\manual.html у папці plancake.exe."
-
-#: ..\..\Notes\NoteActionRunner.cs:179 ..\..\Ui\MainWindow.Notes.cs:344
-msgid "There are no notes to delete."
-msgstr "Немає нотаток для видалення."
-
-#: ..\..\Utils\LocalizedText.cs:38
+#: Utils/LocalizedText.cs:37
 #, csharp-format
 msgid ""
 "This file is in {0} but has an invalid byte on line {1}, so it was opened "
@@ -1241,7 +1551,7 @@ msgstr ""
 "відкрито лише для читання і він ніколи не змінюється. Додавати до нього "
 "нотатки не можна."
 
-#: ..\..\Utils\LocalizedText.cs:45
+#: Utils/LocalizedText.cs:44
 #, csharp-format
 msgid ""
 "This file is not in UTF-8 and could not be converted, so it was opened read-"
@@ -1250,7 +1560,15 @@ msgstr ""
 "Цей файл не в UTF-8, і його не вдалося перетворити, тому його відкрито лише "
 "для читання в кодуванні {0}. Додавати до нього нотатки не можна."
 
-#: ..\..\Utils\LocalizedText.cs:58
+#: Utils/LocalizedText.cs:51
+msgid ""
+"The encoding of this file could not be recognized, so it was opened read-"
+"only and is never changed. Notes cannot be added to it."
+msgstr ""
+"Не вдалося розпізнати кодування цього файлу, тому його відкрито лише для "
+"читання, і він ніколи не змінюється. Додавати до нього нотатки не можна."
+
+#: Utils/LocalizedText.cs:57
 #, csharp-format
 msgid ""
 "This file is not in UTF-8, so it was opened read-only as {0}. Notes cannot "
@@ -1261,222 +1579,15 @@ msgstr ""
 "Додавати до нього нотатки не можна. Щоб перетворити його на UTF-8, увімкніть "
 "у налаштуваннях перетворення файлів, записаних не в UTF-8."
 
-#: ..\..\Ui\MainWindow.Links.cs:37
-#, csharp-format
-msgid "This link cannot be opened: {0}"
-msgstr "Не вдається відкрити це посилання: {0}"
-
-#: ..\..\Services\MarkdownDownloader.cs:332
-msgid "This link leads to a web page, not a Markdown file."
-msgstr "Це посилання веде на вебсторінку, а не на файл Markdown."
-
-#: ..\..\Ui\MainWindow.Page.cs:121
-#, csharp-format
-msgid "To open a Markdown file, press {0}."
-msgstr "Щоб відкрити файл Markdown, натисніть {0}."
-
-#: ..\..\Ui\MainWindow.Page.cs:122
-#, csharp-format
-msgid "To open one from a link, press {0}."
-msgstr "Щоб відкрити файл за посиланням, натисніть {0}."
-
-#: ..\..\Ui\NoteDialog.cs:88
-msgid "Type a note first."
-msgstr "Спершу введіть нотатку."
-
-#: ..\..\Services\UpdateService.cs:349
-msgid "Unable to check for updates. Please try again later."
-msgstr "Неможливо перевірити оновлення. Спробуйте пізніше."
-
-#: ..\..\Ui\MainWindow.Notes.cs:311
-msgid "Unable to copy to the clipboard"
-msgstr "Не вдалося скопіювати в буфер обміну"
-
-#: ..\..\Ui\AboutDialog.cs:105
-msgid "Unable to copy to the clipboard."
-msgstr "Не вдалося скопіювати в буфер обміну."
-
-#: ..\..\Ui\AboutDialog.cs:63 ..\..\Ui\AboutDialog.cs:93
-#: ..\..\Ui\MainWindow.Links.cs:82
-#, csharp-format
-msgid "Unable to open {0}"
-msgstr "Не вдалося відкрити {0}"
-
-#: ..\..\Cli\CliRunner.cs:433 ..\..\Ui\MainWindow.Opening.cs:50
-#: ..\..\Ui\MainWindow.Opening.cs:153
-#, csharp-format
-msgid "Unable to open {0}: {1}"
-msgstr "Не вдалося відкрити {0}: {1}"
-
-#: ..\..\Ui\SettingsDialog.cs:215
-msgid "Unable to open Windows Settings."
-msgstr "Не вдалося відкрити Параметри Windows."
-
-#: ..\..\Ui\MainWindow.Commands.cs:82
-msgid "Unable to read the clipboard"
-msgstr "Не вдалося прочитати буфер обміну"
-
-#: ..\..\Ui\MainWindow.Commands.cs:337 ..\..\Ui\MainWindow.Commands.cs:339
-#, csharp-format
-msgid "Unable to reload {0}: {1}"
-msgstr "Не вдалося перезавантажити {0}: {1}"
-
-#: ..\..\Services\MarkdownDownloader.cs:199
-#, csharp-format
-msgid "Unable to save the file to {0}: {1}"
-msgstr "Не вдалося зберегти файл у {0}: {1}"
-
-#: ..\..\Ui\MainWindow.cs:232
-#, csharp-format
-msgid "Unable to start the document view: {0}"
-msgstr "Не вдалося запустити перегляд документа: {0}"
-
-#: ..\..\Cli\CliRunner.cs:304 ..\..\Ui\MainWindow.Commands.cs:287
-#: ..\..\Cli\CliRunner.cs:510
-#, csharp-format
-msgid "Unable to write {0}: {1}"
-msgstr "Не вдалося записати {0}: {1}"
-
-#: ..\..\Notes\NoteActionRunner.cs:292
-#, csharp-format
-msgid "Unable to write the file: {0}"
-msgstr "Не вдалося записати файл: {0}"
-
-#: ..\..\Ui\MainWindow.Notes.cs:179
-msgid "Uncheck task"
-msgstr "Зняти позначку із завдання"
-
-#: ..\..\Ui\HostCommands.cs:126
-msgid "Undo"
-msgstr "Скасувати"
-
-#: ..\..\Notes\NoteActionRunner.cs:304
-msgid "Undone: all notes deleted"
-msgstr "Видалення всіх нотаток скасовано"
-
-#: ..\..\Notes\NoteActionRunner.cs:301
-msgid "Undone: note added"
-msgstr "Додавання нотатки скасовано"
-
-#: ..\..\Notes\NoteActionRunner.cs:303
-msgid "Undone: note deleted"
-msgstr "Видалення нотатки скасовано"
-
-#: ..\..\Notes\NoteActionRunner.cs:302
-msgid "Undone: note edited"
-msgstr "Зміну нотатки скасовано"
-
-#: ..\..\Notes\NoteActionRunner.cs:305
-msgid "Undone: task checked"
-msgstr "Позначення завдання скасовано"
-
-#: ..\..\Notes\NoteActionRunner.cs:306
-msgid "Undone: task unchecked"
-msgstr "Зняття позначки із завдання скасовано"
-
-#: ..\..\Cli\CliRunner.cs:63
-#, csharp-format
-msgid "Unrecognized command: {0}. Did you mean {1}?"
-msgstr "Невідома команда: {0}. Можливо, ви мали на увазі {1}?"
-
-#: ..\..\Cli\CliRunner.cs:59
-#, csharp-format
-msgid "Unrecognized option: {0}"
-msgstr "Невідомий параметр: {0}"
-
-#: ..\..\Ui\HostCommands.cs:167
-msgid "Up Arrow"
-msgstr "Стрілка вгору"
-
-#: ..\..\Services\UpdateService.cs:348
-msgid "Update checks could not be started. The log has the details."
-msgstr "Не вдалося запустити перевірку оновлень. Подробиці записано в журнал."
-
-#: ..\..\Ui\HostCommands.cs:131 ..\..\Ui\MainWindow.Commands.cs:365
-msgid "User manual"
-msgstr "Посібник користувача"
-
-#: ..\..\Utils\LocalizedText.cs:68
+#: Utils/LocalizedText.cs:68
 msgid "User note"
 msgstr "Нотатка користувача"
 
-#: ..\..\Ui\AboutDialog.cs:29
-#, csharp-format
-msgid "Version {0}"
-msgstr "Версія {0}"
-
-#: ..\..\Cli\CliRunner.cs:440
-#, csharp-format
-msgid ""
-"Warning: {0} is in {1} but has an invalid byte on line {2}, which shows as a "
-"replacement character."
-msgstr ""
-"Попередження: файл {0} у кодуванні {1}, але в рядку {2} є недопустимий байт, "
-"його показано символом заміни."
-
-#: ..\..\Cli\CliRunner.cs:445
-#, csharp-format
-msgid ""
-"Warning: the encoding of {0} could not be recognized; what could not be "
-"decoded shows as replacement characters."
-msgstr ""
-"Попередження: не вдалося розпізнати кодування {0}; те, що не вдалося "
-"декодувати, показано символами заміни."
-
-#: ..\..\Cli\CliRunner.cs:466
-#, csharp-format
-msgid ""
-"Warning: the note on line {0} has no closing marker, so it runs to the end "
-"of the file."
-msgstr ""
-"Попередження: нотатка в рядку {0} не має закривального маркера, тому триває "
-"до кінця файлу."
-
-#: ..\..\Program.cs:211
-msgid "WebView2 Runtime not found"
-msgstr "Середовище виконання WebView2 не знайдено"
-
-#: ..\..\Ui\SettingsDialog.Designer.cs:379
-msgid ""
-"Windows lets only you choose which program opens Markdown files. This button "
-"opens PlanCake's page in Windows Settings, where you can choose PlanCake "
-"for .md and .markdown files."
-msgstr ""
-"Windows дозволяє лише вам вибрати, яка програма відкриває файли Markdown. Ця "
-"кнопка відкриває сторінку PlanCake у Параметрах Windows, де можна вибрати "
-"PlanCake для файлів .md і .markdown."
-
-#: ..\..\Cli\CliRunner.cs:186
-msgid "Write to this file (UTF-8 without BOM) instead of the standard output"
-msgstr "Записати в цей файл (UTF-8 без BOM) замість стандартного виводу"
-
-#: ..\..\Ui\MainWindow.Page.cs:123
-msgid "You can also drag a Markdown file here."
-msgstr "Також можна перетягнути сюди файл Markdown."
-
-#: ..\..\Program.cs:208
-#, csharp-format
-msgid "You can download it from {0}. Open the download page now?"
-msgstr "Його можна завантажити з {0}. Відкрити сторінку завантаження зараз?"
-
-#: ..\..\Ui\MainWindow.Commands.cs:20
-#, csharp-format
-msgid "Zoom {0}%"
-msgstr "Масштаб {0}%"
-
-#: ..\..\Ui\MainWindow.Menu.cs:72
-msgid "Zoom &out"
-msgstr "З&меншити масштаб"
-
-#: ..\..\Ui\HostCommands.cs:128
-msgid "Zoom in"
-msgstr "Збільшити масштаб"
-
-#: ..\..\Ui\HostCommands.cs:129
-msgid "Zoom out"
-msgstr "Зменшити масштаб"
-
-#: ..\..\Utils\LocalizedText.cs:68
+#: Utils/LocalizedText.cs:68
 msgctxt "Task check box"
 msgid "Done"
 msgstr "Виконано"
+
+#: Utils/ReleaseNotes.cs:35
+msgid "No release notes were published with this update."
+msgstr "Для цього оновлення примітки до випуску не опубліковано."

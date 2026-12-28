@@ -1,6 +1,7 @@
 using Oire.PlanCake.Services;
 using Oire.PlanCake.Utils;
 using Oire.PlanCake.Utils.Enums;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 
 namespace Oire.PlanCake.Ui;
@@ -12,18 +13,13 @@ internal sealed partial class MainWindow {
     /// (<see cref="UpdateService.DoesBackgroundChecks"/>); another window takes the background
     /// checks over when that one closes.
     /// </summary>
-    protected override void OnShown(EventArgs e) {
-        base.OnShown(e);
-        InitializeUpdates();
-    }
-
     private void InitializeUpdates() {
-        if (_updatesInitialized || StartupFailed || IsDisposed) {
+        if (_updatesInitialized || StartupFailed || _closed) {
             return;
         }
 
         _updatesInitialized = true;
-        _updateService = UpdateService.Create(CurrentUpdateCheckInterval);
+        _updateService = UpdateService.Create(this, CurrentUpdateCheckInterval);
 
         // A window that does not do the background checks may take them over later, reading the
         // interval again then (CurrentUpdateCheckInterval).
@@ -51,7 +47,7 @@ internal sealed partial class MainWindow {
     /// that opened it must finish with the settings the user saw (see <see cref="OnActivated"/>).
     /// </returns>
     private UpdateCheckInterval? CurrentUpdateCheckInterval() {
-        if (StartupFailed || IsDisposed || !IsHandleCreated || !NativeMethods.IsWindowEnabled(Handle)) {
+        if (StartupFailed || _closed || !NativeMethods.IsWindowEnabled(NativeHandle)) {
             return null;
         }
 
@@ -61,7 +57,7 @@ internal sealed partial class MainWindow {
     }
 
     /// <summary>
-    /// Help → Check for updates: an available update shows NetSparkle's window; every other
+    /// Help → Check for updates: an available update shows a window of its own; every other
     /// outcome (up to date, skipped, no network, checks that could not be set up) is said in a
     /// message box.
     /// </summary>
@@ -77,15 +73,15 @@ internal sealed partial class MainWindow {
                 ? await updates.CheckForUpdatesAsync()
                 : UpdateCheckOutcome.Unavailable;
 
-            if (IsDisposed) {
+            if (_closed) {
                 return;
             }
 
             if (UpdateService.Describe(outcome) is { } message) {
                 var icon = outcome is UpdateCheckOutcome.UpToDate or UpdateCheckOutcome.Skipped
-                    ? MessageBoxIcon.Information
-                    : MessageBoxIcon.Warning;
-                DialogHelper.Show(message, _("Check for updates"), MessageBoxButtons.OK, icon);
+                    ? MessageIcon.Information
+                    : MessageIcon.Warning;
+                DialogHelper.Show(message, _("Check for updates"), icon);
                 ReturnFocus();
             }
         } finally {

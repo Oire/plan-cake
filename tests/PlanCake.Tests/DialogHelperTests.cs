@@ -1,5 +1,6 @@
 using AwesomeAssertions;
 using Oire.PlanCake.Utils;
+using WxKit;
 using Xunit;
 
 namespace Oire.PlanCake.Tests;
@@ -14,39 +15,37 @@ public class DialogHelperTests: IDisposable {
     }
 
     [Fact]
-    public void Confirmation_OffersYesAndNo_WithYesAsTheDefault() {
-        var page = DialogHelper.ConfirmationPage("Delete this note?", "Delete note", MessageBoxIcon.Question);
+    public void Confirmation_OffersYesAndNo_AndClosesWithEscape() => Gui.Run(() => {
+        using var dialog = DialogHelper.ConfirmationDialog(null, "Delete this note?", "Delete note", MessageIcon.Question);
 
-        page.Buttons.Should().Equal(TaskDialogButton.Yes, TaskDialogButton.No);
-        page.DefaultButton.Should().Be(TaskDialogButton.Yes);
-        page.Text.Should().Be("Delete this note?");
-        page.Caption.Should().Be("Delete note");
-        page.Icon.Should().NotBeNull();
-    }
-
-    [Fact]
-    public void Confirmation_ClosesWithEscape() =>
-        DialogHelper.ConfirmationPage("Question?", "Title", MessageBoxIcon.Question).AllowCancel.Should().BeTrue();
+        // An OK and Cancel dialog under other names: a Yes and No one has no cancel, so Escape and
+        // the close button would do nothing.
+        dialog.OkLabel.Should().Be("&Yes");
+        dialog.CancelLabel.Should().Be("&No");
+        dialog.Message.Should().Be("Delete this note?");
+        dialog.Style.Should().HaveFlag(MessageDialogStyle.Ok)
+            .And.HaveFlag(MessageDialogStyle.Cancel)
+            .And.HaveFlag(MessageDialogStyle.IconQuestion)
+            .And.NotHaveFlag(MessageDialogStyle.CancelDefault);
+    });
 
     [Fact]
     public void Answer_IsYesOnlyForTheYesButton() {
-        DialogHelper.IsYes(TaskDialogButton.Yes).Should().BeTrue();
-        DialogHelper.IsYes(TaskDialogButton.No).Should().BeFalse();
+        DialogHelper.IsYes(StandardId.Ok).Should().BeTrue();
 
-        // Escape and the close button end the dialog with Cancel.
-        DialogHelper.IsYes(TaskDialogButton.Cancel).Should().BeFalse();
-        DialogHelper.IsYes(null).Should().BeFalse();
+        // No, Escape and the close button all end the dialog with Cancel.
+        DialogHelper.IsYes(StandardId.Cancel).Should().BeFalse();
+        DialogHelper.IsYes(StandardId.No).Should().BeFalse();
+        DialogHelper.IsYes(StandardId.None).Should().BeFalse();
     }
 
-    [Fact]
-    public void Confirmation_InALeftToRightLanguage_IsNotMirrored() =>
-        DialogHelper.ConfirmationPage("Question?", "Title", MessageBoxIcon.Question).RightToLeftLayout.Should().BeFalse();
+    [Theory]
+    [InlineData("en-US", LayoutDirection.LeftToRight)]
+    [InlineData("he-IL", LayoutDirection.RightToLeft)]
+    public void Messages_TakeTheDirectionOfTheLanguage(string language, LayoutDirection expected) {
+        Localization.SetLanguage(language);
 
-    [Fact]
-    public void Confirmation_InHebrew_IsMirrored() {
-        Localization.SetLanguage("he-IL");
-        TextDirection.IsRightToLeft.Should().BeTrue("the Hebrew catalog ships");
-
-        DialogHelper.ConfirmationPage("Question?", "Title", MessageBoxIcon.Question).RightToLeftLayout.Should().BeTrue();
+        // Windows' message boxes have no window to take it from but the application.
+        Gui.Run(() => Application.LayoutDirection.Should().Be(expected));
     }
 }

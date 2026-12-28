@@ -1,17 +1,39 @@
+using System.Buffers.Binary;
+using System.Drawing;
 using System.Runtime.InteropServices;
-using GetText.WindowsForms;
 using Oire.PlanCake.Notes;
 using Oire.PlanCake.Rendering;
 using Oire.PlanCake.Services;
 using Oire.PlanCake.Utils;
-using Oire.WinForms.NativeControls;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 using App = Oire.PlanCake.Utils.Constants.App;
+using SingleInstance = Oire.PlanCake.Utils.SingleInstance;
+using Size = WxKit.Size;
 
 namespace Oire.PlanCake.Ui;
 
-internal sealed partial class MainWindow: Form {
+/// <summary>
+/// PlanCake's window: the document beside the list of its notes, a menu bar and a status bar.
+/// </summary>
+internal sealed partial class MainWindow: Frame {
+    /// <summary>The narrowest the document gets, in logical pixels.</summary>
+    private const int MinimumDocumentWidth = 200;
+
+    /// <summary>The narrowest the notes list gets, in logical pixels.</summary>
+    private const int MinimumListWidth = 150;
+
+    /// <summary>The width of the notes list in a first window, in logical pixels.</summary>
+    private const int DefaultListWidth = 316;
+
+    private readonly Panel mainPanel;
+    private readonly SplitterWindow splitContainer;
+    private readonly DocumentView documentView;
+    private readonly Panel notesPanel;
+    private readonly StaticText notesLabel;
+    private readonly NotesListView notesList;
+
     /// <summary>The page the document view shows, from the <c>web</c> folder.</summary>
     private const string PageFile = "index.html";
 
@@ -25,14 +47,11 @@ internal sealed partial class MainWindow: Form {
 
     private readonly string? _initialFile;
 
-    /// <summary>The designer's texts, kept so a language switch translates from English again.</summary>
-    private readonly ObjectPropertiesStore _localizationStore = new();
-
     /// <summary>The menu items whose enabled state depends on the window's state, and when they are enabled.</summary>
-    private readonly List<(NativeMenuItemSpec Item, Func<bool> IsEnabled)> _menuEnabledWhen = [];
+    private readonly List<(MenuItemSpec Item, Func<bool> IsEnabled)> _menuEnabledWhen = [];
 
     /// <summary>The menu items with a check mark, and when they are checked.</summary>
-    private readonly List<(NativeMenuItemSpec Item, Func<bool> IsChecked)> _menuCheckedWhen = [];
+    private readonly List<(MenuItemSpec Item, Func<bool> IsChecked)> _menuCheckedWhen = [];
 
     /// <summary>The files visited in this window, for Back and Forward.</summary>
     private readonly NavigationHistory _history = new();
@@ -89,17 +108,20 @@ internal sealed partial class MainWindow: Form {
     /// </summary>
     private bool _showNotesList = Config.General.ShowNotesList;
 
-    /// <summary>The window's menu bar, attached once the window has a handle.</summary>
-    private NativeMenuBar? _menuBar;
-
     /// <summary>Picks the menu bar's keys (Alt+letter, Alt alone, F10) out of those pressed in the document.</summary>
     private readonly MenuKeys _menuKeys = new();
 
-    /// <summary>The context menu of the notes list: Edit note, Delete note.</summary>
-    private NativeContextMenu? _notesListMenu;
+    /// <summary>The notes the rows of the list show, in the same order.</summary>
+    private IReadOnlyList<RenderedNote> _listedNotes = [];
 
-    /// <summary>The list window and the name last given to it for MSAA.</summary>
-    private (IntPtr Handle, string Name)? _notesListName;
+    /// <summary>The width of the notes list, kept while the list is hidden.</summary>
+    private int _notesListWidth;
+
+    /// <summary>Where the window is while it is neither maximized nor minimized.</summary>
+    private Rect _normalBounds;
+
+    /// <summary>True once the window has begun to close: nothing may touch its controls any more.</summary>
+    private bool _closed;
 
     /// <summary>Watches <see cref="_file"/> for changes made outside PlanCake.</summary>
     private FileWatcher? _watcher;
@@ -152,38 +174,95 @@ internal sealed partial class MainWindow: Form {
     /// <summary>True while Help → Check for updates is checking: a second request is ignored.</summary>
     private bool _checkingUpdates;
 
-    public MainWindow() : this(null) { }
-
+    /// <summary>Makes the window, without showing it; <see cref="Open"/> does.</summary>
     /// <param name="initialFile">The file to open once the window is up, from the command line.</param>
-    internal MainWindow(string? initialFile) {
-        InitializeComponent();
-
-        // Walks the control tree and translates every text property through the gettext
-        // catalog. Designer-set strings are therefore written in English and translated here;
-        // strings built at run time go through _() instead.
-        Localizer.Localize(this, Utils.Localization.Catalog, _localizationStore);
+    public MainWindow(string? initialFile = null) : base(null, App.Name) {
+        Name = "MainWindow";
         TextDirection.Apply(this);
+        MinSize = FromDip(new Size(500, 360));
+        ClientSize = FromDip(new Size(1000, 700));
 
         // The .ico holds every size from 16 to 256 pixels, so the title bar and Alt+Tab each get
-        // a sharp one; the exe's own icon (ApplicationIcon) is not what a form shows.
-        using (var iconStream = typeof(MainWindow).Assembly.GetManifestResourceStream("PlanCake.ico")) {
-            if (iconStream is not null) {
-                Icon = new Icon(iconStream);
-            }
-        }
+        // a sharp one; the exe's own icon (ApplicationIcon) is not what a window shows.
+        Icons = LoadIcons();
+
+        mainPanel = new Panel(this) { Name = "mainPanel" };
+        splitContainer = new SplitterWindow(mainPanel, style: SplitterWindowStyle.LiveUpdate) {
+            Name = "splitContainer",
+            MinimumPaneSize = FromDip(Math.Min(MinimumDocumentWidth, MinimumListWidth)),
+
+            // The document takes what the window gains or loses; the list keeps its width.
+            SashGravity = 1.0,
+        };
+        documentView = new DocumentView(splitContainer);
+        notesPanel = new Panel(splitContainer) { Name = "notesPanel" };
+        notesLabel = new StaticText(notesPanel, String.Empty) { Name = "notesLabel" };
+        notesList = new NotesListView(notesPanel);
+
+        var notesLayout = new BoxSizer(Orientation.Vertical);
+        notesLayout.Add(notesLabel, SizerFlags.Default.Border(Direction.All, FromDip(3)));
+        notesLayout.Add(notesList, new SizerFlags(1).Expand());
+        notesPanel.Sizer = notesLayout;
+
+        var layout = new BoxSizer(Orientation.Vertical);
+        layout.Add(splitContainer, new SizerFlags(1).Expand());
+        mainPanel.Sizer = layout;
 
         _initialFile = initialFile;
-        _announcer = new StatusAnnouncer(statusStrip, statusLabel);
+        _announcer = new StatusAnnouncer(this, new LiveRegion(mainPanel));
+        CreateStatusBar();
+
+        // The menus have no help texts, and an empty one would take the last message away.
+        StatusBarPane = -1;
+        SetStatusText(_("Ready"));
+
         documentView.MessageReceived += OnPageMessage;
         documentView.AcceleratorKeyDown += OnDocumentAcceleratorKeyDown;
         documentView.AcceleratorKeyUp += OnDocumentAcceleratorKeyUp;
+        documentView.TabbedOut += OnTabbedOutOfDocument;
         SetUpNotesList();
+        MenuBar = BuildMenuSpec().CreateMenuBar();
 
-        // Drops on the document itself arrive as a page message (the browser handles them);
-        // these cover the rest of the window.
-        AllowDrop = true;
-        DragEnter += OnWindowDragEnter;
-        DragDrop += OnWindowDragDrop;
+        // Whichever menu opens, and before its items are read.
+        MenuOpened += (_, e) => {
+            e.Skip();
+            RefreshMenuState();
+        };
+        CharHook += OnCharHook;
+        Activated += OnActivated;
+        Moved += OnMovedOrSized;
+        SizeChanged += OnMovedOrSized;
+        Closing += OnClosing;
+        SetUpDragAndDrop();
+    }
+
+    /// <summary>Every size of the icon, for Windows to take the one it needs from.</summary>
+    private static List<WxKit.Icon> LoadIcons() {
+        var icons = new List<WxKit.Icon>();
+        using var stream = typeof(MainWindow).Assembly.GetManifestResourceStream("PlanCake.ico");
+
+        if (stream is null) {
+            return icons;
+        }
+
+        WxKit.Image.AddIconHandler();
+
+        // The number of images is in the header of an icon file.
+        Span<byte> header = stackalloc byte[6];
+        stream.ReadExactly(header);
+        var count = BinaryPrimitives.ReadUInt16LittleEndian(header[4..]);
+
+        for (var index = 0; index < count; index++) {
+            stream.Position = 0;
+            using var image = WxKit.Image.FromStream(stream, BitmapType.Icon, index);
+
+            if (image is not null) {
+                using var bitmap = new WxKit.Bitmap(image);
+                icons.Add(WxKit.Icon.FromBitmap(bitmap));
+            }
+        }
+
+        return icons;
     }
 
     /// <summary>
@@ -192,47 +271,28 @@ internal sealed partial class MainWindow: Form {
     /// </summary>
     internal bool StartupFailed { get; private set; }
 
-    protected override void OnHandleCreated(EventArgs e) {
-        base.OnHandleCreated(e);
-
-        // The menu needs the window's handle; a recreated handle (a right-to-left switch) gets
-        // the menu attached again.
-        _menuBar ??= new NativeMenuBar(this);
-        _menuBar.Attach(BuildMenuSpec());
-    }
-
     /// <summary>
-    /// The native menu reads each item's state from its spec when a menu opens; <c>WM_INITMENU</c>
-    /// comes once before any of them, when the menu bar is entered by keyboard or mouse.
+    /// Shows the window, starts the browser in it, opens the file from the command line, and sets
+    /// up the update checks.
     /// </summary>
-    protected override void WndProc(ref Message m) {
-        const int WM_INITMENU = 0x0116;
-
-        if (m.Msg == WM_INITMENU) {
-            RefreshMenuState();
-        }
-
-        base.WndProc(ref m);
-    }
-
-    protected override async void OnLoad(EventArgs e) {
-        // The window is not shown yet: it opens where and as large as this says.
+    public async void Open() {
         PlaceWindow();
-        base.OnLoad(e);
-        NameNotesList();
+        Show();
+        InitializeUpdates();
 
         try {
             await documentView.InitializeAsync();
             documentView.ZoomFactor = Config.Window.Zoom / 100.0;
             documentView.Navigate(PageFile);
+        } catch (Exception) when (_closed) {
+            return;
         } catch (Exception ex) {
             Log.Error(ex, "Unable to start the document view");
             StartupFailed = true;
             DialogHelper.Show(
                 _("Unable to start the document view: {0}", ex.Message),
                 _("Error"),
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
+                MessageIcon.Error
             );
             Close();
 
@@ -250,40 +310,68 @@ internal sealed partial class MainWindow: Form {
     /// <summary>
     /// Opens the window where the last one closed (<see cref="Config.SectionWindow"/>), moved onto a
     /// screen that is still there, maximized if it was, with the notes list as wide as it was. A
-    /// first window fits the screen it opens on instead: the designer's size is taller than a
+    /// first window fits the screen it opens on instead: its own size is taller than a
     /// 1080p screen at 150%, which hid the status bar behind the taskbar.
     /// </summary>
     private void PlaceWindow() {
         var saved = Config.Window;
-        var primary = Screen.PrimaryScreen;
-        var workAreas = Screen.AllScreens
-            .OrderBy(screen => screen.Equals(primary) ? 0 : 1)
-            .Select(screen => screen.WorkingArea)
+        var workAreas = Display.All
+            .OrderBy(display => display.IsPrimary ? 0 : 1)
+            .Select(display => ToRectangle(display.WorkArea))
             .ToList();
         var bounds = WindowPlacement.Restore(
-            new Rectangle(saved.Left, saved.Top, saved.Width, saved.Height), workAreas, MinimumSize
+            new Rectangle(saved.Left, saved.Top, saved.Width, saved.Height),
+            workAreas,
+            new System.Drawing.Size(MinSize.Width, MinSize.Height)
         );
 
         if (bounds is { } restored) {
-            StartPosition = FormStartPosition.Manual;
-            Bounds = restored;
+            Rect = new Rect(restored.X, restored.Y, restored.Width, restored.Height);
         } else {
-            // The designer's size was centered when the handle was made.
-            Size = WindowPlacement.FirstRunSize(Size, Screen.FromPoint(Cursor.Position).WorkingArea);
-            CenterToScreen();
+            var workArea = ToRectangle((Display.FromPoint(Mouse.Position) ?? Display.Primary).WorkArea);
+            var size = WindowPlacement.FirstRunSize(new System.Drawing.Size(Size.Width, Size.Height), workArea);
+            Rect = new Rect(
+                workArea.X + (workArea.Width - size.Width) / 2,
+                workArea.Y + (workArea.Height - size.Height) / 2,
+                size.Width,
+                size.Height
+            );
         }
 
-        var available = splitContainer.Width - splitContainer.SplitterWidth;
+        _normalBounds = Rect;
+        Layout();
 
+        // Laid out at its full width first: the splitter can then take any place it is given.
         if (WindowPlacement.SplitterDistance(
-                available, saved.NotesListWidth, splitContainer.Panel2MinSize, splitContainer.Panel1MinSize
+                PaneWidth, saved.NotesListWidth, FromDip(MinimumListWidth), FromDip(MinimumDocumentWidth)
             ) is { } distance) {
-            splitContainer.SplitterDistance = distance;
+            _notesListWidth = PaneWidth - distance;
+
+            if (IsNotesListVisible) {
+                splitContainer.SashPosition = distance;
+            }
         }
 
         if (bounds is not null && saved.Maximized) {
-            WindowState = FormWindowState.Maximized;
+            IsMaximized = true;
         }
+    }
+
+    private static Rectangle ToRectangle(Rect rect) => new(rect.X, rect.Y, rect.Width, rect.Height);
+
+    /// <summary>Remembers the window's normal bounds, for <see cref="SaveWindowPlacement"/>, and tells the browser.</summary>
+    private void OnMovedOrSized(object? sender, NativeEventArgs e) {
+        e.Skip();
+
+        if (_closed) {
+            return;
+        }
+
+        if (!IsMaximized && !IsMinimized) {
+            _normalBounds = Rect;
+        }
+
+        documentView.NotifyMoved();
     }
 
     /// <summary>
@@ -292,20 +380,18 @@ internal sealed partial class MainWindow: Form {
     /// hidden) and the zoom.
     /// </summary>
     private void SaveWindowPlacement() {
-        var normal = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
-        var listWidth = IsNotesListVisible
-            ? splitContainer.Width - splitContainer.SplitterWidth - splitContainer.SplitterDistance
-            : Config.Window.NotesListWidth;
+        var normal = _normalBounds;
+        var listWidth = IsNotesListVisible ? PaneWidth - splitContainer.SashPosition : Config.Window.NotesListWidth;
         var zoom = documentView.IsInitialized
             ? (int)Math.Round(documentView.ZoomFactor * 100)
             : Config.Window.Zoom;
 
         var window = new Config.SectionWindow {
-            Left = normal.Left,
-            Top = normal.Top,
+            Left = normal.X,
+            Top = normal.Y,
             Width = normal.Width,
             Height = normal.Height,
-            Maximized = WindowState == FormWindowState.Maximized,
+            Maximized = IsMaximized,
             NotesListWidth = listWidth,
             Zoom = zoom,
         };
@@ -316,7 +402,7 @@ internal sealed partial class MainWindow: Form {
     }
 
     private static void ShowError(string message) =>
-        DialogHelper.Show(message, _("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+        DialogHelper.Show(message, _("Error"), MessageIcon.Error);
 
     private void FocusDocument() {
         if (documentView.IsInitialized) {
@@ -336,22 +422,33 @@ internal sealed partial class MainWindow: Form {
 
     /// <summary>The window title: the open file's name, then the program's.</summary>
     private void UpdateTitle() =>
-        Text = _file is null ? App.Name : _("{0} - {1}", Path.GetFileName(_file.Path), App.Name);
+        Title = _file is null ? App.Name : _("{0} - {1}", Path.GetFileName(_file.Path), App.Name);
 
-    protected override void OnFormClosed(FormClosedEventArgs e) {
+    /// <summary>
+    /// Runs <paramref name="action"/> once the event being handled is over, unless the window has
+    /// closed by then. Everything that may open a dialog or a menu from inside a WebView2 event
+    /// goes through here: a nested message loop there re-enters the browser.
+    /// </summary>
+    private void Defer(Action action) => Application.TryPost(() => {
+        if (!_closed) {
+            action();
+        }
+    });
+
+    private void OnClosing(object? sender, CloseEventArgs e) {
+        // Lets the window go, once this returns.
+        e.Skip();
+
+        if (_closed) {
+            return;
+        }
+
         if (!StartupFailed) {
             SaveWindowPlacement();
         }
 
+        _closed = true;
         _download?.Cancel();
-        documentView.MessageReceived -= OnPageMessage;
-        documentView.AcceleratorKeyDown -= OnDocumentAcceleratorKeyDown;
-        documentView.AcceleratorKeyUp -= OnDocumentAcceleratorKeyUp;
-        notesList.ItemActivate -= OnNotesListItemActivate;
-        notesList.KeyDown -= OnNotesListKeyDown;
-        notesList.GotFocus -= OnNotesListGotFocus;
-        DragEnter -= OnWindowDragEnter;
-        DragDrop -= OnWindowDragDrop;
 
         if (_watcher is { } watcher) {
             watcher.FileChanged -= OnWatchedFileChanged;
@@ -363,13 +460,7 @@ internal sealed partial class MainWindow: Form {
         _instance = null;
         _updateService?.Dispose();
         _updateService = null;
-
-        // Before the handles go: the menus need the windows they belong to while they are released.
-        _menuBar?.Dispose();
-        _menuBar = null;
-        _notesListMenu?.Dispose();
-        _notesListMenu = null;
-        base.OnFormClosed(e);
+        documentView.CloseBrowser();
     }
 
     private static class NativeMethods {

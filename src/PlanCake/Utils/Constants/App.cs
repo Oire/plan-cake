@@ -4,16 +4,16 @@ namespace Oire.PlanCake.Utils.Constants;
 /// Application-wide identity and path constants.
 /// </summary>
 /// <remarks>
-/// Named <c>App</c> rather than <c>Application</c> on purpose: with
-/// <c>UseWindowsForms</c> and implicit usings, an <c>Application</c> in this
-/// namespace shadows <see cref="System.Windows.Forms.Application"/> inside every
-/// file that imports it, and the resulting errors are confusing. Import it as
+/// Named <c>App</c> rather than <c>Application</c> on purpose: an <c>Application</c>
+/// in this namespace would clash with <see cref="WxKit.Application"/> in every file
+/// that imports both, and the resulting errors are confusing. Import it as
 /// <c>using App = Oire.PlanCake.Utils.Constants.App;</c> where needed.
 /// </remarks>
 internal static class App {
     /// <summary>
-    /// Product name. Drives the data folder, the config file name and the gettext catalog
-    /// name (<c>locale/&lt;code&gt;/PlanCake.mo</c>); the translation scripts read it from here.
+    /// Product name. Drives the data folder and the config file name, and is the gettext
+    /// catalogs' name too (<c>locale/&lt;code&gt;/PlanCake.po</c>, <c>WxKitTranslationDomain</c> in
+    /// the project file).
     /// </summary>
     public const string Name = "PlanCake";
     public const string ManufacturerNameShort = "Oire";
@@ -56,21 +56,15 @@ internal static class App {
     public const string SystemLanguageName = "System";
 
     /// <summary>
-    /// Where the gettext catalogs live at run time. Resolved against
-    /// <see cref="AppContext.BaseDirectory"/> rather than the current directory: a shortcut
-    /// or a file association can start the process anywhere.
-    /// </summary>
-    public static readonly string LocalesFolder = Path.Combine(AppContext.BaseDirectory, "locale");
-
-    /// <summary>
     /// Where the user manual lives at run time, one <c>&lt;language&gt;\manual.html</c> per
-    /// language; resolved against <see cref="AppContext.BaseDirectory"/> like <see cref="LocalesFolder"/>.
+    /// language. Resolved against <see cref="AppContext.BaseDirectory"/> rather than the current
+    /// directory: a shortcut or a file association can start the process anywhere.
     /// </summary>
     public static readonly string HelpFolder = Path.Combine(AppContext.BaseDirectory, "help");
 
     /// <summary>
     /// Where the page the document view shows lives at run time (<c>index.html</c>, <c>app.js</c>,
-    /// …); resolved against <see cref="AppContext.BaseDirectory"/> like <see cref="LocalesFolder"/>.
+    /// …); resolved against <see cref="AppContext.BaseDirectory"/> like <see cref="HelpFolder"/>.
     /// </summary>
     public static readonly string WebFolder = Path.Combine(AppContext.BaseDirectory, "web");
 

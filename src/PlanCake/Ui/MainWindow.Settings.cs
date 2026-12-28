@@ -1,7 +1,7 @@
-using GetText.WindowsForms;
 using Oire.PlanCake.Notes;
 using Oire.PlanCake.Utils;
 using Serilog;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
 
 namespace Oire.PlanCake.Ui;
@@ -21,8 +21,8 @@ internal sealed partial class MainWindow {
         // cannot be read keeps the settings in memory, never the defaults, for the dialog to show.
         Config.Reload();
 
-        using (var dialog = new SettingsDialog()) {
-            if (dialog.ShowDialog(this) == DialogResult.OK) {
+        using (var dialog = new SettingsDialog(this)) {
+            if (dialog.ShowModal() == StandardId.Ok) {
                 saveFailed = dialog.SaveFailed;
             }
         }
@@ -54,17 +54,21 @@ internal sealed partial class MainWindow {
     /// before the action that opened it (a note written, notes deleted after a question) has run,
     /// and that action must finish with the settings, and the render, the user saw.
     /// </remarks>
-    protected override void OnActivated(EventArgs e) {
-        base.OnActivated(e);
+    private void OnActivated(object? sender, ActivateEventArgs e) {
+        // The window itself puts the focus back where it was.
+        e.Skip();
 
-        if (!StartupFailed && !IsDisposed && IsHandleCreated) {
-            BeginInvoke(ReloadSettingsIfChanged);
+        if (!e.IsActive) {
+            // An Alt pressed here and released in another window does not enter this window's menu.
+            _menuKeys.Reset();
+        } else if (!StartupFailed) {
+            Defer(ReloadSettingsIfChanged);
         }
     }
 
     private void ReloadSettingsIfChanged() {
         // While a file opens, the next activation applies them.
-        if (StartupFailed || IsDisposed || _opening) {
+        if (StartupFailed || _closed || _opening) {
             return;
         }
 
@@ -116,9 +120,9 @@ internal sealed partial class MainWindow {
             Utils.Localization.SetLanguage(general.Language);
             Log.Information("Interface language set to {Language}", general.Language);
 
-            // Out of the menu command first: a switch of direction recreates the window's handle.
-            // The new render that comes with it shows the other changes too.
-            BeginInvoke(ApplyLocalization);
+            // Out of the menu command first: it replaces the menu bar the command came from. The new
+            // render that comes with it shows the other changes too.
+            Defer(ApplyLocalization);
             needsRender = false;
         }
 
@@ -152,24 +156,34 @@ internal sealed partial class MainWindow {
             ShowError(_("The settings could not be saved. They apply until PlanCake is closed."));
         }
 
-        // Switches the language (out of the menu command: a switch of direction recreates the
-        // window's handle) and applies whatever else changed in the file.
+        // Switches the language (out of the menu command, whose menu bar it replaces) and applies
+        // whatever else changed in the file.
         ApplySettings(before);
     }
 
     /// <summary>
-    /// Translates the window into the current interface language, as SIC does: the designer's
-    /// texts from English again, the direction, what the walk of the controls does not reach (the
-    /// list's columns and name, the menu, the title), the page chrome, and a new render, whose
-    /// notes carry the localized "User note" label.
+    /// Translates the window into the current interface language: its direction, the notes list,
+    /// the menu, the title, the page chrome, and a new render, whose notes carry the localized
+    /// "User note" label. Internal for the tests.
     /// </summary>
-    private void ApplyLocalization() {
-        Localizer.Revert(this, _localizationStore);
-        Localizer.Localize(this, Utils.Localization.Catalog, _localizationStore);
+    internal void ApplyLocalization() {
         TextDirection.Apply(this);
+
+        // What is made in a window takes its direction then, and not from a later change. The
+        // document keeps its own (see DocumentView).
+        foreach (var window in (Window?[])[mainPanel, splitContainer, notesPanel, notesLabel, StatusBar]) {
+            if (window is not null) {
+                window.LayoutDirection = LayoutDirection;
+                window.Refresh();
+            }
+        }
+
+        notesList.SetDirection(LayoutDirection);
         LocalizeNotesList();
-        _menuBar?.Attach(BuildMenuSpec());
-        _notesListMenu?.Rebuild(NotesListMenuSpec(EditSelectedNote, DeleteSelectedNote));
+        SetStatusText(_("Ready"));
+        MenuBar = BuildMenuSpec().CreateMenuBar();
+        notesPanel.Layout();
+        mainPanel.Layout();
         UpdateTitle();
 
         if (_pageReady) {

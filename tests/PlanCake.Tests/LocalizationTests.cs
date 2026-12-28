@@ -1,8 +1,7 @@
-using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using AwesomeAssertions;
-using GetText;
 using Oire.PlanCake.Utils;
 using Oire.PlanCake.Utils.Constants;
 using Xunit;
@@ -10,7 +9,7 @@ using Xunit;
 namespace Oire.PlanCake.Tests;
 
 [Collection(LocalizationCollection.Name)]
-public class LocalizationTests: IDisposable {
+public partial class LocalizationTests: IDisposable {
     public void Dispose() {
         Localization.SetLanguage("en-US");
         GC.SuppressFinalize(this);
@@ -51,14 +50,33 @@ public class LocalizationTests: IDisposable {
     [Theory]
     [MemberData(nameof(ShippedLanguages))]
     public void ShippedCatalog_TranslatesEveryMessageOfTheTemplate(string language) {
-        var catalog = new Catalog(App.Name, App.LocalesFolder, new CultureInfo(language));
+        var messages = ReadMessages(Path.Combine(language, $"{App.Name}.po"));
 
-        // The empty ID is the catalog's header, not a message.
-        var messages = catalog.Translations.Where(entry => entry.Key.Length > 0).ToList();
+        messages.Keys.Should()
+            .BeEquivalentTo(ReadMessages("messages.pot").Keys, "a message the {0} catalog lacks shows in English", language);
+        messages.Where(message => message.Value.Translations.Count == 0 || message.Value.Translations.Contains(String.Empty))
+            .Select(message => message.Key).Should().BeEmpty("an empty translation shows in English");
+    }
 
-        messages.Select(entry => entry.Key).Should()
-            .BeEquivalentTo(TemplateMessageIds(), "a message the {0} catalog lacks shows in English", language);
-        messages.SelectMany(entry => entry.Value).Should().NotContain(String.Empty);
+    [Theory]
+    [MemberData(nameof(ShippedLanguages))]
+    public void ShippedCatalog_HasNoFuzzyEntries(string language) {
+        // A compiled catalog leaves a fuzzy entry out, so the text would show in English while the
+        // catalog looks translated.
+        File.ReadLines(Path.Combine(LocaleFolder(), language, $"{App.Name}.po"))
+            .Where(line => line.StartsWith("#,", StringComparison.Ordinal) && line.Contains("fuzzy", StringComparison.Ordinal))
+            .Should().BeEmpty();
+    }
+
+    [Theory]
+    [MemberData(nameof(ShippedLanguages))]
+    public void ShippedCatalog_KeepsThePlaceholdersOfEveryMessage(string language) {
+        foreach (var (source, translations) in ReadMessages(Path.Combine(language, $"{App.Name}.po")).Values) {
+            foreach (var translation in translations) {
+                Placeholders(translation).Except(Placeholders(source)).Should()
+                    .BeEmpty("\"{0}\" has no such argument, and formatting \"{1}\" would throw", source, translation);
+            }
+        }
     }
 
     [Theory]
@@ -85,40 +103,58 @@ public class LocalizationTests: IDisposable {
         _ => language.ToUpperInvariant(),
     };
 
-    /// <summary>
-    /// The message IDs of <c>locale/messages.pot</c> in the source tree (found from this file's
-    /// path, so the tests find it whatever their output folder). A message with a context
-    /// (<c>_p</c>) is keyed as the catalog keys it: the context, U+0004, then the ID.
-    /// </summary>
-    private static HashSet<string> TemplateMessageIds([CallerFilePath] string testFile = "") {
-        var root = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(testFile)))!;
-        var template = Path.Combine(root, "src", "PlanCake", "locale", "messages.pot");
-        var ids = new HashSet<string>(StringComparer.Ordinal);
-        StringBuilder? current = null;
-        string? context = null;
+    private static IEnumerable<string> Placeholders(string text) =>
+        Placeholder().Matches(text).Select(match => match.Value);
 
-        foreach (var line in File.ReadLines(template).Append(String.Empty)) {
-            if (line.StartsWith("msgctxt ", StringComparison.Ordinal)) {
-                context = Unquote(line["msgctxt ".Length..]);
+    [GeneratedRegex(@"\{\d+(:[^}]*)?\}")]
+    private static partial Regex Placeholder();
+
+    /// <summary>
+    /// <c>src/PlanCake/locale</c> in the source tree, found from this file's path, so the tests
+    /// find it whatever their output folder.
+    /// </summary>
+    private static string LocaleFolder([CallerFilePath] string testFile = "") => Path.Combine(
+        Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(testFile)))!, "src", "PlanCake", "locale"
+    );
+
+    /// <summary>
+    /// The messages of a template or a catalog, each with its translations (one for each plural
+    /// form) and its source text, the plural included. The key is the message ID, with U+0004 between a context (<c>_p</c>) and the ID.
+    /// </summary>
+    private static Dictionary<string, (string Source, List<string> Translations)> ReadMessages(string file) {
+        var path = Path.Combine(LocaleFolder(), file);
+        var messages = new Dictionary<string, (string Source, List<string> Translations)>(StringComparer.Ordinal);
+        var context = String.Empty;
+        var id = new StringBuilder();
+        var plural = new StringBuilder();
+        List<StringBuilder> translations = [];
+        StringBuilder? current = null;
+
+        foreach (var line in File.ReadLines(path).Append(String.Empty)) {
+            if (line.StartsWith('"')) {
+                current?.Append(Unquote(line));
+            } else if (line.StartsWith("msgctxt ", StringComparison.Ordinal)) {
+                context = Unquote(line["msgctxt ".Length..]) + '\u0004';
             } else if (line.StartsWith("msgid ", StringComparison.Ordinal)) {
-                var prefix = context is null ? String.Empty : context + '\u0004';
-                current = new StringBuilder(prefix + Unquote(line["msgid ".Length..]));
-                context = null;
-            } else if (current is not null && line.StartsWith('"')) {
-                current.Append(Unquote(line));
-            } else if (current is not null) {
+                current = id = new StringBuilder(context + Unquote(line["msgid ".Length..]));
+            } else if (line.StartsWith("msgid_plural ", StringComparison.Ordinal)) {
+                current = plural = new StringBuilder(Unquote(line["msgid_plural ".Length..]));
+            } else if (line.StartsWith("msgstr", StringComparison.Ordinal)) {
+                current = new StringBuilder(Unquote(line[(line.IndexOf(' ', StringComparison.Ordinal) + 1)..]));
+                translations.Add(current);
+            } else if (line.Length == 0) {
                 // The header's empty ID is not a message.
-                if (current.Length > 0) {
-                    ids.Add(current.ToString());
+                if (id.Length > 0) {
+                    messages.Add(id.ToString(), ($"{id}\n{plural}", [.. translations.Select(text => text.ToString())]));
                 }
 
-                current = null;
+                (context, id, plural, translations, current) = (String.Empty, new StringBuilder(), new StringBuilder(), [], null);
             }
         }
 
-        ids.Should().NotBeEmpty("{0} holds the messages", template);
+        messages.Should().NotBeEmpty("{0} holds the messages", path);
 
-        return ids;
+        return messages;
     }
 
     /// <summary>A quoted PO string without its quotes and escapes (<c>\"</c>, <c>\\</c>, <c>\n</c>, <c>\t</c>).</summary>

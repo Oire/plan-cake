@@ -1,10 +1,13 @@
-using System.ComponentModel;
+using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Web.WebView2.Core;
-using Microsoft.Web.WebView2.WinForms;
 using Oire.PlanCake.Utils;
 using Serilog;
+using WxKit;
 using App = Oire.PlanCake.Utils.Constants.App;
+using Point = System.Drawing.Point;
+using Size = System.Drawing.Size;
 
 namespace Oire.PlanCake.Ui;
 
@@ -21,12 +24,26 @@ internal sealed class PageMessageEventArgs(string type, JsonElement message, IRe
     public IReadOnlyList<string> Files { get; } = files;
 }
 
+/// <summary>An accelerator key pressed or released while the document has the focus.</summary>
+/// <param name="keyData">The key with the modifiers held down.</param>
+internal sealed class DocumentKeyEventArgs(Keys keyData): EventArgs {
+    public Keys KeyData { get; } = keyData;
+
+    /// <summary>Set it to keep the key from the page.</summary>
+    public bool Handled { get; set; }
+}
+
 /// <summary>
 /// Hosts the WebView2 that shows the rendered document, and carries JSON messages between the
 /// host and the page. It never decides to stop the application: a failure to start the browser
-/// comes out of <see cref="InitializeAsync"/> as an exception for the caller to handle.
+/// comes out of <see cref="InitializeAsync()"/> as an exception for the caller to handle.
 /// </summary>
-internal sealed class DocumentView: UserControl {
+/// <remarks>
+/// A panel that fills itself with a <see cref="CoreWebView2Controller"/>, rather than WxKit's own
+/// web view, which gives no access to what the document's lockdown and its keys need: the virtual
+/// host, frame navigations, new windows, accelerator keys and the files of a drop.
+/// </remarks>
+internal sealed class DocumentView: Panel {
     /// <summary>
     /// Virtual host name the <c>web</c> folder is served from. <c>.plancake</c> is not a real
     /// top-level domain, so the name can never collide with a site on the internet.
@@ -41,7 +58,15 @@ internal sealed class DocumentView: UserControl {
     /// <summary>The largest zoom factor, 300%.</summary>
     public const double MaxZoom = 3.0;
 
-    private readonly TabWebView _webView;
+    private CoreWebView2Controller? _controller;
+
+    /// <summary>
+    /// How the browser takes the focus the panel is given: at the page's first or last element
+    /// after Tab or Shift+Tab, else where it was.
+    /// </summary>
+    private CoreWebView2MoveFocusReason _focusReason = CoreWebView2MoveFocusReason.Programmatic;
+
+    private bool _closed;
 
     /// <summary>
     /// The one navigation the view may make: the page <see cref="Navigate"/> asked for. Every
@@ -51,40 +76,54 @@ internal sealed class DocumentView: UserControl {
 
     /// <summary>
     /// Raised on the UI thread for every message the page posts. Do not open a dialog, a
-    /// message box or a menu directly in a handler: defer it with <c>BeginInvoke</c>, because a
+    /// message box or a menu directly in a handler: defer it with <see cref="Application.Post"/>, because a
     /// nested message loop inside a WebView2 event re-enters the browser.
     /// </summary>
     public event EventHandler<PageMessageEventArgs>? MessageReceived;
 
     /// <summary>
     /// Raised for an accelerator key (a key with Ctrl or Alt, a function key, Esc) pressed while
-    /// the document has focus. Such a key never reaches the host's message loop or
-    /// <see cref="Control.ProcessCmdKey"/>: the browser reports it, and the WinForms control
-    /// turns the report into a <c>KeyDown</c>. Set <see cref="KeyEventArgs.Handled"/> to keep the
-    /// key from the page. The browser process waits while handlers run, so a handler must return
-    /// at once and defer the actual work with <c>BeginInvoke</c>.
+    /// the document has focus. Such a key never reaches the host's message loop: only the browser
+    /// reports it. Set <see cref="DocumentKeyEventArgs.Handled"/> to keep the key from the page.
+    /// The browser process waits while handlers run, so a handler must return at once and defer
+    /// the actual work with <see cref="Application.Post"/>.
     /// </summary>
-    public event KeyEventHandler? AcceleratorKeyDown;
+    public event EventHandler<DocumentKeyEventArgs>? AcceleratorKeyDown;
 
     /// <summary>
     /// Raised when an accelerator key (see <see cref="AcceleratorKeyDown"/>) is released while the
     /// document has focus; Alt released alone is how the window tells a bare Alt, which enters
     /// the menu bar. The same rules as for <see cref="AcceleratorKeyDown"/> apply.
     /// </summary>
-    public event KeyEventHandler? AcceleratorKeyUp;
+    public event EventHandler<DocumentKeyEventArgs>? AcceleratorKeyUp;
 
-    public DocumentView() {
-        _webView = new TabWebView {
-            Name = "webView",
-            Dock = DockStyle.Fill,
+    /// <summary>
+    /// Raised when Tab leaves the page after its last element, or Shift+Tab before its first;
+    /// the argument is true for Tab. The handler moves the focus on.
+    /// </summary>
+    public event EventHandler<bool>? TabbedOut;
+
+    public DocumentView(Window parent) : base(parent, style: WindowStyle.None) {
+        Name = "documentView";
+
+        // The page has a direction of its own, and its coordinates always run from the left.
+        LayoutDirection = LayoutDirection.LeftToRight;
+        SizeChanged += (_, e) => {
+            e.Skip();
+            FitBrowser();
         };
-        _webView.KeyDown += OnWebViewKeyDown;
-        _webView.KeyUp += OnWebViewKeyUp;
-        Controls.Add(_webView);
+        GotFocus += (_, e) => {
+            e.Skip();
+            _controller?.MoveFocus(_focusReason);
+        };
+        Destroying += (_, _) => CloseBrowser();
     }
 
-    /// <summary>True once <see cref="InitializeAsync"/> has completed.</summary>
-    public bool IsInitialized => _webView.CoreWebView2 is not null;
+    /// <summary>True once <see cref="InitializeAsync()"/> has completed.</summary>
+    public bool IsInitialized => Core is not null;
+
+    /// <summary>The browser, once it has started. The lockdown tests read what the page did through it.</summary>
+    internal CoreWebView2? Core => _controller?.CoreWebView2;
 
     /// <summary>
     /// Starts the browser: its user data folder in <see cref="App.WebView2DataFolder"/> (the
@@ -100,9 +139,20 @@ internal sealed class DocumentView: UserControl {
             browserExecutableFolder: null,
             userDataFolder: userDataFolder
         );
-        await _webView.EnsureCoreWebView2Async(environment);
+        var controller = await environment.CreateCoreWebView2ControllerAsync(NativeHandle);
 
-        var core = _webView.CoreWebView2;
+        if (_closed) {
+            controller.Close();
+            throw new OperationCanceledException("The window closed before the browser started.");
+        }
+
+        _controller = controller;
+        FitBrowser();
+        controller.IsVisible = true;
+        controller.AcceleratorKeyPressed += OnAcceleratorKeyPressed;
+        controller.MoveFocusRequested += OnMoveFocusRequested;
+
+        var core = controller.CoreWebView2;
         core.SetVirtualHostNameToFolderMapping(
             HostName,
             App.WebFolder,
@@ -139,7 +189,7 @@ internal sealed class DocumentView: UserControl {
         EnsureInitialized();
         var uri = new Uri(BaseUri, page).AbsoluteUri;
         _navigation.Allow(uri);
-        _webView.CoreWebView2.Navigate(uri);
+        Core!.Navigate(uri);
     }
 
     /// <summary>
@@ -148,15 +198,26 @@ internal sealed class DocumentView: UserControl {
     /// </summary>
     public void PostMessage(object message) {
         EnsureInitialized();
-        _webView.CoreWebView2.PostWebMessageAsJson(PageMessages.Serialize(message));
+        Core!.PostWebMessageAsJson(PageMessages.Serialize(message));
     }
 
     /// <summary>The document's zoom factor, 1.0 being 100%.</summary>
-    [Browsable(false)]
-    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public double ZoomFactor {
-        get => _webView.ZoomFactor;
-        set => _webView.ZoomFactor = Math.Clamp(value, MinZoom, MaxZoom);
+        get => _controller?.ZoomFactor ?? 1.0;
+        set {
+            EnsureInitialized();
+            _controller!.ZoomFactor = Math.Clamp(value, MinZoom, MaxZoom);
+        }
+    }
+
+    /// <summary>
+    /// Tells the browser its window has moved on the screen, so what it shows in windows of its
+    /// own (the list of a combo box) opens in the right place.
+    /// </summary>
+    public void NotifyMoved() {
+        if (!_closed) {
+            _controller?.NotifyParentWindowPositionChanged();
+        }
     }
 
     /// <summary>
@@ -209,8 +270,8 @@ internal sealed class DocumentView: UserControl {
     /// landed at the end of the new file").
     /// </summary>
     public void FocusDocument() {
-        if (!_webView.ContainsFocus) {
-            _webView.Focus();
+        if (!BrowserHasFocus) {
+            Focus(CoreWebView2MoveFocusReason.Programmatic);
         }
     }
 
@@ -220,11 +281,64 @@ internal sealed class DocumentView: UserControl {
     /// focusable element, or to the page itself when it has none. Used by the window for Tab and
     /// Shift+Tab out of the notes list, which the list cannot pass on beyond its own panel.
     /// </summary>
-    public void EnterByTab(bool forward) {
-        _webView.EnterByTab(forward);
+    public void EnterByTab(bool forward) =>
+        Focus(forward ? CoreWebView2MoveFocusReason.Next : CoreWebView2MoveFocusReason.Previous);
 
-        // Should the directed select not take the focus, the document still gets it.
-        FocusDocument();
+    /// <summary>True while a window of the browser has the keyboard focus.</summary>
+    private bool BrowserHasFocus => NativeMethods.IsChild(NativeHandle, NativeMethods.GetFocus());
+
+    /// <summary>
+    /// Gives the panel the focus, which passes it on to the browser. The panel gets it even when
+    /// the browser has it: the window then knows where the focus was when it is activated again.
+    /// </summary>
+    private void Focus(CoreWebView2MoveFocusReason reason) {
+        _focusReason = reason;
+
+        try {
+            if (HasFocus) {
+                _controller?.MoveFocus(reason);
+            } else {
+                SetFocus();
+            }
+        } finally {
+            _focusReason = CoreWebView2MoveFocusReason.Programmatic;
+        }
+    }
+
+    private void FitBrowser() {
+        if (_controller is null || _closed) {
+            return;
+        }
+
+        var size = ClientSize;
+        _controller.Bounds = new Rectangle(0, 0, size.Width, size.Height);
+    }
+
+    /// <summary>
+    /// Closes the browser. The window calls it as it closes; it must come before the panel's own
+    /// window goes, which the browser's is a child of.
+    /// </summary>
+    public void CloseBrowser() {
+        if (_closed) {
+            return;
+        }
+
+        _closed = true;
+
+        if (_controller is { } controller) {
+            var core = controller.CoreWebView2;
+            core.WebMessageReceived -= OnWebMessageReceived;
+            core.NavigationStarting -= OnNavigationStarting;
+            core.FrameNavigationStarting -= OnFrameNavigationStarting;
+            core.NewWindowRequested -= OnNewWindowRequested;
+            controller.AcceleratorKeyPressed -= OnAcceleratorKeyPressed;
+            controller.MoveFocusRequested -= OnMoveFocusRequested;
+
+            // Let go first: closing the browser gives the focus back to the panel, which would pass
+            // it on to a browser that is no longer there.
+            _controller = null;
+            controller.Close();
+        }
     }
 
     private void EnsureInitialized() {
@@ -233,9 +347,33 @@ internal sealed class DocumentView: UserControl {
         }
     }
 
-    private void OnWebViewKeyDown(object? sender, KeyEventArgs e) => AcceleratorKeyDown?.Invoke(this, e);
+    private void OnAcceleratorKeyPressed(object? sender, CoreWebView2AcceleratorKeyPressedEventArgs e) {
+        var key = new DocumentKeyEventArgs(KeyData.Combine(
+            e.VirtualKey,
+            control: IsKeyDown(Keys.ControlKey),
+            alt: IsKeyDown(Keys.Menu),
+            shift: IsKeyDown(Keys.ShiftKey)
+        ));
 
-    private void OnWebViewKeyUp(object? sender, KeyEventArgs e) => AcceleratorKeyUp?.Invoke(this, e);
+        if (e.KeyEventKind is CoreWebView2KeyEventKind.KeyDown or CoreWebView2KeyEventKind.SystemKeyDown) {
+            AcceleratorKeyDown?.Invoke(this, key);
+        } else {
+            AcceleratorKeyUp?.Invoke(this, key);
+        }
+
+        e.Handled = key.Handled;
+    }
+
+    /// <summary>
+    /// The browser does not say which modifiers go with a key. The keyboard's state as of the last
+    /// message this thread took does, since the browser reports the key in one.
+    /// </summary>
+    private static bool IsKeyDown(Keys key) => NativeMethods.GetKeyState((int)key) < 0;
+
+    private void OnMoveFocusRequested(object? sender, CoreWebView2MoveFocusRequestedEventArgs e) {
+        e.Handled = true;
+        TabbedOut?.Invoke(this, e.Reason != CoreWebView2MoveFocusReason.Previous);
+    }
 
     private void OnWebMessageReceived(object? sender, CoreWebView2WebMessageReceivedEventArgs e) {
         if (ParsePageMessage(e.Source, e.WebMessageAsJson) is not { } parsed) {
@@ -324,31 +462,18 @@ internal sealed class DocumentView: UserControl {
         e.Handled = true;
     }
 
-    /// <summary>
-    /// The WebView2 control, with a way in for Tab from outside. <see cref="WebView2"/> takes the
-    /// direction of a directed <c>Select</c> as the page element to focus (first or last) once it
-    /// gets the focus; selecting it directly sets that direction before anything focuses it, where
-    /// a <c>SelectNextControl</c> through the enclosing <see cref="DocumentView"/> would focus
-    /// it first with no direction and so return to the element focused last.
-    /// </summary>
-    private sealed class TabWebView: WebView2 {
-        public void EnterByTab(bool forward) => Select(directed: true, forward);
-    }
+    private static class NativeMethods {
+        [DllImport("user32.dll")]
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        public static extern IntPtr GetFocus();
 
-    protected override void Dispose(bool disposing) {
-        if (disposing) {
-            if (_webView.CoreWebView2 is { } core) {
-                core.WebMessageReceived -= OnWebMessageReceived;
-                core.NavigationStarting -= OnNavigationStarting;
-                core.FrameNavigationStarting -= OnFrameNavigationStarting;
-                core.NewWindowRequested -= OnNewWindowRequested;
-            }
+        [DllImport("user32.dll")]
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool IsChild(IntPtr parent, IntPtr window);
 
-            _webView.KeyDown -= OnWebViewKeyDown;
-            _webView.KeyUp -= OnWebViewKeyUp;
-            _webView.Dispose();
-        }
-
-        base.Dispose(disposing);
+        [DllImport("user32.dll")]
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        public static extern short GetKeyState(int virtualKey);
     }
 }

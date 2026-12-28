@@ -5,25 +5,7 @@ using Xunit;
 
 namespace Oire.PlanCake.Tests;
 
-public class LanguageListTests: IDisposable {
-    private readonly string _folder = Path.Combine(Path.GetTempPath(), $"PlanCake.Tests-{Guid.NewGuid():N}");
-
-    public LanguageListTests() => Directory.CreateDirectory(_folder);
-
-    public void Dispose() {
-        if (Directory.Exists(_folder)) {
-            Directory.Delete(_folder, recursive: true);
-        }
-
-        GC.SuppressFinalize(this);
-    }
-
-    private void AddCatalog(string code, string catalogName = App.Name) {
-        var folder = Path.Combine(_folder, code);
-        Directory.CreateDirectory(folder);
-        File.WriteAllBytes(Path.Combine(folder, $"{catalogName}.mo"), []);
-    }
-
+public class LanguageListTests {
     [Fact]
     public void DocumentLanguages_AreTheSixInTheirOwnNames() {
         LanguageList.DocumentLanguages().Select(option => (option.Code, option.Name)).Should().Equal(
@@ -38,7 +20,7 @@ public class LanguageListTests: IDisposable {
 
     [Fact]
     public void InterfaceLanguages_WithoutCatalogs_AreTheSystemDefaultAndEnglish() {
-        var options = LanguageList.InterfaceLanguages("System default", _folder);
+        var options = LanguageList.InterfaceLanguages("System default", []);
 
         options.Should().Equal(
             new LanguageOption(App.SystemLanguageName, "System default"),
@@ -47,35 +29,17 @@ public class LanguageListTests: IDisposable {
     }
 
     [Fact]
-    public void InterfaceLanguages_ListEveryFolderWithACatalog_InTheSupportedOrder() {
-        AddCatalog("de");
-        AddCatalog("ru");
-        AddCatalog("he");
-
-        var options = LanguageList.InterfaceLanguages("System default", _folder);
+    public void InterfaceLanguages_ListEveryCatalog_InTheSupportedOrder() {
+        var options = LanguageList.InterfaceLanguages("System default", ["de", "ru", "he"]);
 
         options.Select(option => option.Code).Should().Equal(App.SystemLanguageName, "en", "ru", "he", "de");
         options[2].Name.Should().Be("Русский");
     }
 
     [Fact]
-    public void InterfaceLanguages_SkipFoldersWithoutTheCatalogAndEnglishFolders() {
-        AddCatalog("fr", catalogName: "SomethingElse");
-        Directory.CreateDirectory(Path.Combine(_folder, "uk"));
-        Directory.CreateDirectory(Path.Combine(_folder, "scripts"));
-        AddCatalog("en-US");
-
-        var options = LanguageList.InterfaceLanguages("System default", _folder);
-
-        options.Select(option => option.Code).Should().Equal(App.SystemLanguageName, "en");
-    }
-
-    [Fact]
-    public void InterfaceLanguages_WithoutTheLocaleFolder_StillOfferEnglish() {
-        var options = LanguageList.InterfaceLanguages("System default", Path.Combine(_folder, "missing"));
-
-        options.Select(option => option.Code).Should().Equal(App.SystemLanguageName, "en");
-    }
+    public void InterfaceLanguages_ListEnglishOnce() =>
+        LanguageList.InterfaceLanguages("System default", ["en-US", "en"]).Select(option => option.Code)
+            .Should().Equal(App.SystemLanguageName, "en");
 
     [Theory]
     [InlineData(null, "System")]
@@ -87,8 +51,7 @@ public class LanguageListTests: IDisposable {
     [InlineData("en-US", "en")]
     [InlineData("ja", "System")] // No Japanese catalog: the Windows language, which falls back to English.
     public void Find_MatchesTheSettingToAnOption(string? configured, string expected) {
-        AddCatalog("ru");
-        var options = LanguageList.InterfaceLanguages("System default", _folder);
+        var options = LanguageList.InterfaceLanguages("System default", ["ru"]);
 
         LanguageList.Find(options, configured).Code.Should().Be(expected);
     }

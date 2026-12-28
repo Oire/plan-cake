@@ -1,11 +1,14 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using Microsoft.Web.WebView2.Core;
 using Oire.PlanCake.Cli;
 using Oire.PlanCake.Ui;
 using Oire.PlanCake.Utils;
 using Serilog;
 using Serilog.Formatting.Compact;
+using WxKit;
 using static Oire.PlanCake.Utils.Localization;
+using SingleInstance = Oire.PlanCake.Utils.SingleInstance;
 using App = Oire.PlanCake.Utils.Constants.App;
 using ExitCode = Oire.PlanCake.Utils.Constants.ExitCode;
 using LogConstants = Oire.PlanCake.Utils.Constants.Logging;
@@ -59,36 +62,73 @@ internal static class Program {
                 return ExitCode.Success;
             }
 
-            // WinForms catches an exception from the message loop (an async void handler, a
-            // BeginInvoke callback) itself: without a handler it shows its own dialog and
-            // AppDomain.UnhandledException never fires, so nothing reached the log.
-            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-            Application.ThreadException += (_, e) => OnUiThreadException(e.Exception);
-
-            // To customize application configuration such as high DPI settings or the default
-            // font, see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
+            // An exception from an event handler, an async void one included, or from a posted
+            // action comes here, and not to AppDomain.UnhandledException. Unhandled, it would end
+            // the application.
+            Application.UnhandledException += (_, e) => {
+                e.Handled = true;
+                OnUiThreadException(e.Exception);
+            };
+            Application.AssertFailed += (_, e) => {
+                e.Handled = true;
+                Log.Warning("wxWidgets assertion failed: {Assertion}", e.ToString());
+            };
 
             Config.Load();
             Localization.SetLanguage(Config.General.Language);
             Log.Information("App startup: config loaded, language={Language}", Config.General.Language);
 
-            if (!IsWebView2RuntimeAvailable()) {
-                ReportMissingWebView2Runtime();
-                return ExitCode.Error;
-            }
+            var exitCode = ExitCode.Success;
+            Application.Run(() => {
+                if (!OpenWindow(file, code => exitCode = code)) {
+                    // Posted: the event loop to end starts only after this.
+                    exitCode = ExitCode.Error;
+                    Application.Post(Application.Exit);
+                }
+            });
 
-            using var mainWindow = new MainWindow(file);
-            Application.Run(mainWindow);
-
-            return mainWindow.StartupFailed ? ExitCode.Error : ExitCode.Success;
+            return exitCode;
         } catch (Exception ex) {
-            Log.Fatal(ex, "App startup: unable to initialize the application");
-            ReportStartupFailure(ex);
+            // Nothing of WxKit works here: it did not start, or has ended.
+            Log.Fatal(ex, "App startup: unable to run the application");
+            ShowPlainMessage(StartupFailureMessage(ex));
 
             return ExitCode.Error;
         } finally {
             Log.CloseAndFlush();
+        }
+    }
+
+    /// <summary>
+    /// Opens the window, with <paramref name="file"/> in it, if any. A failure is reported here,
+    /// where a dialog can still be shown.
+    /// </summary>
+    /// <param name="file">The file from the command line.</param>
+    /// <param name="setExitCode">Called when the window closes because it could not start.</param>
+    /// <returns>False when there is no window, so the application is to end.</returns>
+    private static bool OpenWindow(string? file, Action<int> setExitCode) {
+        try {
+            if (!IsWebView2RuntimeAvailable()) {
+                ReportMissingWebView2Runtime();
+                return false;
+            }
+
+            var window = new MainWindow(file);
+            window.Closing += (_, e) => {
+                e.Skip();
+
+                if (window.StartupFailed) {
+                    setExitCode(ExitCode.Error);
+                }
+            };
+            window.Open();
+
+            return true;
+        } catch (Exception ex) {
+            Log.Fatal(ex, "App startup: unable to open the window");
+            ReportStartupFailure(ex);
+
+            return false;
         }
     }
 
@@ -105,7 +145,7 @@ internal static class Program {
                 + Environment.NewLine + Environment.NewLine
                 + _("The details are in the log. Keep PlanCake open?"),
             _("Error"),
-            MessageBoxIcon.Error
+            MessageIcon.Error
         );
 
         if (!goOn) {
@@ -130,27 +170,13 @@ internal static class Program {
                 IssuesUrl
             );
 
-    /// <summary>
-    /// Says why the window could not start, and offers to open the log folder. The failure may
-    /// come before visual styles are on, which a task dialog needs: a plain message box then.
-    /// </summary>
+    /// <summary>Says why the window could not start, and offers to open the log folder.</summary>
     private static void ReportStartupFailure(Exception ex) {
-        var message = StartupFailureMessage(ex);
-        bool openLogs;
-
-        try {
-            openLogs = DialogHelper.Confirm(
-                message + Environment.NewLine + Environment.NewLine + _("Open the log folder now?"),
-                _("Error"),
-                MessageBoxIcon.Error
-            );
-        } catch (Exception dialogException)
-            when (dialogException is InvalidOperationException or EntryPointNotFoundException) {
-            Log.Warning(dialogException, "App startup: no task dialog; showing a message box");
-            DialogHelper.Show(message, _("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-            return;
-        }
+        var openLogs = DialogHelper.Confirm(
+            StartupFailureMessage(ex) + Environment.NewLine + Environment.NewLine + _("Open the log folder now?"),
+            _("Error"),
+            MessageIcon.Error
+        );
 
         if (!openLogs) {
             return;
@@ -161,6 +187,17 @@ internal static class Program {
         } catch (Exception openException)
             when (openException is System.ComponentModel.Win32Exception or InvalidOperationException) {
             Log.Error(openException, "Unable to open the log folder {Folder}", LogConstants.LogFolder);
+        }
+    }
+
+    /// <summary>
+    /// Windows' own message box, for a failure that leaves no user interface to show a dialog with.
+    /// </summary>
+    private static void ShowPlainMessage(string message) {
+        const uint MB_ICONERROR = 0x00000010;
+
+        if (NativeMethods.MessageBox(IntPtr.Zero, message, App.Name, MB_ICONERROR) == 0) {
+            Log.Error("App startup: unable to show the failure");
         }
     }
 
@@ -209,7 +246,7 @@ internal static class Program {
         var confirmed = DialogHelper.Confirm(
             message,
             _("WebView2 Runtime not found"),
-            MessageBoxIcon.Error
+            MessageIcon.Error
         );
 
         if (!confirmed) {
@@ -283,5 +320,11 @@ internal static class Program {
                 restrictedToMinimumLevel: LogLevel.Information
             )
             .CreateLogger();
+    }
+
+    private static class NativeMethods {
+        [DllImport("user32.dll", EntryPoint = "MessageBoxW", CharSet = CharSet.Unicode)]
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        public static extern int MessageBox(IntPtr owner, string text, string caption, uint type);
     }
 }

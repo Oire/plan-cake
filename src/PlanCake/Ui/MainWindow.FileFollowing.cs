@@ -24,31 +24,19 @@ internal sealed partial class MainWindow {
             file => FileWatcher.ReadText(file, new MarkdownFileOptions(DocumentLanguage: _documentLanguage))
         );
         _watcher.FileChanged += OnWatchedFileChanged;
-        _watcher.Start(this);
+        _watcher.Start(new UiThreadInvoker());
     }
 
     /// <summary>Another attempt to open this window's file; runs on the pipe's thread.</summary>
-    private void OnActivationRequested() {
-        try {
-            if (!IsDisposed && IsHandleCreated) {
-                BeginInvoke(ActivateFromOutside);
-            }
-        } catch (Exception ex) when (ex is InvalidOperationException or ObjectDisposedException) {
-            Log.Debug(ex, "The window closed before it could be activated");
-        }
-    }
+    private void OnActivationRequested() => Defer(ActivateFromOutside);
 
     /// <summary>Restores the window if it is minimized and brings it to the front.</summary>
     private void ActivateFromOutside() {
-        if (IsDisposed) {
-            return;
+        if (IsMinimized) {
+            Restore();
         }
 
-        if (WindowState == FormWindowState.Minimized) {
-            WindowState = FormWindowState.Normal;
-        }
-
-        Activate();
+        Raise();
     }
 
     /// <summary>The open file changed outside PlanCake, went missing, or came back.</summary>
@@ -74,7 +62,7 @@ internal sealed partial class MainWindow {
                 break;
             case FileChangeKind.Changed when Config.General.ExternalChangeAction == ExternalChangeAction.Ask:
                 // Out of the watcher's event first: the question is a message box.
-                BeginInvoke(AskToReload);
+                Defer(AskToReload);
                 break;
             case FileChangeKind.Changed:
                 if (Reload(fromOutside: true)) {
